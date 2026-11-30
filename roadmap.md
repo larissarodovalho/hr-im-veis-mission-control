@@ -1,5 +1,10 @@
 # Roadmap
 
+## Vendas do Rafael em Negócios fechados
+
+- [x] Exibir vendas lançadas em Imóveis por vendedor/captador, mantendo fechamentos de contas separados.
+- [x] Testar atribuição, período, total sem duplicação e conferir Rafael na tela e exportação.
+
 ## Responsáveis em Negócios fechados
 
 - [x] Incluir corretores ativos sem fechamento e preservar responsáveis históricos sem duplicação.

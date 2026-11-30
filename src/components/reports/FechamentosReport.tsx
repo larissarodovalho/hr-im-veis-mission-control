@@ -17,10 +17,11 @@ import { formatBRL } from "@/lib/format";
 import { Link } from "react-router-dom";
 import { useReportsPeriod } from "@/hooks/useReportsPeriod";
 import { listarResponsaveisFechamentos } from "@/lib/fechamentosResponsaveis";
+import { diaVenda, filtrarVendasFechadas, participaDoNegocio, type VendaFechada, type Participacao } from "@/lib/negociosFechados";
 
 type Row = {
   id: string;
-  conta_id: string;
+  conta_id: string | null;
   data_fechamento: string;
   valor: number | null;
   imovel_id: string | null;
@@ -31,6 +32,8 @@ type Row = {
   imovel_codigo?: string | null;
   imovel_titulo?: string | null;
   responsavel_nome?: string | null;
+  captador_id?: string | null;
+  captador_nome?: string | null;
 };
 
 export default function FechamentosReport() {
@@ -41,21 +44,24 @@ export default function FechamentosReport() {
   const [responsaveis, setResponsaveis] = useState<{ user_id: string; nome: string }[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [fonte, setFonte] = useState<"vendas" | "contas">("vendas");
+  const [participacao, setParticipacao] = useState<Participacao>("vendedor");
 
   const load = async () => {
     setLoading(true);
     setLoadError(false);
-    const [{ data, error }, { data: profs, error: profilesError }, { data: cargos, error: cargosError }] = await Promise.all([
+    const [{ data, error }, { data: vendas, error: vendasError }, { data: profs, error: profilesError }, { data: cargos, error: cargosError }] = await Promise.all([
       supabase
         .from("conta_fechamentos" as any)
         .select("id, conta_id, data_fechamento, valor, imovel_id, observacoes, created_by")
         .gte("data_fechamento", inicio)
         .lte("data_fechamento", fim)
         .order("data_fechamento", { ascending: false }),
+      supabase.from("vendas").select("id,conta_id,imovel_id,cliente_nome,data_venda,valor_venda,corretor_id,corretor_vendedor_id,corretor_captador_id").order("data_venda", { ascending: false }),
       supabase.from("profiles").select("user_id, nome, ativo"),
       supabase.from("user_roles").select("user_id, role").eq("role", "corretor"),
     ]);
-    const queryError = error ?? profilesError ?? cargosError;
+    const queryError = error ?? vendasError ?? profilesError ?? cargosError;
     if (queryError) {
       toast.error(queryError.message);
       setRows([]);
@@ -64,8 +70,14 @@ export default function FechamentosReport() {
       setLoading(false);
       return;
     }
-    const list = (data as any as Row[]) ?? [];
-    const contaIds = Array.from(new Set(list.map((r) => r.conta_id).filter(Boolean)));
+    const vendasPeriodo = filtrarVendasFechadas((vendas ?? []) as VendaFechada[], inicio, fim);
+    const list: Row[] = fonte === "contas" ? ((data as any as Row[]) ?? []) : vendasPeriodo.map((v) => ({
+      id: v.id, conta_id: v.conta_id, imovel_id: v.imovel_id,
+      data_fechamento: diaVenda(v), valor: v.valor_venda, observacoes: null, created_by: null,
+      conta_nome: v.cliente_nome, conta_responsavel_id: v.corretor_vendedor_id ?? v.corretor_id,
+      captador_id: v.corretor_captador_id,
+    }));
+    const contaIds = Array.from(new Set(list.map((r) => r.conta_id).filter((id): id is string => Boolean(id))));
     const imovelIds = Array.from(new Set(list.map((r) => r.imovel_id).filter(Boolean) as string[]));
     const [{ data: contas, error: contasError }, { data: imoveis, error: imoveisError }] = await Promise.all([
       contaIds.length
@@ -88,19 +100,23 @@ export default function FechamentosReport() {
     const pMap = new Map((profs ?? []).map((p: any) => [p.user_id, p.nome]));
 
     const enriched: Row[] = list.map((r) => {
-      const c = cMap.get(r.conta_id) as any;
+      const c = r.conta_id ? cMap.get(r.conta_id) as any : null;
       const i = r.imovel_id ? (iMap.get(r.imovel_id) as any) : null;
+      const responsavel = fonte === "vendas" ? r.conta_responsavel_id : c?.responsavel_id;
       return {
         ...r,
-        conta_nome: c?.nome ?? null,
-        conta_responsavel_id: c?.responsavel_id ?? null,
+        conta_nome: r.conta_nome ?? c?.nome ?? null,
+        conta_responsavel_id: responsavel ?? null,
         imovel_codigo: i?.codigo ?? null,
         imovel_titulo: i?.titulo ?? null,
-        responsavel_nome: c?.responsavel_id ? pMap.get(c.responsavel_id) ?? null : null,
+        responsavel_nome: responsavel ? pMap.get(responsavel) ?? null : null,
+        captador_nome: r.captador_id ? pMap.get(r.captador_id) ?? null : null,
       };
     });
 
-    const opcoes = listarResponsaveisFechamentos(profs ?? [], cargos ?? [], enriched);
+    const opcoes = listarResponsaveisFechamentos(profs ?? [], cargos ?? [], [
+      ...enriched, ...enriched.map((r) => ({ conta_responsavel_id: r.captador_id, responsavel_nome: r.captador_nome })),
+    ]);
     setResponsaveis(opcoes);
     setResponsavelId((atual) => atual === "todos" || opcoes.some((p) => p.user_id === atual) ? atual : "todos");
     setRows(enriched);
@@ -110,11 +126,11 @@ export default function FechamentosReport() {
   useEffect(() => {
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inicio, fim, refreshKey]);
+  }, [inicio, fim, refreshKey, fonte]);
 
   const filtered = useMemo(
-    () => (responsavelId === "todos" ? rows : rows.filter((r) => r.conta_responsavel_id === responsavelId)),
-    [rows, responsavelId],
+    () => rows.filter((r) => participaDoNegocio(r.conta_responsavel_id, r.captador_id, responsavelId, fonte === "contas" ? "vendedor" : participacao)),
+    [rows, responsavelId, participacao, fonte],
   );
 
   const totalValor = filtered.reduce((s, r) => s + (Number(r.valor) || 0), 0);
@@ -134,7 +150,7 @@ export default function FechamentosReport() {
     return [...map.values()].sort((a, b) => a.key.localeCompare(b.key));
   }, [filtered, agrupamento]);
 
-  const filenameStamp = () => periodoLabel.replace("/", "-");
+  const filenameStamp = () => `${fonte}-${periodoLabel.replace("/", "-")}`;
 
   const exportDetalhadoCSV = () => {
     const data = filtered.map((r) => ({
@@ -144,6 +160,7 @@ export default function FechamentosReport() {
       "Imóvel título": r.imovel_titulo ?? "",
       "Valor (R$)": r.valor ?? "",
       Responsável: r.responsavel_nome ?? "",
+      Captador: r.captador_nome ?? "",
       Observações: r.observacoes ?? "",
     }));
     const csv = Papa.unparse(safeRows(data));
@@ -175,6 +192,7 @@ export default function FechamentosReport() {
       "Imóvel título": r.imovel_titulo ?? "",
       "Valor (R$)": Number(r.valor) || 0,
       Responsável: r.responsavel_nome ?? "",
+      Captador: r.captador_nome ?? "",
       Observações: r.observacoes ?? "",
     }));
     const wb = XLSX.utils.book_new();
@@ -201,6 +219,13 @@ export default function FechamentosReport() {
           </Button>
         </div>
       </div>
+
+      <Tabs value={fonte} onValueChange={(v) => setFonte(v as "vendas" | "contas")}>
+        <TabsList>
+          <TabsTrigger value="vendas">Vendas de Imóveis</TabsTrigger>
+          <TabsTrigger value="contas">Fechamentos de Contas</TabsTrigger>
+        </TabsList>
+      </Tabs>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
@@ -230,6 +255,16 @@ export default function FechamentosReport() {
           </Tabs>
         </div>
       </div>
+
+      {fonte === "vendas" && (
+        <Tabs value={participacao} onValueChange={(v) => setParticipacao(v as Participacao)}>
+          <TabsList>
+            <TabsTrigger value="vendedor">Vendedor</TabsTrigger>
+            <TabsTrigger value="captador">Captador</TabsTrigger>
+            <TabsTrigger value="todos">Todas as participações</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      )}
 
       {loadError && (
         <div role="alert" className="flex items-center gap-3 text-destructive">
@@ -286,7 +321,7 @@ export default function FechamentosReport() {
               <TableHead>Cliente</TableHead>
               <TableHead>Imóvel</TableHead>
               <TableHead className="text-right">Valor</TableHead>
-              <TableHead>Responsável</TableHead>
+              <TableHead>{fonte === "vendas" ? "Vendedor / Captador" : "Responsável"}</TableHead>
               <TableHead>Observações</TableHead>
             </TableRow>
           </TableHeader>
@@ -297,12 +332,12 @@ export default function FechamentosReport() {
                   {format(new Date(r.data_fechamento + "T00:00:00"), "dd/MM/yyyy")}
                 </TableCell>
                 <TableCell>
-                  {r.conta_nome ? (
+                  {r.conta_nome && r.conta_id ? (
                     <Link to={`/crm/contas/${r.conta_id}`} className="text-primary hover:underline">
                       {r.conta_nome}
                     </Link>
                   ) : (
-                    <span className="text-muted-foreground">—</span>
+                    <span>{r.conta_nome ?? "—"}</span>
                   )}
                 </TableCell>
                 <TableCell className="text-sm">
@@ -313,7 +348,10 @@ export default function FechamentosReport() {
                 <TableCell className="text-right font-medium">
                   {r.valor != null ? formatBRL(Number(r.valor)) : "—"}
                 </TableCell>
-                <TableCell className="text-sm">{r.responsavel_nome ?? "—"}</TableCell>
+                <TableCell className="text-sm">
+                  <span>{r.responsavel_nome ?? "—"}</span>
+                  {fonte === "vendas" && r.captador_nome && <span className="block text-xs text-muted-foreground">Captador: {r.captador_nome}</span>}
+                </TableCell>
                 <TableCell className="text-sm max-w-xs truncate" title={r.observacoes ?? ""}>
                   {r.observacoes ?? "—"}
                 </TableCell>
