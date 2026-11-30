@@ -1,5 +1,10 @@
 # Roadmap
 
+## Responsáveis em Negócios fechados
+
+- [x] Incluir corretores ativos sem fechamento e preservar responsáveis históricos sem duplicação.
+- [x] Validar testes e filtro na sessão autenticada, incluindo período vazio e exportação.
+
 - [x] Unificar o cálculo do Acompanhamento por atividade no período
 - [x] Separar entrada de Marketing, vínculos reais e oportunidade futura
 - [x] Identificar etapas antigas e divergências Conta × Oportunidade

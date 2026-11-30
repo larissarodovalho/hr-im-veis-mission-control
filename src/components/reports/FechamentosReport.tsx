@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import { formatBRL } from "@/lib/format";
 import { Link } from "react-router-dom";
 import { useReportsPeriod } from "@/hooks/useReportsPeriod";
+import { listarResponsaveisFechamentos } from "@/lib/fechamentosResponsaveis";
 
 type Row = {
   id: string;
@@ -39,34 +40,49 @@ export default function FechamentosReport() {
   const [rows, setRows] = useState<Row[]>([]);
   const [responsaveis, setResponsaveis] = useState<{ user_id: string; nome: string }[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   const load = async () => {
     setLoading(true);
-    const [{ data, error }, { data: profs }] = await Promise.all([
+    setLoadError(false);
+    const [{ data, error }, { data: profs, error: profilesError }, { data: cargos, error: cargosError }] = await Promise.all([
       supabase
         .from("conta_fechamentos" as any)
         .select("id, conta_id, data_fechamento, valor, imovel_id, observacoes, created_by")
         .gte("data_fechamento", inicio)
         .lte("data_fechamento", fim)
         .order("data_fechamento", { ascending: false }),
-      supabase.from("profiles").select("user_id, nome"),
+      supabase.from("profiles").select("user_id, nome, ativo"),
+      supabase.from("user_roles").select("user_id, role").eq("role", "corretor"),
     ]);
-    if (error) {
-      toast.error(error.message);
+    const queryError = error ?? profilesError ?? cargosError;
+    if (queryError) {
+      toast.error(queryError.message);
+      setRows([]);
+      setResponsaveis([]);
+      setLoadError(true);
       setLoading(false);
       return;
     }
     const list = (data as any as Row[]) ?? [];
     const contaIds = Array.from(new Set(list.map((r) => r.conta_id).filter(Boolean)));
     const imovelIds = Array.from(new Set(list.map((r) => r.imovel_id).filter(Boolean) as string[]));
-    const [{ data: contas }, { data: imoveis }] = await Promise.all([
+    const [{ data: contas, error: contasError }, { data: imoveis, error: imoveisError }] = await Promise.all([
       contaIds.length
         ? supabase.from("contas").select("id, nome, responsavel_id").in("id", contaIds)
-        : Promise.resolve({ data: [] as any[] }),
+        : Promise.resolve({ data: [] as any[], error: null }),
       imovelIds.length
         ? supabase.from("imoveis").select("id, codigo, titulo").in("id", imovelIds)
-        : Promise.resolve({ data: [] as any[] }),
+        : Promise.resolve({ data: [] as any[], error: null }),
     ]);
+    if (contasError || imoveisError) {
+      toast.error((contasError ?? imoveisError)?.message ?? "Erro ao carregar fechamentos");
+      setRows([]);
+      setResponsaveis([]);
+      setLoadError(true);
+      setLoading(false);
+      return;
+    }
     const cMap = new Map((contas ?? []).map((c: any) => [c.id, c]));
     const iMap = new Map((imoveis ?? []).map((i: any) => [i.id, i]));
     const pMap = new Map((profs ?? []).map((p: any) => [p.user_id, p.nome]));
@@ -84,11 +100,9 @@ export default function FechamentosReport() {
       };
     });
 
-    const respSet = new Map<string, string>();
-    enriched.forEach((r) => {
-      if (r.conta_responsavel_id) respSet.set(r.conta_responsavel_id, r.responsavel_nome ?? "Sem nome");
-    });
-    setResponsaveis([...respSet.entries()].map(([user_id, nome]) => ({ user_id, nome })).sort((a, b) => a.nome.localeCompare(b.nome)));
+    const opcoes = listarResponsaveisFechamentos(profs ?? [], cargos ?? [], enriched);
+    setResponsaveis(opcoes);
+    setResponsavelId((atual) => atual === "todos" || opcoes.some((p) => p.user_id === atual) ? atual : "todos");
     setRows(enriched);
     setLoading(false);
   };
@@ -195,6 +209,7 @@ export default function FechamentosReport() {
           <select
             className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
             value={responsavelId}
+            disabled={loading || loadError}
             onChange={(e) => setResponsavelId(e.target.value)}
           >
             <option value="todos">Todos</option>
@@ -215,6 +230,13 @@ export default function FechamentosReport() {
           </Tabs>
         </div>
       </div>
+
+      {loadError && (
+        <div role="alert" className="flex items-center gap-3 text-destructive">
+          <p className="text-sm">Não foi possível carregar os fechamentos e responsáveis.</p>
+          <Button variant="outline" size="sm" onClick={load}>Tentar novamente</Button>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <Card className="p-4">
