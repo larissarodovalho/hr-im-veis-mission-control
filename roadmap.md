@@ -28,3 +28,9 @@
 - [x] Bloquear login, sessões anteriores e ações diretas de usuários desativados.
 - [x] Preservar cadastro, permissões, vínculos e relatórios históricos.
 - [x] Testar acesso, preservação de dados e o fluxo na tela.
+
+## Usuários desativados nos relatórios
+
+- [x] Preservar corretores desativados no filtro de Negócios fechados.
+- [x] Revisar relatórios e identificar responsáveis desativados sem mudar métricas.
+- [x] Testar preservação de histórico e bloqueio de acesso; conferir a tela.

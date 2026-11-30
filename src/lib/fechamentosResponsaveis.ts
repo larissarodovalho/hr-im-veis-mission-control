@@ -7,7 +7,7 @@ export function listarResponsaveisFechamentos(perfis: Perfil[], cargos: Cargo[],
   const nomes = new Map(perfis.map((p) => [p.user_id, p.nome.trim()]));
   const lista = new Map<string, string>();
   perfis.forEach((p) => {
-    if (p.ativo && corretores.has(p.user_id)) lista.set(p.user_id, p.nome.trim());
+    if (corretores.has(p.user_id)) lista.set(p.user_id, p.nome.trim());
   });
   fechamentos.forEach((f) => {
     if (f.conta_responsavel_id) {

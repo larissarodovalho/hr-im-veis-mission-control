@@ -1,3 +1,4 @@
+import { consultarPerfisRelatorios } from "@/lib/consultarPerfisRelatorios";
 // Etapa 15 — Relatório "Performance dos links dos imóveis".
 // Toda a agregação acontece no banco (RPC imovel_links_performance); o navegador
 // nunca carrega a base de eventos. Horários e agrupamentos por período usam America/Cuiaba.
@@ -42,7 +43,7 @@ export default function LinksImoveisReport() {
   const { inicioISO, fimISO, label, refreshKey } = useReportsPeriod();
   const [dados, setDados] = useState<Payload>({});
   const [loading, setLoading] = useState(true);
-  const [corretores, setCorretores] = useState<{ id: string; nome: string }[]>([]);
+  const [corretores, setCorretores] = useState<{ id: string; nome: string; nome_original: string }[]>([]);
 
   const [corretor, setCorretor] = useState("all");
   const [imovel, setImovel] = useState("");
@@ -54,10 +55,10 @@ export default function LinksImoveisReport() {
   const [comparacao, setComparacao] = useState<keyof Payload>("por_duracao");
 
   useEffect(() => {
-    supabase.from("profiles").select("user_id,nome").then(({ data }) => {
-      setCorretores((data ?? []).map((p: any) => ({ id: p.user_id, nome: p.nome || "Sem nome" })));
+    consultarPerfisRelatorios().then(({ data }) => {
+      setCorretores((data ?? []).map((p: any) => ({ id: p.user_id, nome: p.nome, nome_original: p.nome_original })));
     });
-  }, []);
+  }, [refreshKey]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -83,7 +84,11 @@ export default function LinksImoveisReport() {
   useEffect(() => { load(); }, [load]);
 
   const k = dados.kpis;
-  const grupos = (dados[comparacao] as LinksPerfGrupo[] | undefined) ?? [];
+  const grupos = ((dados[comparacao] as LinksPerfGrupo[] | undefined) ?? []).map((g) => {
+    if (comparacao !== "por_corretor") return g;
+    const candidatos = corretores.filter((c) => c.id === g.chave || c.nome_original === g.chave);
+    return candidatos.length === 1 ? { ...g, chave: candidatos[0].nome } : g;
+  });
 
   const kpiCards = useMemo(() => {
     if (!k) return [];

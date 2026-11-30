@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { consultarPerfisRelatorios } from "@/lib/consultarPerfisRelatorios";
+import { criarRotuloResponsavel } from "@/lib/usuariosRelatorios";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -53,10 +55,12 @@ export default function CarteiraReport() {
       supabase.rpc("carteira_relatorio_corretores" as any, args),
       supabase.rpc("carteira_relatorio_lotes" as any, args),
       supabase.rpc("carteira_relatorio_motivos" as any, args),
-    ]).then(([c, l, m]) => {
+      consultarPerfisRelatorios(),
+    ]).then(([c, l, m, perfis]) => {
       if (!vivo) return;
-      setCorretores(((c.data ?? []) as unknown) as LinhaCorretor[]);
-      setLotes(((l.data ?? []) as unknown) as LinhaLote[]);
+      const rotulo = criarRotuloResponsavel(perfis.data ?? []);
+      setCorretores(((c.data ?? []) as unknown as LinhaCorretor[]).map((r) => ({ ...r, corretor_nome: rotulo(r.corretor_nome, r.corretor_id) })));
+      setLotes(((l.data ?? []) as unknown as LinhaLote[]).map((r) => ({ ...r, corretor_nome: rotulo(r.corretor_nome) })));
       setMotivos(((m.data ?? []) as unknown) as LinhaMotivo[]);
       setLoading(false);
     });

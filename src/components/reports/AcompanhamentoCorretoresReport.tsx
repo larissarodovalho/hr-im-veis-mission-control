@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { consultarPerfisRelatorios } from "@/lib/consultarPerfisRelatorios";
+import { criarRotuloResponsavel } from "@/lib/usuariosRelatorios";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -212,17 +214,29 @@ export default function AcompanhamentoCorretoresReport() {
     setLoading(true);
     setErroDiario(null);
     const parametros = { _inicio: inicioISO, _fim: fimISO, _prazo_dias: prazo, _origens_carteira: origens };
-    const [geral, diario] = await Promise.all([
+    const [geral, diario, perfis] = await Promise.all([
       supabase.rpc("acompanhamento_corretores" as any, parametros),
       supabase.rpc("acompanhamento_apurar_diario" as any, parametros),
+      consultarPerfisRelatorios(),
     ]);
     if (geral.error) toast.error("Erro ao carregar acompanhamento: " + geral.error.message);
     if (diario.error) {
       setErroDiario(diario.error.message);
       toast.error("Não foi possível calcular a produtividade diária.");
     }
-    setDados((geral.data as unknown as Dados) ?? null);
-    setDadosDiarios(diario.error ? null : ((diario.data as unknown as DadosDiarios) ?? null));
+    const rotulo = criarRotuloResponsavel(perfis.data ?? []);
+    const geralDados = (geral.data as unknown as Dados) ?? null;
+    const diarioDados = diario.error ? null : ((diario.data as unknown as DadosDiarios) ?? null);
+    setDados(geralDados ? {
+      ...geralDados,
+      corretores: geralDados.corretores.map((c) => ({ ...c, corretor_nome: rotulo(c.corretor_nome, c.responsavel_id) })),
+      contas_detalhe: geralDados.contas_detalhe.map((c) => ({ ...c, corretor_nome: rotulo(c.corretor_nome) })),
+    } : null);
+    setDadosDiarios(diarioDados ? {
+      ...diarioDados,
+      corretores: diarioDados.corretores.map((c) => ({ ...c, corretor_nome: rotulo(c.corretor_nome, c.responsavel_id) })),
+      serie: diarioDados.serie.map((c) => ({ ...c, corretor_nome: rotulo(c.corretor_nome, c.responsavel_id) })),
+    } : null);
     setLoading(false);
   }, [inicioISO, fimISO, prazo, origens, refreshKey]);
 

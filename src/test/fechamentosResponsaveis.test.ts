@@ -12,9 +12,9 @@ const perfis = [
 const cargos = perfis.map((p) => ({ user_id: p.user_id, role: p.user_id === "hans" ? "admin" : "corretor" }));
 
 describe("responsáveis em Negócios fechados", () => {
-  it("inclui todos os corretores ativos mesmo sem fechamentos", () => {
+  it("inclui corretores ativos e desativados mesmo sem fechamentos", () => {
     expect(listarResponsaveisFechamentos(perfis, cargos, []).map((p) => p.nome)).toEqual([
-      "Douglas Torres", "Gabriele Nunes", "Jorge Paulo Teixeira", "Rafael Filimberti",
+      "Corretor desativado", "Douglas Torres", "Gabriele Nunes", "Jorge Paulo Teixeira", "Rafael Filimberti",
     ]);
   });
 
@@ -29,5 +29,12 @@ describe("responsáveis em Negócios fechados", () => {
       { conta_responsavel_id: "gabriele" }, { conta_responsavel_id: "gabriele" },
     ]);
     expect(lista.filter((p) => p.user_id === "gabriele")).toHaveLength(1);
+  });
+
+  it("desativar Rafael não altera suas opções em nenhum período", () => {
+    const desativados = perfis.map((p) => p.user_id === "rafael" ? { ...p, ativo: false } : p);
+    expect(listarResponsaveisFechamentos(desativados, cargos, [])).toEqual(listarResponsaveisFechamentos(perfis, cargos, []));
+    const registros = [{ conta_responsavel_id: "rafael" }, { conta_responsavel_id: "rafael" }];
+    expect(listarResponsaveisFechamentos(desativados, cargos, registros).filter((p) => p.user_id === "rafael")).toHaveLength(1);
   });
 });

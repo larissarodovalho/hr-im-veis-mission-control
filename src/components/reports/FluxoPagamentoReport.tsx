@@ -1,3 +1,4 @@
+import { consultarPerfisRelatorios } from "@/lib/consultarPerfisRelatorios";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
@@ -61,7 +62,7 @@ export default function FluxoPagamentoReport() {
       const { data } = await supabase.from("imoveis").select("id,codigo,titulo").in("id", imIds.slice(i, i + 200)); ims.push(...(data ?? []));
     }
     const [{ data: profs }, { data: parcs }] = await Promise.all([
-      supabase.from("profiles").select("user_id,nome"),
+      consultarPerfisRelatorios(),
       supabase.from("corretores_parceiros").select("id,nome"),
     ]);
     setParcelas(all);

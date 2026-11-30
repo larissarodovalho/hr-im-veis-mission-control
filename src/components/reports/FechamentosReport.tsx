@@ -1,3 +1,4 @@
+import { consultarPerfisRelatorios } from "@/lib/consultarPerfisRelatorios";
 import { useEffect, useMemo, useState } from "react";
 import { safeRows, safeCell } from "@/lib/csvSafe";
 import { supabase } from "@/integrations/supabase/client";
@@ -58,7 +59,7 @@ export default function FechamentosReport() {
         .lte("data_fechamento", fim)
         .order("data_fechamento", { ascending: false }),
       supabase.from("vendas").select("id,conta_id,imovel_id,cliente_nome,data_venda,valor_venda,corretor_id,corretor_vendedor_id,corretor_captador_id").order("data_venda", { ascending: false }),
-      supabase.from("profiles").select("user_id, nome, ativo"),
+      consultarPerfisRelatorios(),
       supabase.from("user_roles").select("user_id, role").eq("role", "corretor"),
     ]);
     const queryError = error ?? vendasError ?? profilesError ?? cargosError;

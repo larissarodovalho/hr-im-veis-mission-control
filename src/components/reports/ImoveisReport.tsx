@@ -1,3 +1,4 @@
+import { consultarPerfisRelatorios } from "@/lib/consultarPerfisRelatorios";
 import { dayKeyCRM } from "@/lib/datetime";
 import { safeRows, safeCell } from "@/lib/csvSafe";
 import { useEffect, useMemo, useState } from "react";
@@ -85,7 +86,7 @@ export default function ImoveisReport() {
         supabase.from("oportunidades").select("id, estagio, valor_alvo, created_at"),
         supabase.from("captacoes_imovel").select("id, estagio, created_at, updated_at"),
         supabase.from("corretores_parceiros").select("id, nome, ativo, cidade, estado"),
-        supabase.from("profiles").select("user_id, nome"),
+        consultarPerfisRelatorios(),
       ]);
       setImoveis(im.data ?? []);
       setPropostas(pr.data ?? []);

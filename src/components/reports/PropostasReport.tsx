@@ -1,3 +1,4 @@
+import { consultarPerfisRelatorios } from "@/lib/consultarPerfisRelatorios";
 import { useEffect, useMemo, useState } from "react";
 import { safeRows, safeCell } from "@/lib/csvSafe";
 import { supabase } from "@/integrations/supabase/client";
@@ -66,7 +67,7 @@ export default function PropostasReport() {
         .gte("data_proposta", inicio)
         .lte("data_proposta", fim)
         .order("data_proposta", { ascending: false }),
-      supabase.from("profiles").select("user_id, nome"),
+      consultarPerfisRelatorios(),
     ]);
     if (error) {
       toast.error(error.message);

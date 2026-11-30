@@ -1,3 +1,4 @@
+import { consultarPerfisRelatorios } from "@/lib/consultarPerfisRelatorios";
 import { useReportsPeriod } from "@/hooks/useReportsPeriod";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -46,7 +47,7 @@ export default function OportunidadesReport({ inicioISO, fimISO }: { inicioISO: 
         ids.length ? supabase.from("oportunidade_visitas").select("*").in("oportunidade_id", ids) : Promise.resolve({ data: [] as any[] }),
         ids.length ? supabase.from("oportunidade_propostas").select("*").in("oportunidade_id", ids) : Promise.resolve({ data: [] as any[] }),
         supabase.from("conta_fechamentos").select("*").not("oportunidade_id", "is", null),
-        supabase.from("profiles").select("user_id,nome"),
+        consultarPerfisRelatorios(),
         contaIds.length ? supabase.from("contas").select("id,nome,categoria").in("id", contaIds) : Promise.resolve({ data: [] as any[] }),
       ]);
       setOps(all);

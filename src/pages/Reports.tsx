@@ -1,3 +1,4 @@
+import { consultarPerfisRelatorios } from "@/lib/consultarPerfisRelatorios";
 import { useEffect, useState } from "react";
 import { safeRows, safeCell } from "@/lib/csvSafe";
 import { supabase } from "@/integrations/supabase/client";
@@ -97,7 +98,7 @@ function ReportsInner() {
       ...(sbOps ?? []).map((s: any) => ({ dono: s.corretor_id, standby_ate: s.standby_ate })),
     ];
     const [{ data: profiles }, { data: roles }, leads, contas, tarefas, opsGeradas, opsEncerradas] = await Promise.all([
-      supabase.from("profiles").select("user_id, nome"),
+      consultarPerfisRelatorios(),
       supabase.from("user_roles").select("user_id, role"),
       paginar((a, b) => supabase.from("leads").select("corretor_id").gte("created_at", inicioISO).lte("created_at", fimISO).range(a, b)),
       paginar((a, b) => supabase.from("contas").select("id, etapa_funil, tags, categoria, responsavel_id").gte("created_at", inicioISO).lte("created_at", fimISO).range(a, b)),
@@ -133,7 +134,7 @@ function ReportsInner() {
     setStats(linhas);
   }, [base, lista]);
 
-  const statsCorretores = stats.filter((s) => s.nome.trim().toLocaleLowerCase("pt-BR") !== "larissa rodovalho");
+  const statsCorretores = stats.filter((s) => base?.elegiveis.find((p: any) => p.user_id === s.user_id)?.nome_original.toLocaleLowerCase("pt-BR") !== "larissa rodovalho");
   const statsVisiveis = corretor === "todos" ? statsCorretores : statsCorretores.filter((s) => s.user_id === corretor);
 
   const carregarMetasVgv = async (): Promise<{ metasVgv: Record<string, MetaVgvCorretor>; metaHrx: MetaInstitucionalVgv }> => {

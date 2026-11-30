@@ -1,3 +1,4 @@
+import { consultarPerfisRelatorios } from "@/lib/consultarPerfisRelatorios";
 import { dayKeyCRM } from "@/lib/datetime";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -63,7 +64,7 @@ export default function FaturamentoReport() {
     setLoading(true);
     const [{ data: v }, { data: p }, { data: rs }] = await Promise.all([
       supabase.from("vendas").select("*").order("data_venda", { ascending: false }),
-      supabase.from("profiles").select("user_id,nome"),
+      consultarPerfisRelatorios(),
       supabase.from("user_roles").select("user_id, role").eq("role", "corretor"),
     ]);
     setVendas((v ?? []) as any);

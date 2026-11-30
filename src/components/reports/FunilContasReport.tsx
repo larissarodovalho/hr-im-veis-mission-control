@@ -1,3 +1,4 @@
+import { consultarPerfisRelatorios } from "@/lib/consultarPerfisRelatorios";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -115,7 +116,7 @@ export default function FunilContasReport(props: FunilProps = {}) {
         t.push(...((data ?? []) as Tarefa[]));
         if ((data ?? []).length < PAGE) break;
       }
-      const { data: p } = await supabase.from("profiles").select("user_id, nome");
+      const { data: p } = await consultarPerfisRelatorios();
       setContas(all);
       setTarefas((t ?? []) as Tarefa[]);
       setProfiles((p ?? []) as Profile[]);
