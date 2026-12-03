@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filtrarImoveisSite, formatarValorFiltroSite, valorFiltroSite } from "@/lib/siteImoveis";
+import { filtrarImoveisSite, formatarValorFiltroSite, valorFiltroSite, VALORES_FILTRO_SITE } from "@/lib/siteImoveis";
 
 const itens = [
   { id: "a", bairro: "Centro", tipo: "Casa", valor: 500000 },
@@ -8,10 +8,14 @@ const itens = [
   { id: "d", bairro: "Centro", tipo: "Casa", valor: null },
 ];
 describe("filtros de imóveis do site", () => {
-  it("filtra ao digitar parte do bairro, inclusive sem acentos", () => {
-    expect(filtrarImoveisSite(itens, "cen", null, null).map(i => i.id)).toEqual(["a", "b", "d"]);
-    expect(filtrarImoveisSite([{ bairro: "São Cristóvão", tipo: "Casa", valor: 500000 }], "sao cris", null, null)).toHaveLength(1);
-    expect(filtrarImoveisSite(itens, "inexistente", null, null)).toHaveLength(0);
+  it("restaura o filtro pelo bairro selecionado sem incluir nomes parciais", () => {
+    expect(filtrarImoveisSite(itens, "cen", null, null)).toHaveLength(0);
+    expect(filtrarImoveisSite(itens, "Centro", null, null).map(i => i.id)).toEqual(["a", "b", "d"]);
+  });
+  it("oferece valores de 500 mil até 20 milhões", () => {
+    expect(VALORES_FILTRO_SITE[0]).toBe(500000);
+    expect(VALORES_FILTRO_SITE.at(-1)).toBe(20000000);
+    expect(VALORES_FILTRO_SITE).toContain(1000000);
   });
   it("seleciona o bairro sem depender de espaços e maiúsculas", () => {
     expect(filtrarImoveisSite(itens, " centro ", null, null).map(i => i.id)).toEqual(["a", "b", "d"]);

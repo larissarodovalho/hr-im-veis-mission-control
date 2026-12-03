@@ -2,10 +2,10 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTituloPagina } from "@/hooks/useTituloPagina";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import CartaoImovel from "@/components/site/CartaoImovel";
 import FormularioContato from "@/components/site/FormularioContato";
-import { buscarImoveisCategoria, filtrarImoveisSite, formatarValorFiltroSite, valorFiltroSite, type CategoriaSite } from "@/lib/siteImoveis";
+import { buscarImoveisCategoria, filtrarImoveisSite, VALORES_FILTRO_SITE, valorFiltroSite, type CategoriaSite } from "@/lib/siteImoveis";
 import { linkWhatsApp } from "@/lib/siteConfig";
 
 const SECOES: Record<CategoriaSite, { subtitulo: string; vazio: string }> = {
@@ -55,18 +55,33 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
         <div className="site-filtros" role="group" aria-label="Filtros de imóveis">
           <div>
             <label htmlFor="bairro-filtro">bairro</label>
-            <Input id="bairro-filtro" className="site-filtro-campo" list="bairros-sugestoes" value={bairro} onChange={e => setBairro(e.target.value)} placeholder="todos os bairros" autoComplete="off" />
-            <datalist id="bairros-sugestoes">
-              {bairros.map(b => <option key={b} value={b} />)}
-            </datalist>
+            <Select value={bairro || "todos"} onValueChange={v => setBairro(v === "todos" ? "" : v)}>
+              <SelectTrigger id="bairro-filtro" className="site-filtro-campo"><SelectValue /></SelectTrigger>
+              <SelectContent className="site site-filtro-opcoes">
+                <SelectItem value="todos">todos os bairros</SelectItem>
+                {bairros.map(b => <SelectItem key={b} value={b}>{b}</SelectItem>)}
+              </SelectContent>
+            </Select>
           </div>
           <div>
             <label htmlFor="valor-minimo">valor mínimo (R$)</label>
-            <Input id="valor-minimo" className="site-filtro-campo" inputMode="numeric" value={minimo} onChange={e => setMinimo(formatarValorFiltroSite(e.target.value))} placeholder="sem mínimo" />
+            <Select value={minimo || "sem"} onValueChange={v => setMinimo(v === "sem" ? "" : v)}>
+              <SelectTrigger id="valor-minimo" className="site-filtro-campo"><SelectValue /></SelectTrigger>
+              <SelectContent className="site site-filtro-opcoes">
+                <SelectItem value="sem">sem mínimo</SelectItem>
+                {VALORES_FILTRO_SITE.map(v => <SelectItem key={v} value={String(v)}>{v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 })}</SelectItem>)}
+              </SelectContent>
+            </Select>
           </div>
           <div>
             <label htmlFor="valor-maximo">valor máximo (R$)</label>
-            <Input id="valor-maximo" className="site-filtro-campo" inputMode="numeric" value={maximo} onChange={e => setMaximo(formatarValorFiltroSite(e.target.value))} placeholder="sem máximo" aria-invalid={intervaloInvalido} />
+            <Select value={maximo || "sem"} onValueChange={v => setMaximo(v === "sem" ? "" : v)}>
+              <SelectTrigger id="valor-maximo" className="site-filtro-campo" aria-invalid={intervaloInvalido}><SelectValue /></SelectTrigger>
+              <SelectContent className="site site-filtro-opcoes">
+                <SelectItem value="sem">sem máximo</SelectItem>
+                {VALORES_FILTRO_SITE.map(v => <SelectItem key={v} value={String(v)}>{v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 })}</SelectItem>)}
+              </SelectContent>
+            </Select>
           </div>
           {filtrosAtivos && <Button variant="link" className="site-link h-auto rounded-none px-0 font-extralight text-inherit justify-self-start" onClick={() => { setBairro(""); setMinimo(""); setMaximo(""); setTipo("Todos"); }}>limpar filtros</Button>}
         </div>

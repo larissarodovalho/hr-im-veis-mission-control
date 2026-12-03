@@ -17,14 +17,15 @@ export interface ImovelSite {
 
 const COLUNAS = "id, titulo, tipo, bairro, cidade, valor, area_total, area_construida, fotos, oportunidade, lancamento";
 
+export const VALORES_FILTRO_SITE = Array.from({ length: 40 }, (_, i) => (i + 1) * 500000);
+
 /** Filtros locais sobre todos os imóveis publicados da categoria, sem novas consultas. */
 export function filtrarImoveisSite<T extends Pick<ImovelSite, "bairro" | "valor" | "tipo">>(
   itens: T[], bairro: string, minimo: number | null, maximo: number | null, tipo = "Todos",
 ): T[] {
   return itens.filter(i => {
     if (tipo !== "Todos" && i.tipo !== tipo) return false;
-    const normalizar = (texto: string) => texto.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR");
-    if (bairro.trim() && !normalizar(i.bairro ?? "").includes(normalizar(bairro))) return false;
+    if (bairro && i.bairro?.trim().toLocaleLowerCase("pt-BR") !== bairro.trim().toLocaleLowerCase("pt-BR")) return false;
     if (minimo === null && maximo === null) return true;
     if (i.valor === null || !Number.isFinite(i.valor) || i.valor <= 0) return false;
     return (minimo === null || i.valor >= minimo) && (maximo === null || i.valor <= maximo);
