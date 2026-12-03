@@ -2,9 +2,11 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTituloPagina } from "@/hooks/useTituloPagina";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import CartaoImovel from "@/components/site/CartaoImovel";
 import FormularioContato from "@/components/site/FormularioContato";
-import { buscarImoveisCategoria, type CategoriaSite } from "@/lib/siteImoveis";
+import { buscarImoveisCategoria, filtrarImoveisSite, formatarValorFiltroSite, valorFiltroSite, type CategoriaSite } from "@/lib/siteImoveis";
 import { linkWhatsApp } from "@/lib/siteConfig";
 
 const SECOES: Record<CategoriaSite, { subtitulo: string; vazio: string }> = {
@@ -19,6 +21,9 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
   const titulo = categoria === "lancamentos" ? "lançamentos" : categoria;
   useTituloPagina(titulo);
   const [tipo, setTipo] = useState("Todos");
+  const [bairro, setBairro] = useState("");
+  const [minimo, setMinimo] = useState("");
+  const [maximo, setMaximo] = useState("");
   const consulta = useQuery({
     queryKey: ["site-imoveis-categoria", categoria],
     queryFn: () => buscarImoveisCategoria(categoria),
@@ -26,7 +31,12 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
     refetchInterval: 60_000,
   });
   const secao = SECOES[categoria];
-  const imoveis = (consulta.data ?? []).filter(imovel => categoria !== "casas" || tipo === "Todos" || imovel.tipo === tipo);
+  const bairros = [...new Set((consulta.data ?? []).map(i => i.bairro?.trim()).filter((b): b is string => Boolean(b)))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const valorMinimo = valorFiltroSite(minimo);
+  const valorMaximo = valorFiltroSite(maximo);
+  const intervaloInvalido = valorMinimo !== null && valorMaximo !== null && valorMinimo > valorMaximo;
+  const filtrosAtivos = Boolean(bairro || minimo || maximo || tipo !== "Todos");
+  const imoveis = filtrarImoveisSite(consulta.data ?? [], bairro, valorMinimo, valorMaximo, categoria === "casas" ? tipo : "Todos");
 
   return (
     <>
@@ -43,6 +53,29 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
             ))}
           </div>
         )}
+        <div className="site-filtros" role="group" aria-label="Filtros de imóveis">
+          <div>
+            <label htmlFor="bairro-filtro">bairro</label>
+            <Select value={bairro || "todos"} onValueChange={v => setBairro(v === "todos" ? "" : v)}>
+              <SelectTrigger id="bairro-filtro" className="site-filtro-campo"><SelectValue /></SelectTrigger>
+              <SelectContent className="site site-filtro-opcoes">
+                <SelectItem value="todos">todos os bairros</SelectItem>
+                {bairros.map(b => <SelectItem key={b} value={b}>{b}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <label htmlFor="valor-minimo">valor mínimo (R$)</label>
+            <Input id="valor-minimo" className="site-filtro-campo" inputMode="numeric" value={minimo} onChange={e => setMinimo(formatarValorFiltroSite(e.target.value))} placeholder="sem mínimo" />
+          </div>
+          <div>
+            <label htmlFor="valor-maximo">valor máximo (R$)</label>
+            <Input id="valor-maximo" className="site-filtro-campo" inputMode="numeric" value={maximo} onChange={e => setMaximo(formatarValorFiltroSite(e.target.value))} placeholder="sem máximo" aria-invalid={intervaloInvalido} />
+          </div>
+          {filtrosAtivos && <Button variant="link" className="site-link h-auto rounded-none px-0 font-extralight text-inherit justify-self-start" onClick={() => { setBairro(""); setMinimo(""); setMaximo(""); setTipo("Todos"); }}>limpar filtros</Button>}
+        </div>
+        {intervaloInvalido && <p className="site-form-aviso" role="alert">O valor máximo deve ser maior ou igual ao mínimo.</p>}
+        {!consulta.isLoading && !consulta.isError && <p className="site-abertura mt-6" role="status">{imoveis.length} {imoveis.length === 1 ? "imóvel encontrado" : "imóveis encontrados"}</p>}
         {consulta.isError ? (
           <div className="site-mais" role="alert">
             <p>Não foi possível carregar os imóveis agora.</p>
@@ -58,7 +91,7 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
           </div>
         ) : (
           <div className="site-mais">
-            <p className="site-abertura">{secao.vazio}</p>
+            <p className="site-abertura">{filtrosAtivos ? "Nenhum imóvel encontrado com os filtros selecionados." : secao.vazio}</p>
             <div className="site-mais">
               <a className="site-link" href={linkWhatsApp(`Olá! Gostaria de conhecer os imóveis da seção ${titulo}.`)} target="_blank" rel="noopener noreferrer">fale com a hr</a>
             </div>

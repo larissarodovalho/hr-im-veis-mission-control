@@ -17,6 +17,29 @@ export interface ImovelSite {
 
 const COLUNAS = "id, titulo, tipo, bairro, cidade, valor, area_total, area_construida, fotos, oportunidade, lancamento";
 
+/** Filtros locais sobre todos os imóveis publicados da categoria, sem novas consultas. */
+export function filtrarImoveisSite<T extends Pick<ImovelSite, "bairro" | "valor" | "tipo">>(
+  itens: T[], bairro: string, minimo: number | null, maximo: number | null, tipo = "Todos",
+): T[] {
+  return itens.filter(i => {
+    if (tipo !== "Todos" && i.tipo !== tipo) return false;
+    if (bairro && i.bairro?.trim().toLocaleLowerCase("pt-BR") !== bairro.trim().toLocaleLowerCase("pt-BR")) return false;
+    if (minimo === null && maximo === null) return true;
+    if (i.valor === null || !Number.isFinite(i.valor) || i.valor <= 0) return false;
+    return (minimo === null || i.valor >= minimo) && (maximo === null || i.valor <= maximo);
+  });
+}
+
+export function valorFiltroSite(texto: string): number | null {
+  const digitos = texto.replace(/\D/g, "");
+  return digitos ? Number(digitos) : null;
+}
+
+export function formatarValorFiltroSite(texto: string): string {
+  const valor = valorFiltroSite(texto);
+  return valor === null ? "" : valor.toLocaleString("pt-BR");
+}
+
 export type CategoriaSite = "casas" | "apartamentos" | "lotes" | "oportunidades" | "lancamentos";
 
 /** Categorias públicas seguem o tipo cadastrado; não inferir oportunidades por preço ou destaque. */

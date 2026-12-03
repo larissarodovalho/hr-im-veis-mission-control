@@ -736,6 +736,15 @@
   .site-numeros dd { font-size: 14px; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; }
 
   /* ---------- Formulário ---------- */
+  .site-filtros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 960px; margin: 40px auto 0; text-align: left; }
+  .site-filtros label { display: block; margin-bottom: 8px; font-size: 16px; color: hsl(var(--site-texto)); }
+  .site .site-filtro-campo { height: 48px; width: 100%; min-width: 0; padding: 10px 4px; border: 0; border-bottom: 1px solid hsl(var(--site-linha)); border-radius: 0; background: transparent; color: hsl(var(--site-marrom)); font: inherit; font-size: 18px; box-shadow: none; }
+  .site .site-filtro-campo:focus-visible { outline: 1px solid hsl(var(--site-marrom)); outline-offset: 3px; }
+  .site .site-filtro-campo::placeholder { color: hsl(var(--site-texto-suave)); }
+  .site.site-filtro-opcoes { border-radius: 0; box-shadow: none; border-color: hsl(var(--site-linha)); background: hsl(var(--site-bege)); color: hsl(var(--site-marrom)); }
+  .site.site-filtro-opcoes [role="option"] { font-weight: 300; border-radius: 0; }
+  .site.site-filtro-opcoes [role="option"][data-highlighted] { background: hsl(var(--site-menu)); color: hsl(var(--site-marrom)); }
+  @media (max-width: 640px) { .site-filtros { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
   .site-form { max-width: 820px; margin: 60px auto 0; }
   .site-form-linha { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 24px; }
   .site-form-linha input { flex: 1; min-width: 180px; }
