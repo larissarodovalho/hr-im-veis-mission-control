@@ -246,6 +246,20 @@
       "when": 1796325294009,
       "tag": "0034_leads_corretor_proprios",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796326354073,
+      "tag": "0035_chatwoot_lead_novo_quando_convertido",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796326453210,
+      "tag": "0036_chatwoot_lead_para_corretor_da_conta",
+      "breakpoints": true
     }
   ]
 }

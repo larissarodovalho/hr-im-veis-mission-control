@@ -38,15 +38,26 @@ Deno.serve(async (req) => {
     p_telefone: telefone,
     p_nome: nome,
   });
-  if (error) {
-    console.error("[chatwoot-webhook] falha ao registrar conversa", conversationId, error.message);
-    return json({ error: "Falha ao registrar a conversa" }, 500);
-  }
-
   const r = data as {
     lead_id: string; corretor_id: string | null; chatwoot_agent_id: number | null;
     criado: boolean; rodizio: boolean; ja_processado: boolean; atribuir: boolean;
-  };
+    reaberto?: boolean; etapa?: string; motivo?: string;
+  } | null;
+
+  // Sem lead gravado não há atribuição no Chatwoot: o erro fica registrado e o Chatwoot reenvia.
+  if (error || !r?.lead_id) {
+    console.error("[chatwoot-webhook] lead NÃO gravado; conversa não atribuída", JSON.stringify({
+      conversa: conversationId, contato: contactId, evento: (payload as any)?.event,
+      erro: error?.message ?? "função não devolveu o lead", codigo: error?.code, detalhe: error?.details,
+    }));
+    return json({ error: "Falha ao registrar a conversa" }, 500);
+  }
+
+  console.log("[chatwoot-webhook] conversa registrada", JSON.stringify({
+    conversa: conversationId, evento: (payload as any)?.event, lead: r.lead_id,
+    resultado: r.ja_processado ? "ja_ligado" : r.criado ? "lead_criado" : "lead_existente",
+    etapa: r.etapa, corretor_definido_por: r.motivo, rodizio: r.rodizio, reaberto: r.reaberto ?? false, corretor: r.corretor_id, agente: r.chatwoot_agent_id,
+  }));
 
   let atribuido = false;
   if (r.atribuir && r.chatwoot_agent_id) {

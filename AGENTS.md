@@ -11,3 +11,4 @@
 - Match WhatsApp contacts to leads by `leads.telefone_normalizado` (`telefone_chave`: digits, 55 prefix, ninth digit dropped), because Meta delivers Brazilian numbers without the ninth digit.
 - Record every `leads.corretor_id` change in `lead_atribuicoes` via the `leads_registrar_atribuicao` trigger, which also restricts reassignment to admin/gestor, so history and permission hold on every code path; client code changes the broker through `sincronizarLeadChatwoot`.
 - Keep Chatwoot API calls in Edge Functions (`_shared/chatwoot.ts`) and pure webhook parsing in `_shared/chatwoot-payload.ts`, because the token must never reach the browser and the parser is unit-tested from `src/test`.
+- In `chatwoot_receber_conversa`, reuse only leads with no `contas.lead_id_origem` row and pick the broker from an active account's `responsavel_id` before the round-robin, because converted leads are hidden from the Leads screen and existing clients stay with their broker.
