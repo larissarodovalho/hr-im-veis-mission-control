@@ -8,6 +8,11 @@ const itens = [
   { id: "d", bairro: "Centro", tipo: "Casa", valor: null },
 ];
 describe("filtros de imóveis do site", () => {
+  it("filtra ao digitar parte do bairro, inclusive sem acentos", () => {
+    expect(filtrarImoveisSite(itens, "cen", null, null).map(i => i.id)).toEqual(["a", "b", "d"]);
+    expect(filtrarImoveisSite([{ bairro: "São Cristóvão", tipo: "Casa", valor: 500000 }], "sao cris", null, null)).toHaveLength(1);
+    expect(filtrarImoveisSite(itens, "inexistente", null, null)).toHaveLength(0);
+  });
   it("seleciona o bairro sem depender de espaços e maiúsculas", () => {
     expect(filtrarImoveisSite(itens, " centro ", null, null).map(i => i.id)).toEqual(["a", "b", "d"]);
   });

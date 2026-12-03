@@ -23,7 +23,8 @@ export function filtrarImoveisSite<T extends Pick<ImovelSite, "bairro" | "valor"
 ): T[] {
   return itens.filter(i => {
     if (tipo !== "Todos" && i.tipo !== tipo) return false;
-    if (bairro && i.bairro?.trim().toLocaleLowerCase("pt-BR") !== bairro.trim().toLocaleLowerCase("pt-BR")) return false;
+    const normalizar = (texto: string) => texto.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR");
+    if (bairro.trim() && !normalizar(i.bairro ?? "").includes(normalizar(bairro))) return false;
     if (minimo === null && maximo === null) return true;
     if (i.valor === null || !Number.isFinite(i.valor) || i.valor <= 0) return false;
     return (minimo === null || i.valor >= minimo) && (maximo === null || i.valor <= maximo);
