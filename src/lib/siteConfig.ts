@@ -3,7 +3,6 @@
 export const SITE_MENU = [
   { rotulo: "casas", para: "/casas" },
   { rotulo: "apartamentos", para: "/apartamentos" },
-  { rotulo: "lotes", para: "/lotes" },
   { rotulo: "oportunidades", para: "/oportunidades" },
   { rotulo: "lançamentos", para: "/lancamentos" },
   { rotulo: "gi", para: "/gestao-inteligente" },
