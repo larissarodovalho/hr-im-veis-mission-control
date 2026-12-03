@@ -11,9 +11,10 @@ export interface ImovelSite {
   area_total: number | null;
   area_construida: number | null;
   fotos: string[] | null;
+  oportunidade?: boolean;
 }
 
-const COLUNAS = "id, titulo, tipo, bairro, cidade, valor, area_total, area_construida, fotos";
+const COLUNAS = "id, titulo, tipo, bairro, cidade, valor, area_total, area_construida, fotos, oportunidade";
 
 export type CategoriaSite = "casas" | "apartamentos" | "lotes" | "oportunidades";
 
@@ -25,21 +26,22 @@ export const TIPOS_POR_CATEGORIA: Record<CategoriaSite, readonly string[]> = {
   oportunidades: [],
 };
 
-export function pertenceCategoria(tipo: string | null, categoria: CategoriaSite): boolean {
+export function pertenceCategoria(tipo: string | null, categoria: CategoriaSite, oportunidade = false): boolean {
+  if (categoria === "oportunidades") return oportunidade;
   return tipo !== null && TIPOS_POR_CATEGORIA[categoria].includes(tipo);
 }
 
 /** A visão pública já restringe a disponíveis/publicados; paginação evita truncar a lista. */
 export async function buscarImoveisCategoria(categoria: CategoriaSite): Promise<ImovelSite[]> {
   const tipos = TIPOS_POR_CATEGORIA[categoria];
-  if (!tipos.length) return [];
   const itens: ImovelSite[] = [];
   const tamanho = 200;
   for (let inicio = 0; ; inicio += tamanho) {
-    const { data, error } = await (supabase
+    const consulta = supabase
       .from("imoveis_public" as any)
-      .select(COLUNAS)
-      .in("tipo", [...tipos])
+      .select(COLUNAS);
+    const filtro = categoria === "oportunidades" ? consulta.eq("oportunidade", true) : consulta.in("tipo", [...tipos]);
+    const { data, error } = await (filtro
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })
       .range(inicio, inicio + tamanho - 1) as any);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fichaImovel, linhaAreas, localImovel, precoImovel, pertenceCategoria, buscarImoveisCategoria } from "@/lib/siteImoveis";
+import { fichaImovel, linhaAreas, localImovel, precoImovel, pertenceCategoria } from "@/lib/siteImoveis";
 import { montarLeadDoSite } from "@/lib/siteConfig";
 
 describe("cartão de imóvel do site", () => {
@@ -78,8 +78,14 @@ describe("categorias públicas do CRM", () => {
   it("lotes inclui Terreno e Lote", () => {
     expect(["Casa", "Terreno", "Lote", "Apartamento"].filter(tipo => pertenceCategoria(tipo, "lotes"))).toEqual(["Terreno", "Lote"]);
   });
-  it("não inventa oportunidades sem classificação definida", async () => {
-    expect(pertenceCategoria("Casa", "oportunidades")).toBe(false);
-    expect(await buscarImoveisCategoria("oportunidades")).toEqual([]);
+  it("oportunidades depende da classificação explícita do CRM, independente do tipo", () => {
+    for (const tipo of ["Casa", "Apartamento", "Terreno"]) {
+      expect(pertenceCategoria(tipo, "oportunidades", true)).toBe(true);
+      expect(pertenceCategoria(tipo, "oportunidades", false)).toBe(false);
+    }
+  });
+  it("classificar como oportunidade não remove o imóvel da categoria original", () => {
+    expect(pertenceCategoria("Casa", "casas", true)).toBe(true);
+    expect(pertenceCategoria("Apartamento", "apartamentos", true)).toBe(true);
   });
 });

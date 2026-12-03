@@ -260,6 +260,13 @@
       "when": 1796326453210,
       "tag": "0036_chatwoot_lead_para_corretor_da_conta",
       "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1796340948520,
+      "tag": "0037_imoveis_classificacao_oportunidade",
+      "breakpoints": true
     }
   ]
 }

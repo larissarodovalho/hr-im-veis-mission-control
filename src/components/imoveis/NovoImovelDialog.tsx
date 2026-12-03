@@ -110,6 +110,7 @@ const empty = {
   cidade: "",
   estado: "",
   destaque: false,
+  oportunidade: false,
   publicado: true,
   matricula: "",
 };
@@ -205,6 +206,7 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
         cidade: form.cidade || null,
         estado: form.estado || null,
         destaque: form.destaque,
+        oportunidade: form.oportunidade,
         publicado: form.publicado,
         matricula: form.matricula || null,
         caracteristicas: caracs,
@@ -284,7 +286,11 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
               <Label>Matrícula (uso interno)</Label>
               <Input value={form.matricula} onChange={(e) => upd("matricula", e.target.value)} placeholder="Nº da matrícula no cartório" />
             </div>
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-6">
+              <div className="flex items-center gap-2">
+                <Switch id="oportunidade" checked={form.oportunidade} onCheckedChange={(v) => upd("oportunidade", v)} />
+                <Label htmlFor="oportunidade" className="cursor-pointer">Oportunidade</Label>
+              </div>
               <div className="flex items-center gap-2">
                 <Switch id="destaque" checked={form.destaque} onCheckedChange={(v) => upd("destaque", v)} />
                 <Label htmlFor="destaque" className="cursor-pointer">Imóvel em destaque</Label>

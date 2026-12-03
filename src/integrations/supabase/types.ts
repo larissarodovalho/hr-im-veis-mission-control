@@ -1880,6 +1880,7 @@ export type Database = {
           id: string
           matricula: string | null
           numero: string | null
+          oportunidade: boolean
           pagamento_anual_anos: number | null
           proprietario_id: string | null
           publicado: boolean
@@ -1924,6 +1925,7 @@ export type Database = {
           id?: string
           matricula?: string | null
           numero?: string | null
+          oportunidade?: boolean
           pagamento_anual_anos?: number | null
           proprietario_id?: string | null
           publicado?: boolean
@@ -1967,6 +1969,7 @@ export type Database = {
           id?: string
           matricula?: string | null
           numero?: string | null
+          oportunidade?: boolean
           pagamento_anual_anos?: number | null
           proprietario_id?: string | null
           publicado?: boolean
@@ -4705,6 +4708,7 @@ export type Database = {
           fotos: string[] | null
           id: string | null
           numero: string | null
+          oportunidade: boolean | null
           quartos: number | null
           status: string | null
           suites: number | null
@@ -4737,6 +4741,7 @@ export type Database = {
           fotos?: string[] | null
           id?: string | null
           numero?: string | null
+          oportunidade?: boolean | null
           quartos?: number | null
           status?: string | null
           suites?: number | null
@@ -4768,6 +4773,7 @@ export type Database = {
           fotos?: string[] | null
           id?: string | null
           numero?: string | null
+          oportunidade?: boolean | null
           quartos?: number | null
           status?: string | null
           suites?: number | null
