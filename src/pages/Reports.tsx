@@ -29,6 +29,7 @@ import OportunidadesReport from "@/components/reports/OportunidadesReport";
 import CarteiraReport from "@/components/reports/CarteiraReport";
 import AcompanhamentoCorretoresReport from "@/components/reports/AcompanhamentoCorretoresReport";
 import LinksImoveisReport from "@/components/reports/LinksImoveisReport";
+import RodizioLeadsReport from "@/components/reports/RodizioLeadsReport";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ReportsPeriodProvider, useReportsPeriod, MESES_LABELS } from "@/hooks/useReportsPeriod";
 
@@ -222,6 +223,7 @@ function ReportsInner() {
           <TabsTrigger value="performance">Performance</TabsTrigger>
           <TabsTrigger value="acompanhamento">Acompanhamento</TabsTrigger>
           <TabsTrigger value="leads">Leads</TabsTrigger>
+          <TabsTrigger value="rodizio">Rodízio de leads</TabsTrigger>
           <TabsTrigger value="oportunidades">Oportunidades</TabsTrigger>
           <TabsTrigger value="fechamentos">Negócios fechados</TabsTrigger>
           <TabsTrigger value="propostas">Propostas</TabsTrigger>
@@ -239,6 +241,10 @@ function ReportsInner() {
         <TabsContent value="leads" className="space-y-4 md:space-y-6 mt-4">
           <FunilLeadsReport />
           <LeadsParaContasReport />
+        </TabsContent>
+
+        <TabsContent value="rodizio" className="mt-4">
+          <RodizioLeadsReport />
         </TabsContent>
 
         <TabsContent value="oportunidades" className="mt-4">
