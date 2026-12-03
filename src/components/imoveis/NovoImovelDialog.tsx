@@ -111,6 +111,7 @@ const empty = {
   estado: "",
   destaque: false,
   oportunidade: false,
+  lancamento: false,
   publicado: true,
   matricula: "",
 };
@@ -207,6 +208,7 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
         estado: form.estado || null,
         destaque: form.destaque,
         oportunidade: form.oportunidade,
+        lancamento: form.lancamento,
         publicado: form.publicado,
         matricula: form.matricula || null,
         caracteristicas: caracs,
@@ -290,6 +292,10 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
               <div className="flex items-center gap-2">
                 <Switch id="oportunidade" checked={form.oportunidade} onCheckedChange={(v) => upd("oportunidade", v)} />
                 <Label htmlFor="oportunidade" className="cursor-pointer">Oportunidade</Label>
+              </div>
+              <div className="flex items-center gap-2">
+                <Switch id="lancamento" checked={form.lancamento} onCheckedChange={(v) => upd("lancamento", v)} />
+                <Label htmlFor="lancamento" className="cursor-pointer">Lançamento</Label>
               </div>
               <div className="flex items-center gap-2">
                 <Switch id="destaque" checked={form.destaque} onCheckedChange={(v) => upd("destaque", v)} />

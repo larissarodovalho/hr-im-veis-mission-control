@@ -96,6 +96,7 @@ const App = () => (
                 element={<CategoriaImoveisPage key="oportunidades" categoria="oportunidades" />}
               />
               <Route path="/lotes" element={<CategoriaImoveisPage key="lotes" categoria="lotes" />} />
+              <Route path="/lancamentos" element={<CategoriaImoveisPage key="lancamentos" categoria="lancamentos" />} />
               <Route
                 path="/venda-conosco"
                 element={

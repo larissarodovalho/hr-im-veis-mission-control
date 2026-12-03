@@ -12,11 +12,12 @@ export interface ImovelSite {
   area_construida: number | null;
   fotos: string[] | null;
   oportunidade?: boolean;
+  lancamento?: boolean;
 }
 
-const COLUNAS = "id, titulo, tipo, bairro, cidade, valor, area_total, area_construida, fotos, oportunidade";
+const COLUNAS = "id, titulo, tipo, bairro, cidade, valor, area_total, area_construida, fotos, oportunidade, lancamento";
 
-export type CategoriaSite = "casas" | "apartamentos" | "lotes" | "oportunidades";
+export type CategoriaSite = "casas" | "apartamentos" | "lotes" | "oportunidades" | "lancamentos";
 
 /** Categorias públicas seguem o tipo cadastrado; não inferir oportunidades por preço ou destaque. */
 export const TIPOS_POR_CATEGORIA: Record<CategoriaSite, readonly string[]> = {
@@ -24,10 +25,12 @@ export const TIPOS_POR_CATEGORIA: Record<CategoriaSite, readonly string[]> = {
   apartamentos: ["Apartamento"],
   lotes: ["Terreno", "Lote"],
   oportunidades: [],
+  lancamentos: [],
 };
 
-export function pertenceCategoria(tipo: string | null, categoria: CategoriaSite, oportunidade = false): boolean {
+export function pertenceCategoria(tipo: string | null, categoria: CategoriaSite, oportunidade = false, lancamento = false): boolean {
   if (categoria === "oportunidades") return oportunidade;
+  if (categoria === "lancamentos") return lancamento;
   return tipo !== null && TIPOS_POR_CATEGORIA[categoria].includes(tipo);
 }
 
@@ -40,7 +43,9 @@ export async function buscarImoveisCategoria(categoria: CategoriaSite): Promise<
     const consulta = supabase
       .from("imoveis_public" as any)
       .select(COLUNAS);
-    const filtro = categoria === "oportunidades" ? consulta.eq("oportunidade", true) : consulta.in("tipo", [...tipos]);
+    const filtro = categoria === "oportunidades" ? consulta.eq("oportunidade", true)
+      : categoria === "lancamentos" ? consulta.eq("lancamento", true)
+      : consulta.in("tipo", [...tipos]);
     const { data, error } = await (filtro
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })

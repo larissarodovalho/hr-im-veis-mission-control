@@ -69,6 +69,12 @@ describe("ficha do imóvel", () => {
 });
 
 describe("categorias públicas do CRM", () => {
+  it("lançamentos exige marcação própria sem depender de oportunidade nem alterar tipo", () => {
+    expect(pertenceCategoria("Apartamento", "lancamentos", false, true)).toBe(true);
+    expect(pertenceCategoria("Apartamento", "lancamentos", true, false)).toBe(false);
+    expect(pertenceCategoria("Apartamento", "apartamentos", false, true)).toBe(true);
+    expect(pertenceCategoria("Apartamento", "oportunidades", false, true)).toBe(false);
+  });
   it("casas inclui Casa e Sobrado, nunca Apartamento ou Terreno", () => {
     expect(["Casa", "Sobrado", "Apartamento", "Terreno"].filter(tipo => pertenceCategoria(tipo, "casas"))).toEqual(["Casa", "Sobrado"]);
   });

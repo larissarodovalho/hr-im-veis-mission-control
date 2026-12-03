@@ -267,6 +267,13 @@
       "when": 1796340948520,
       "tag": "0037_imoveis_classificacao_oportunidade",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796341228235,
+      "tag": "0038_imoveis_classificacao_lancamento",
+      "breakpoints": true
     }
   ]
 }

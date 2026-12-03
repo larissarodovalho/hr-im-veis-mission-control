@@ -1878,6 +1878,7 @@ export type Database = {
           formas_pagamento: string[]
           fotos: string[] | null
           id: string
+          lancamento: boolean
           matricula: string | null
           numero: string | null
           oportunidade: boolean
@@ -1923,6 +1924,7 @@ export type Database = {
           formas_pagamento?: string[]
           fotos?: string[] | null
           id?: string
+          lancamento?: boolean
           matricula?: string | null
           numero?: string | null
           oportunidade?: boolean
@@ -1967,6 +1969,7 @@ export type Database = {
           formas_pagamento?: string[]
           fotos?: string[] | null
           id?: string
+          lancamento?: boolean
           matricula?: string | null
           numero?: string | null
           oportunidade?: boolean
@@ -4707,6 +4710,7 @@ export type Database = {
           finalidade: string | null
           fotos: string[] | null
           id: string | null
+          lancamento: boolean | null
           numero: string | null
           oportunidade: boolean | null
           quartos: number | null
@@ -4740,6 +4744,7 @@ export type Database = {
           finalidade?: string | null
           fotos?: string[] | null
           id?: string | null
+          lancamento?: boolean | null
           numero?: string | null
           oportunidade?: boolean | null
           quartos?: number | null
@@ -4772,6 +4777,7 @@ export type Database = {
           finalidade?: string | null
           fotos?: string[] | null
           id?: string | null
+          lancamento?: boolean | null
           numero?: string | null
           oportunidade?: boolean | null
           quartos?: number | null

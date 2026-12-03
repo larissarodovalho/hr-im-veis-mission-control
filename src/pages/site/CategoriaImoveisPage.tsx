@@ -12,10 +12,12 @@ const SECOES: Record<CategoriaSite, { subtitulo: string; vazio: string }> = {
   apartamentos: { subtitulo: "Apartamentos em Sinop.", vazio: "Nenhum apartamento publicado no momento." },
   lotes: { subtitulo: "Lotes para construir ou investir.", vazio: "Os lotes disponíveis serão publicados aqui. Fale com a HR para saber o que temos hoje." },
   oportunidades: { subtitulo: "Imóveis com condições especiais de negociação.", vazio: "Novas oportunidades serão publicadas aqui. Fale com a HR para receber as opções em primeira mão." },
+  lancamentos: { subtitulo: "Lançamentos imobiliários.", vazio: "Nenhum lançamento publicado no momento." },
 };
 
 export default function CategoriaImoveisPage({ categoria }: { categoria: CategoriaSite }) {
-  useTituloPagina(categoria);
+  const titulo = categoria === "lancamentos" ? "lançamentos" : categoria;
+  useTituloPagina(titulo);
   const [tipo, setTipo] = useState("Todos");
   const consulta = useQuery({
     queryKey: ["site-imoveis-categoria", categoria],
@@ -29,7 +31,7 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
   return (
     <>
       <section className="site-secao site-topo-interno">
-        <h1 className="site-titulo">{categoria}</h1>
+        <h1 className="site-titulo">{titulo}</h1>
         <p className="site-abertura">{secao.subtitulo}</p>
         {categoria === "casas" && (
           <div className="mt-10 flex justify-center gap-6 flex-wrap" role="group" aria-label="Tipo de casa">
@@ -58,7 +60,7 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
           <div className="site-mais">
             <p className="site-abertura">{secao.vazio}</p>
             <div className="site-mais">
-              <a className="site-link" href={linkWhatsApp(`Olá! Gostaria de conhecer os imóveis da seção ${categoria}.`)} target="_blank" rel="noopener noreferrer">fale com a hr</a>
+              <a className="site-link" href={linkWhatsApp(`Olá! Gostaria de conhecer os imóveis da seção ${titulo}.`)} target="_blank" rel="noopener noreferrer">fale com a hr</a>
             </div>
           </div>
         )}

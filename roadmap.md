@@ -1,5 +1,10 @@
 # Roadmap
 
+## Lançamentos
+
+- [x] Adicionar classificação no CRM e página no site após Oportunidades.
+- [x] Validar gravação, publicação e navegação.
+
 ## Categorias do site público
 
 - [x] Reordenar menu e separar casas/sobrados, apartamentos e lotes por tipo do CRM.

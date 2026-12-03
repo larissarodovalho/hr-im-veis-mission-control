@@ -5,6 +5,7 @@ export const SITE_MENU = [
   { rotulo: "apartamentos", para: "/apartamentos" },
   { rotulo: "lotes", para: "/lotes" },
   { rotulo: "oportunidades", para: "/oportunidades" },
+  { rotulo: "lançamentos", para: "/lancamentos" },
   { rotulo: "gi", para: "/gestao-inteligente" },
   { rotulo: "venda conosco", para: "/venda-conosco" },
 ] as const;

@@ -19,6 +19,14 @@ beforeEach(() => {
 });
 
 describe("consulta de oportunidades do site", () => {
+  it("consulta lançamentos publicados pela classificação do CRM, independente do tipo", async () => {
+    const imovel = { id: "lancamento-1", tipo: "Apartamento", lancamento: true };
+    banco.consulta.range.mockResolvedValueOnce({ data: [imovel], error: null });
+    expect(await buscarImoveisCategoria("lancamentos")).toEqual([imovel]);
+    expect(banco.from).toHaveBeenCalledWith("imoveis_public");
+    expect(banco.consulta.eq).toHaveBeenCalledWith("lancamento", true);
+    expect(banco.consulta.in).not.toHaveBeenCalled();
+  });
   it("consulta somente a visão publicada e a classificação marcada, sem restringir tipo", async () => {
     const imovel = { id: "oportunidade-1", tipo: "Apartamento", oportunidade: true };
     banco.consulta.range.mockResolvedValueOnce({ data: [imovel], error: null });
