@@ -38,3 +38,6 @@ verify_jwt = false
 
 [functions.hrx-export]
 verify_jwt = false
+
+[functions.chatwoot-webhook]
+verify_jwt = false

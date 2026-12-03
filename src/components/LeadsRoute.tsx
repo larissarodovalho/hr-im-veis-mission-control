@@ -7,7 +7,7 @@ export default function LeadsRoute({ children }: { children: ReactNode }) {
 
   if (loading) return null;
 
-  const permitido = roles.some((role) => role === "admin" || role === "gestor" || role === "marketing");
+  const permitido = roles.some((role) => role === "admin" || role === "gestor" || role === "marketing" || role === "corretor");
   if (!permitido) return <Navigate to="/crm/contas" replace />;
 
   return <>{children}</>;

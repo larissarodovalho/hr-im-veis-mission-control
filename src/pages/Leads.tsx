@@ -51,8 +51,10 @@ export default function Leads() {
   const [needsNurture, setNeedsNurture] = useState(false);
   const [periodo, setPeriodo] = useState<"todos" | "7" | "15" | "30">("todos");
   const [open, setOpen] = useState(false);
-  const { isAdmin, isGestor } = useRole();
+  const { isAdmin, isGestor, roles } = useRole();
   const canDelete = isAdmin;
+  // Corretor vê só os próprios leads e não cria leads manualmente.
+  const podeCriarLead = isAdmin || isGestor || (roles as string[]).includes("marketing");
   const navigate = useNavigate();
 
   const remove = async (id: string, name: string) => {
@@ -238,7 +240,7 @@ export default function Leads() {
             </Select>
           )}
           <div className="order-3 ml-auto md:ml-0">
-            <NewLeadDialog open={open} onOpenChange={setOpen} onCreated={load} userId={user?.id} />
+            {podeCriarLead && <NewLeadDialog open={open} onOpenChange={setOpen} onCreated={load} userId={user?.id} />}
           </div>
         </div>
       </header>

@@ -59,7 +59,7 @@ export function defaultForRole(key: MenuKey, roles: AppRole[]): boolean {
   const secretariaOnly =
     hasSecretaria && !isAdmin && !roles.includes("gestor") && !hasCorretor && !hasMarketing;
 
-  if (key === "leads") return isAdmin || isGestor || hasMarketing;
+  if (key === "leads") return isAdmin || isGestor || hasMarketing || hasCorretor;
 
   if (secretariaOnly) return key === "agenda" || key === "minha-conta";
   if (key === "carteira") return isAdmin || isGestor;
@@ -117,7 +117,7 @@ export function useMenuAccess() {
 
   const canAccess = useCallback(
     (key: MenuKey): boolean => {
-      if (key === "leads" && !roles.some((role) => role === "admin" || role === "gestor" || role === "marketing")) {
+      if (key === "leads" && !roles.some((role) => role === "admin" || role === "gestor" || role === "marketing" || role === "corretor")) {
         return false;
       }
       if (key in overrides) return overrides[key];

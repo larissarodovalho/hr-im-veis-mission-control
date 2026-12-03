@@ -22,6 +22,7 @@ import { fetchAiAssistant, saveAiAssistant } from "@/lib/siteSettings";
 import GoogleCalendarConnect from "@/components/configuracoes/GoogleCalendarConnect";
 import CarteiraConfigCard from "@/components/carteira/CarteiraConfigCard";
 import SharedCalendarCard from "@/components/configuracoes/SharedCalendarCard";
+import RodizioWhatsappTab from "@/components/configuracoes/RodizioWhatsappTab";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 
@@ -173,6 +174,7 @@ export default function ConfiguracoesPage() {
           <TabsTrigger value="empresa"><Building2 className="h-4 w-4 mr-1" />Empresa</TabsTrigger>
           <TabsTrigger value="site"><ImageIcon className="h-4 w-4 mr-1" />Site</TabsTrigger>
           <TabsTrigger value="meta-ads"><Facebook className="h-4 w-4 mr-1" />Meta Lead Ads</TabsTrigger>
+          <TabsTrigger value="rodizio"><MessageCircle className="h-4 w-4 mr-1" />Rodízio WhatsApp</TabsTrigger>
           <TabsTrigger value="minha-conta"><UserCircle className="h-4 w-4 mr-1" />Minha conta</TabsTrigger>
           <TabsTrigger value="notificacoes"><Bell className="h-4 w-4 mr-1" />Notificações</TabsTrigger>
           <TabsTrigger value="sistema"><Database className="h-4 w-4 mr-1" />Sistema</TabsTrigger>
@@ -180,6 +182,10 @@ export default function ConfiguracoesPage() {
 
         <TabsContent value="site">
           <SiteSettingsTab />
+        </TabsContent>
+
+        <TabsContent value="rodizio">
+          <RodizioWhatsappTab />
         </TabsContent>
 
         <TabsContent value="meta-ads">

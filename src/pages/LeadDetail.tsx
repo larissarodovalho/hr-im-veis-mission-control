@@ -28,6 +28,8 @@ import DuplicateAlert from "@/components/DuplicateAlert";
 import { useRole } from "@/hooks/useRole";
 import InteracaoAdminActions from "@/components/interacoes/InteracaoAdminActions";
 import { fmtDateTimeLong, toCuiabaInputValue, fromCuiabaInputValue } from "@/lib/datetime";
+import AbrirWhatsAppChatwoot from "@/components/leads/AbrirWhatsAppChatwoot";
+import { sincronizarLeadChatwoot } from "@/lib/chatwoot";
 
 type MeetingFormat = "escritorio" | "virtual" | "ligacao";
 const FORMAT_LABEL: Record<MeetingFormat, string> = {
@@ -63,7 +65,7 @@ export default function LeadDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { isAdmin } = useRole();
+  const { isAdmin, isGestor } = useRole();
   const [lead, setLead] = useState<any>(null);
   const [interacoes, setInteracoes] = useState<any[]>([]);
   const [reunioes, setReunioes] = useState<any[]>([]);
@@ -150,6 +152,20 @@ export default function LeadDetail() {
     load();
   };
 
+  /** Transferência de corretor: só admin/gestor; repete a atribuição no Chatwoot e grava no histórico. */
+  const transferirCorretor = async (corretorId: string | null) => {
+    try {
+      const r = await sincronizarLeadChatwoot(id!, corretorId);
+      if (r.chatwoot === "atribuido") toast.success("Lead transferido e conversa reatribuída no WhatsApp");
+      else if (r.chatwoot === "erro") toast.warning("Lead transferido, mas não foi possível reatribuir a conversa no WhatsApp");
+      else if (r.chatwoot === "sem_agente" && corretorId) toast.warning("Lead transferido. Este corretor não tem agente no Chatwoot; a conversa não foi reatribuída.");
+      else toast.success("Responsável atualizado");
+    } catch (e: any) {
+      toast.error(e?.message ?? "Não foi possível transferir o lead");
+    }
+    load();
+  };
+
   const addInteraction = async (e: React.FormEvent) => {
     e.preventDefault();
     const { error } = await supabase.from("interacoes").insert({
@@ -213,6 +229,7 @@ export default function LeadDetail() {
       ultima_interacao: new Date().toISOString(),
     }).eq("id", id);
     if (error) { setSavingSucesso(false); return toast.error(error.message); }
+    sincronizarLeadChatwoot(id!).catch(() => {});
     await supabase.from("interacoes").insert({
       lead_id: id!, tipo: "nota", resultado: "encaminhado",
       descricao: `Sucesso no contato — lead encaminhado para o corretor ${nome}. Conversa ativa iniciada.`,
@@ -233,6 +250,7 @@ export default function LeadDetail() {
       tipo_acompanhamento: "corretor",
     }).eq("id", id);
     if (error) { setSavingSemContato(false); return toast.error(error.message); }
+    sincronizarLeadChatwoot(id!).catch(() => {});
     await supabase.from("tarefas").insert({
       titulo: `Tentar contato manual com ${lead.nome}`,
       descricao: "A sequência inicial (mensagem, áudio, ligação) terminou sem resposta. Realizar tentativa manual de contato com o lead.",
@@ -624,7 +642,7 @@ export default function LeadDetail() {
               ))}
             </SelectContent>
           </Select>
-          <Select value={lead.corretor_id ?? "none"} onValueChange={v => updateLead({ corretor_id: v === "none" ? null : v })}>
+          <Select value={lead.corretor_id ?? "none"} disabled={!isGestor} onValueChange={v => transferirCorretor(v === "none" ? null : v)}>
             <SelectTrigger className="w-full sm:w-52 lg:w-56"><SelectValue placeholder="Responsável" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="none">Sem responsável</SelectItem>
@@ -931,6 +949,7 @@ export default function LeadDetail() {
               <MessageSquare className="h-4 w-4 mr-2" /> Chamar no WhatsApp
             </Button>
           )}
+          <AbrirWhatsAppChatwoot conversationId={lead.chatwoot_conversation_id} />
           <div className="pt-2"><Label className="text-xs">Observações</Label>
             <Textarea defaultValue={lead.observacoes ?? ""} onBlur={e => e.target.value !== lead.observacoes && updateLead({ observacoes: e.target.value })} rows={4} />
           </div>

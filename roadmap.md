@@ -34,3 +34,14 @@
 - [x] Preservar corretores desativados no filtro de Negócios fechados.
 - [x] Revisar relatórios e identificar responsáveis desativados sem mudar métricas.
 - [x] Testar preservação de histórico e bloqueio de acesso; conferir a tela.
+
+## Integração CRM × Chatwoot (WhatsApp)
+
+- [x] Banco: campos do Chatwoot em usuários e leads, estado do rodízio, histórico de atribuições
+- [x] Função `chatwoot-webhook` (recebe conversas, rodízio, atribuição no Chatwoot)
+- [x] Função `chatwoot-transferir-lead` (transferência por admin/gestor)
+- [x] Ficha do lead: botão "Abrir WhatsApp" e troca de corretor sincronizada
+- [x] Configurações: tela do rodízio (só admin)
+- [x] Corretor vê e abre apenas os próprios leads (RLS + menu + telas)
+- [x] Testes, deploy e verificação das telas
+- [ ] Cadastrar o webhook no Chatwoot e testar com uma mensagem real (depende da Larissa)

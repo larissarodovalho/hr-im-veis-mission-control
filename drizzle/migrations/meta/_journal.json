@@ -232,6 +232,20 @@
       "when": 1795606925446,
       "tag": "0032_inactive_user_private_storage_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796325197579,
+      "tag": "0033_chatwoot_rodizio",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796325294009,
+      "tag": "0034_leads_corretor_proprios",
+      "breakpoints": true
     }
   ]
 }
