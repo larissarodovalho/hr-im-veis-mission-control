@@ -25,6 +25,49 @@ export const SITE_CONTATOS = {
 const ROTAS_LEGADAS = ["/imoveis", "/imovel", "/sobre", "/contato"];
 
 export function ehPaginaLegada(pathname: string): boolean {
-  if (pathname === "/") return true;
   return ROTAS_LEGADAS.some((r) => pathname === r || pathname.startsWith(r + "/"));
+}
+
+/** Páginas que começam com foto ou vídeo em tela inteira: o cabeçalho fica transparente no topo. */
+export function temCapa(pathname: string): boolean {
+  return pathname === "/";
+}
+
+/** Páginas que já trazem o formulário de contato: o atalho flutuante não aparece nelas. */
+export function temFormulario(pathname: string): boolean {
+  return pathname === "/";
+}
+
+/** Tours no YouTube. O primeiro aparece em destaque na página inicial. */
+export const SITE_TOURS = [
+  {
+    id: "tZC5HfiYYkg",
+    titulo: "Tour pela casa de 23 milhões em Sinop · living, cozinha, cinema e closet",
+  },
+] as const;
+
+export interface DadosContato {
+  nome: string;
+  telefone: string;
+  email?: string;
+  mensagem?: string;
+}
+
+/**
+ * Lead gravado no CRM a partir do formulário do site. Entra em "Novo Lead",
+ * com a página de origem anotada nas observações.
+ */
+export function montarLeadDoSite(dados: DadosContato, pagina: string) {
+  const mensagem = dados.mensagem?.trim();
+  const origemPagina = `Enviado pelo site (${pagina}).`;
+  return {
+    nome: dados.nome.trim(),
+    telefone: dados.telefone.trim(),
+    email: dados.email?.trim() || null,
+    observacoes: mensagem ? `${mensagem}\n\n${origemPagina}` : origemPagina,
+    origem: "Formulário Site",
+    status: "novo",
+    etapa_funil: "Novo Lead",
+    tags: ["site"],
+  };
 }

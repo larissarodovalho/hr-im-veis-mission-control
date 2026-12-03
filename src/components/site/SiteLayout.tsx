@@ -6,7 +6,7 @@ import SiteLogo from "./SiteLogo";
 import SiteMenu from "./SiteMenu";
 import SiteFooter from "./SiteFooter";
 import { useTrackPageview } from "@/lib/siteAnalytics";
-import { ehPaginaLegada } from "@/lib/siteConfig";
+import { ehPaginaLegada, temCapa, temFormulario } from "@/lib/siteConfig";
 
 /** Moldura do site público: cabeçalho fixo, menu lateral, conteúdo e rodapé. */
 export default function SiteLayout() {
@@ -47,7 +47,7 @@ export default function SiteLayout() {
 
       <header
         className="site-cabecalho site-tipo"
-        data-sobre-foto={legado && !rolou}
+        data-sobre-foto={(legado || temCapa(pathname)) && !rolou}
         data-oculto={oculto && !menuAberto}
       >
         <Link to="/" className="site-logo" aria-label="HR Imóveis, página inicial">
@@ -73,9 +73,11 @@ export default function SiteLayout() {
         <Outlet />
       </main>
 
-      <button type="button" className="site-contato-flutuante site-tipo" onClick={() => setContatoAberto(true)}>
-        fale conosco
-      </button>
+      {!temFormulario(pathname) && (
+        <button type="button" className="site-contato-flutuante site-tipo" onClick={() => setContatoAberto(true)}>
+          fale conosco
+        </button>
+      )}
       <ContactFormDialog open={contatoAberto} onOpenChange={setContatoAberto} />
 
       <SiteFooter />

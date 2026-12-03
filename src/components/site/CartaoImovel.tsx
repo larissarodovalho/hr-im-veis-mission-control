@@ -1,0 +1,30 @@
+import { Link } from "react-router-dom";
+import { imagemOtimizada, IMG_CARD } from "@/lib/imagemOtimizada";
+import { linhaAreas, localImovel, precoImovel, type ImovelSite } from "@/lib/siteImoveis";
+
+/** Cartão de imóvel: foto 4:3, nome, local, áreas e preço. */
+export default function CartaoImovel({ imovel }: { imovel: ImovelSite }) {
+  const nome = imovel.titulo?.trim() || imovel.tipo || "Imóvel";
+  const local = localImovel(imovel);
+  const areas = linhaAreas(imovel);
+  const foto = imovel.fotos?.[0];
+
+  return (
+    <Link to={`/imovel/${imovel.id}`} className="site-card">
+      <div className="site-card-foto">
+        {foto && (
+          <img
+            src={imagemOtimizada(foto, IMG_CARD)}
+            alt={local ? `${nome}, ${local}` : nome}
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+      </div>
+      <h3>{nome}</h3>
+      {local && <p className="site-card-meta">{local}</p>}
+      {areas && <p className="site-card-meta">{areas}</p>}
+      <p className="site-card-preco">{precoImovel(imovel.valor)}</p>
+    </Link>
+  );
+}

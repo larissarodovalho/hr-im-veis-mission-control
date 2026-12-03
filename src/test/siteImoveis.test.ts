@@ -1,0 +1,55 @@
+import { describe, expect, it } from "vitest";
+import { linhaAreas, localImovel, precoImovel } from "@/lib/siteImoveis";
+import { montarLeadDoSite } from "@/lib/siteConfig";
+
+describe("cartão de imóvel do site", () => {
+  it("mostra terreno e área construída no formato do site", () => {
+    expect(linhaAreas({ area_total: 1718, area_construida: 1138 })).toBe("1.718 m² de terreno · 1.138 m² construídos");
+  });
+
+  it("omite a área que não foi cadastrada", () => {
+    expect(linhaAreas({ area_total: 558, area_construida: null })).toBe("558 m² de terreno");
+    expect(linhaAreas({ area_total: null, area_construida: null })).toBe("");
+  });
+
+  it("não mostra área digitada errada no cadastro (1.72 em vez de 1718)", () => {
+    expect(linhaAreas({ area_total: 1.72, area_construida: 1.138 })).toBe("");
+  });
+
+  it("sem preço, mostra Consulte o valor", () => {
+    expect(precoImovel(null)).toBe("Consulte o valor");
+    expect(precoImovel(0)).toBe("Consulte o valor");
+    expect(precoImovel(4980000).replace(/\s/g, " ")).toBe("R$ 4.980.000,00");
+  });
+
+  it("junta bairro e cidade", () => {
+    expect(localImovel({ bairro: "Condomínio Tuim", cidade: "Sinop " })).toBe("Condomínio Tuim · Sinop");
+    expect(localImovel({ bairro: null, cidade: "Sinop" })).toBe("Sinop");
+  });
+});
+
+describe("formulário do site", () => {
+  it("grava o contato como lead novo no CRM, com a página de origem", () => {
+    expect(
+      montarLeadDoSite(
+        { nome: " Ana ", telefone: "(66) 99999-0000", email: "", mensagem: "Procuro casa em condomínio" },
+        "página inicial",
+      ),
+    ).toEqual({
+      nome: "Ana",
+      telefone: "(66) 99999-0000",
+      email: null,
+      observacoes: "Procuro casa em condomínio\n\nEnviado pelo site (página inicial).",
+      origem: "Formulário Site",
+      status: "novo",
+      etapa_funil: "Novo Lead",
+      tags: ["site"],
+    });
+  });
+
+  it("sem mensagem, as observações trazem só a página de origem", () => {
+    expect(montarLeadDoSite({ nome: "Ana", telefone: "66999990000" }, "casas").observacoes).toBe(
+      "Enviado pelo site (casas).",
+    );
+  });
+});

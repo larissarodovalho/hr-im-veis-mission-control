@@ -82,6 +82,8 @@
     --site-menu: 32.7 11.8% 81.8%;        /* #D6D1CB menu lateral, foto vazia */
     --site-faixa: 0 0% 85.9%;             /* rgb(219 219 219), usar com / .55 */
     --site-veu: 0 0% 0%;                  /* véu atrás do menu, usar com / .25 */
+    --site-marrom-escuro: 20 26% 18%;     /* #3A2A22 fundo da capa e de vídeo vazio */
+    --site-noite: 17 30% 5%;              /* fundo da janela de vídeo */
     --site-legado: 0 0% 4%;               /* fundo das páginas antigas ainda não refeitas */
   }
 
@@ -341,7 +343,7 @@
     font-weight: 200;
     letter-spacing: 4px;
     text-transform: lowercase;
-    color: hsl(var(--site-marrom));
+    color: inherit;
     border-bottom: 1px solid currentColor;
     transition: opacity 0.4s;
   }
@@ -411,7 +413,213 @@
   .site-rodape a { transition: opacity 0.4s; }
   .site-rodape a:hover { opacity: 0.55; }
 
+  .site-tipo :where(h1, h2, h3, h4, blockquote) {
+    font-family: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+  }
+  .site-tipo :where(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .site-secao-branca { background: hsl(var(--site-branco)); }
+  .site-secao-marrom { background: hsl(var(--site-marrom)); color: hsl(var(--site-texto-claro)); }
+  .site-secao-marrom .site-titulo { color: hsl(var(--site-branco)); }
+  .site-mais { margin-top: 60px; text-align: center; }
+  .site-mais-linha { display: flex; flex-wrap: wrap; gap: 20px 48px; margin-top: 46px; }
+
+  /* ---------- Revelar ao entrar na tela ---------- */
+  .site-rv {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition: opacity 1s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .site-rv[data-visivel="true"] { opacity: 1; transform: none; }
+
+  /* ---------- Capa em vídeo ---------- */
+  .site-capa {
+    position: relative;
+    height: 100vh;
+    min-height: 520px;
+    overflow: hidden;
+    background: hsl(var(--site-marrom-escuro));
+  }
+  .site-capa video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .site-capa::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(hsl(var(--site-veu) / 0.4), hsl(var(--site-veu) / 0) 28%);
+  }
+
+  /* ---------- Cartões de imóvel ---------- */
+  .site-grade {
+    max-width: 1500px;
+    margin: 70px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 64px 32px;
+  }
+  .site-card { display: block; color: hsl(var(--site-texto)); line-height: 1.5; }
+  .site-card-foto {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: hsl(var(--site-menu));
+  }
+  .site-card-foto img { transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1); }
+  .site-card:hover .site-card-foto img { transform: scale(1.06); }
+  .site-card h3 {
+    margin-top: 22px;
+    font-size: 19px;
+    letter-spacing: 4px;
+    line-height: 1.45;
+    text-transform: uppercase;
+    color: hsl(var(--site-marrom));
+  }
+  .site-card-meta { margin-top: 6px; font-size: 16px; font-weight: 300; letter-spacing: 1.5px; }
+  .site-card-preco {
+    margin-top: 8px;
+    font-size: 21px;
+    letter-spacing: 1.5px;
+    color: hsl(var(--site-marrom));
+    font-variant-numeric: tabular-nums;
+  }
+  .site-vazio {
+    max-width: 720px;
+    margin: 60px auto 0;
+    padding: 60px 20px;
+    text-align: center;
+    border-top: 1px solid hsl(var(--site-linha));
+    border-bottom: 1px solid hsl(var(--site-linha));
+  }
+
+  /* ---------- Tours ---------- */
+  .site-tours { max-width: 1100px; margin: 70px auto 0; }
+  .site-tour { display: block; width: 100%; text-align: center; color: inherit; }
+  .site-tour-foto {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: hsl(var(--site-marrom-escuro));
+  }
+  .site-tour-foto img { transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s; }
+  .site-tour:hover .site-tour-foto img { transform: scale(1.06); opacity: 0.8; }
+  .site-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 58px;
+    height: 58px;
+    margin: -29px;
+    border: 1px solid hsl(var(--site-branco));
+    border-radius: 50%;
+    background: hsl(var(--site-veu) / 0.28);
+  }
+  .site-play::after {
+    content: "";
+    position: absolute;
+    left: 23px;
+    top: 19px;
+    border-left: 15px solid hsl(var(--site-branco));
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+  }
+  .site-tour p {
+    margin-top: 16px;
+    font-size: 22px;
+    letter-spacing: 4px;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+  .site-video {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 4vw 30px;
+    color: hsl(var(--site-branco));
+    background: hsl(var(--site-noite) / 0.94);
+  }
+  .site-video-quadro { width: min(1200px, 92vw, calc((100vh - 130px) * 16 / 9)); aspect-ratio: 16 / 9; }
+  .site-video iframe { width: 100%; height: 100%; border: 0; }
+  .site-video .site-fechar { top: 22px; right: 26px; }
+  .site-video-abrir { position: absolute; left: 26px; top: 26px; font-size: 15px; letter-spacing: 2px; }
+
+  /* ---------- Sobre nós ---------- */
+  .site-sobre {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .site-sobre .site-titulo { text-align: left; }
+  .site-sobre-foto img { height: auto; }
+  .site-sobre p { margin-top: 24px; line-height: 1.85; }
+  .site-sobre blockquote {
+    margin-top: 34px;
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 100;
+    letter-spacing: 2px;
+    line-height: 1.45;
+    color: hsl(var(--site-marrom));
+  }
+  .site-numeros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px 50px;
+    margin-top: 44px;
+    padding-top: 30px;
+    border-top: 1px solid hsl(var(--site-linha));
+    line-height: 1.5;
+  }
+  .site-numeros dt { font-size: 24px; letter-spacing: 2px; color: hsl(var(--site-marrom)); }
+  .site-numeros dd { font-size: 14px; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; }
+
+  /* ---------- Formulário ---------- */
+  .site-form { max-width: 820px; margin: 60px auto 0; }
+  .site-form-linha { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 24px; }
+  .site-form-linha input { flex: 1; min-width: 180px; }
+  .site-form input:not([type="checkbox"]),
+  .site-form textarea {
+    width: 100%;
+    padding: 14px 4px;
+    font: inherit;
+    font-size: 18px;
+    line-height: 1.5;
+    color: hsl(var(--site-marrom));
+    background: none;
+    border: 0;
+    border-bottom: 1px solid hsl(var(--site-linha));
+    border-radius: 0;
+    outline: none;
+  }
+  .site-form input:focus,
+  .site-form textarea:focus { border-bottom-color: hsl(var(--site-marrom)); }
+  .site-form ::placeholder { color: hsl(var(--site-texto-suave)); }
+  .site-form textarea { display: block; min-height: 110px; margin-bottom: 26px; resize: vertical; }
+  .site-form-aviso { margin-top: 24px; text-align: center; font-size: 16px; font-weight: 300; color: hsl(var(--site-marrom)); }
+  .site-link:disabled { opacity: 0.5; cursor: default; }
+  .site-politica { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.5; }
+  .site-politica input { flex: none; width: 16px; height: 16px; accent-color: hsl(var(--site-marrom)); }
+  .site-politica a { text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (max-width: 1100px) {
+    .site-grade { grid-template-columns: repeat(2, 1fr); }
+    .site-sobre { grid-template-columns: 1fr; gap: 50px; }
+  }
+
   @media (max-width: 720px) {
+    .site-grade { grid-template-columns: 1fr; }
+    .site-tour p { font-size: 18px; }
     .site-tipo { font-size: 18px; }
     .site-cabecalho { padding: 18px 20px; }
     .site-fechar { top: 22px; right: 20px; }
@@ -423,5 +631,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .site-cabecalho, .site-menu, .site-veu, .site-menu a { transition: none; }
+    .site-rv { opacity: 1; transform: none; transition: none; }
+    .site-card-foto img, .site-tour-foto img { transition: none; }
   }
 }
