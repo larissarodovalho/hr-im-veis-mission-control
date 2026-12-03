@@ -22,7 +22,7 @@ export const SITE_CONTATOS = {
  * Páginas que ainda usam o layout escuro anterior. Saem desta lista conforme
  * cada uma é refeita na nova identidade.
  */
-const ROTAS_LEGADAS = ["/imoveis", "/imovel", "/sobre", "/contato"];
+const ROTAS_LEGADAS = ["/imoveis", "/sobre", "/contato"];
 
 export function ehPaginaLegada(pathname: string): boolean {
   return ROTAS_LEGADAS.some((r) => pathname === r || pathname.startsWith(r + "/"));
@@ -30,12 +30,12 @@ export function ehPaginaLegada(pathname: string): boolean {
 
 /** Páginas que começam com foto ou vídeo em tela inteira: o cabeçalho fica transparente no topo. */
 export function temCapa(pathname: string): boolean {
-  return pathname === "/";
+  return pathname === "/" || pathname.startsWith("/imovel/");
 }
 
 /** Páginas que já trazem o formulário de contato: o atalho flutuante não aparece nelas. */
 export function temFormulario(pathname: string): boolean {
-  return pathname === "/";
+  return pathname === "/" || pathname.startsWith("/imovel/");
 }
 
 /** Tours no YouTube. O primeiro aparece em destaque na página inicial. */
@@ -70,4 +70,9 @@ export function montarLeadDoSite(dados: DadosContato, pagina: string) {
     etapa_funil: "Novo Lead",
     tags: ["site"],
   };
+}
+
+/** Link do WhatsApp do site com uma mensagem pronta. */
+export function linkWhatsApp(mensagem: string): string {
+  return `${SITE_CONTATOS.whatsappUrl}?text=${encodeURIComponent(mensagem)}`;
 }

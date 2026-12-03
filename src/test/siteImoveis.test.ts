@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { linhaAreas, localImovel, precoImovel } from "@/lib/siteImoveis";
+import { fichaImovel, linhaAreas, localImovel, precoImovel } from "@/lib/siteImoveis";
 import { montarLeadDoSite } from "@/lib/siteConfig";
 
 describe("cartão de imóvel do site", () => {
@@ -51,5 +51,19 @@ describe("formulário do site", () => {
     expect(montarLeadDoSite({ nome: "Ana", telefone: "66999990000" }, "casas").observacoes).toBe(
       "Enviado pelo site (casas).",
     );
+  });
+});
+
+describe("ficha do imóvel", () => {
+  it("lista só o que tem dado, com singular e plural", () => {
+    expect(
+      fichaImovel({ area_total: 370.91, area_construida: 287.57, quartos: 3, suites: 0, banheiros: 4, vagas: 1 }),
+    ).toEqual([
+      { valor: "371 m²", rotulo: "terreno" },
+      { valor: "288 m²", rotulo: "construída" },
+      { valor: "3", rotulo: "quartos" },
+      { valor: "4", rotulo: "banheiros" },
+      { valor: "1", rotulo: "vaga" },
+    ]);
   });
 });
