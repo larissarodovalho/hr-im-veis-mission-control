@@ -57,6 +57,7 @@ import ImovelDetalhePage from "@/pages/site/ImovelDetalhePage";
 import SobrePage from "@/pages/site/SobrePage";
 import ContatoPage from "@/pages/site/ContatoPage";
 import PaginaSecao from "@/pages/site/PaginaSecao";
+import CategoriaImoveisPage from "@/pages/site/CategoriaImoveisPage";
 
 const queryClient = new QueryClient();
 
@@ -79,7 +80,7 @@ const App = () => (
             {/* Site público na raiz */}
             <Route element={<SiteLayout />}>
               <Route path="/" element={<HomePage />} />
-              <Route path="/casas" element={<PaginaSecao titulo="casas" subtitulo="Casas e sobrados em Sinop." />} />
+              <Route path="/casas" element={<CategoriaImoveisPage key="casas" categoria="casas" />} />
               <Route
                 path="/gestao-inteligente"
                 element={
@@ -89,12 +90,12 @@ const App = () => (
                   />
                 }
               />
-              <Route path="/apartamentos" element={<PaginaSecao titulo="apartamentos" subtitulo="Apartamentos em Sinop." />} />
+              <Route path="/apartamentos" element={<CategoriaImoveisPage key="apartamentos" categoria="apartamentos" />} />
               <Route
                 path="/oportunidades"
-                element={<PaginaSecao titulo="oportunidades" subtitulo="Imóveis com condições especiais de negociação." />}
+                element={<CategoriaImoveisPage key="oportunidades" categoria="oportunidades" />}
               />
-              <Route path="/lotes" element={<PaginaSecao titulo="lotes" subtitulo="Lotes para construir ou investir." />} />
+              <Route path="/lotes" element={<CategoriaImoveisPage key="lotes" categoria="lotes" />} />
               <Route
                 path="/venda-conosco"
                 element={

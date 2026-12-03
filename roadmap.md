@@ -1,5 +1,11 @@
 # Roadmap
 
+## Categorias do site público
+
+- [x] Reordenar menu e separar casas/sobrados, apartamentos e lotes por tipo do CRM.
+- [x] Conferir categorias, navegação e visual no computador e celular.
+- [ ] Definir quais imóveis entram em Oportunidades (aguarda critério da Larissa; cadastro não possui classificação específica).
+
 ## Vendas do Rafael em Negócios fechados
 
 - [x] Exibir vendas lançadas em Imóveis por vendedor/captador, mantendo fechamentos de contas separados.

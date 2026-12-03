@@ -15,6 +15,41 @@ export interface ImovelSite {
 
 const COLUNAS = "id, titulo, tipo, bairro, cidade, valor, area_total, area_construida, fotos";
 
+export type CategoriaSite = "casas" | "apartamentos" | "lotes" | "oportunidades";
+
+/** Categorias públicas seguem o tipo cadastrado; não inferir oportunidades por preço ou destaque. */
+export const TIPOS_POR_CATEGORIA: Record<CategoriaSite, readonly string[]> = {
+  casas: ["Casa", "Sobrado"],
+  apartamentos: ["Apartamento"],
+  lotes: ["Terreno", "Lote"],
+  oportunidades: [],
+};
+
+export function pertenceCategoria(tipo: string | null, categoria: CategoriaSite): boolean {
+  return tipo !== null && TIPOS_POR_CATEGORIA[categoria].includes(tipo);
+}
+
+/** A visão pública já restringe a disponíveis/publicados; paginação evita truncar a lista. */
+export async function buscarImoveisCategoria(categoria: CategoriaSite): Promise<ImovelSite[]> {
+  const tipos = TIPOS_POR_CATEGORIA[categoria];
+  if (!tipos.length) return [];
+  const itens: ImovelSite[] = [];
+  const tamanho = 200;
+  for (let inicio = 0; ; inicio += tamanho) {
+    const { data, error } = await (supabase
+      .from("imoveis_public" as any)
+      .select(COLUNAS)
+      .in("tipo", [...tipos])
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .range(inicio, inicio + tamanho - 1) as any);
+    if (error) throw error;
+    const pagina = (data ?? []) as ImovelSite[];
+    itens.push(...pagina);
+    if (pagina.length < tamanho) return itens;
+  }
+}
+
 /** Imóveis marcados como destaque no CRM, os mais recentes primeiro. */
 export async function buscarImoveisDestaque(limite = 6): Promise<ImovelSite[]> {
   const { data, error } = await (supabase

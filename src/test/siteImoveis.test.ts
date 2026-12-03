@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fichaImovel, linhaAreas, localImovel, precoImovel } from "@/lib/siteImoveis";
+import { fichaImovel, linhaAreas, localImovel, precoImovel, pertenceCategoria, buscarImoveisCategoria } from "@/lib/siteImoveis";
 import { montarLeadDoSite } from "@/lib/siteConfig";
 
 describe("cartão de imóvel do site", () => {
@@ -65,5 +65,21 @@ describe("ficha do imóvel", () => {
       { valor: "4", rotulo: "banheiros" },
       { valor: "1", rotulo: "vaga" },
     ]);
+  });
+});
+
+describe("categorias públicas do CRM", () => {
+  it("casas inclui Casa e Sobrado, nunca Apartamento ou Terreno", () => {
+    expect(["Casa", "Sobrado", "Apartamento", "Terreno"].filter(tipo => pertenceCategoria(tipo, "casas"))).toEqual(["Casa", "Sobrado"]);
+  });
+  it("apartamentos inclui apenas Apartamento", () => {
+    expect(["Casa", "Sobrado", "Apartamento", "Terreno"].filter(tipo => pertenceCategoria(tipo, "apartamentos"))).toEqual(["Apartamento"]);
+  });
+  it("lotes inclui Terreno e Lote", () => {
+    expect(["Casa", "Terreno", "Lote", "Apartamento"].filter(tipo => pertenceCategoria(tipo, "lotes"))).toEqual(["Terreno", "Lote"]);
+  });
+  it("não inventa oportunidades sem classificação definida", async () => {
+    expect(pertenceCategoria("Casa", "oportunidades")).toBe(false);
+    expect(await buscarImoveisCategoria("oportunidades")).toEqual([]);
   });
 });
