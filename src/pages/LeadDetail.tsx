@@ -396,13 +396,6 @@ export default function LeadDetail() {
     load();
   };
 
-  const openWhatsApp = () => {
-    if (!lead?.telefone) return toast.error("Lead sem telefone cadastrado");
-    const phone = normalizePhone(lead.telefone);
-    if (phone.length < 12) return toast.error("Telefone inválido");
-    window.open(`https://wa.me/${phone}`, "_blank", "noopener,noreferrer");
-  };
-
   const openConvert = async () => {
     const { data: existing } = await supabase.from("contas").select("id, nome").eq("lead_id_origem", lead.id).maybeSingle();
     if (existing) { toast.info(`Já convertido: ${existing.nome}`); navigate("/crm/contas"); return; }
@@ -944,11 +937,6 @@ export default function LeadDetail() {
           {lead.telefone && <div className="flex items-center gap-2 text-sm"><Phone className="h-4 w-4 text-muted-foreground" />{lead.telefone}</div>}
           {lead.email && <div className="flex items-center gap-2 text-sm"><Mail className="h-4 w-4 text-muted-foreground" />{lead.email}</div>}
           {lead.regiao && <div className="flex items-center gap-2 text-sm"><MapPin className="h-4 w-4 text-muted-foreground" />{lead.regiao}</div>}
-          {lead.telefone && (
-            <Button onClick={openWhatsApp} className="w-full bg-[#25D366] hover:bg-[#1ebe57] text-white">
-              <MessageSquare className="h-4 w-4 mr-2" /> Chamar no WhatsApp
-            </Button>
-          )}
           <AbrirWhatsAppChatwoot conversationId={lead.chatwoot_conversation_id} />
           <div className="pt-2"><Label className="text-xs">Observações</Label>
             <Textarea defaultValue={lead.observacoes ?? ""} onBlur={e => e.target.value !== lead.observacoes && updateLead({ observacoes: e.target.value })} rows={4} />
