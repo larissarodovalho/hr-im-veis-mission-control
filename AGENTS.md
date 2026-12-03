@@ -12,3 +12,6 @@
 - Record every `leads.corretor_id` change in `lead_atribuicoes` via the `leads_registrar_atribuicao` trigger, which also restricts reassignment to admin/gestor, so history and permission hold on every code path; client code changes the broker through `sincronizarLeadChatwoot`.
 - Keep Chatwoot API calls in Edge Functions (`_shared/chatwoot.ts`) and pure webhook parsing in `_shared/chatwoot-payload.ts`, because the token must never reach the browser and the parser is unit-tested from `src/test`.
 - In `chatwoot_receber_conversa`, reuse only leads with no `contas.lead_id_origem` row and pick the broker from an active account's `responsavel_id` before the round-robin, because converted leads are hidden from the Leads screen and existing clients stay with their broker.
+- Style the public site only through the `.site` wrapper, `--site-*` tokens and `site-*` classes in `src/index.css`; never change the global shadcn tokens or fonts for it, because the CRM shares them.
+- Keep public-site menu items, contact links and the list of pages still on the old dark layout in `src/lib/siteConfig.ts`, so header, side menu and footer stay in sync and a page leaves the legacy list when it is rebuilt.
+- Render public-site pages as children of the single `SiteLayout` route (`<Outlet />`), because header, side menu, analytics and footer must not be duplicated per page.

@@ -1,177 +1,84 @@
-import { Link, useLocation } from "react-router-dom";
-import { Phone, Mail, Instagram, Facebook, Menu, X, Mail as MailIcon } from "lucide-react";
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import hrLogo from "@/assets/logo-hr-branco.png";
+import { useCallback, useEffect, useState } from "react";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import ScrollToTop from "./ScrollToTop";
-import { useTrackPageview } from "@/lib/siteAnalytics";
 import ContactFormDialog from "./ContactFormDialog";
+import SiteLogo from "./SiteLogo";
+import SiteMenu from "./SiteMenu";
+import SiteFooter from "./SiteFooter";
+import { useTrackPageview } from "@/lib/siteAnalytics";
+import { ehPaginaLegada } from "@/lib/siteConfig";
 
-const navLinks = [
-  { label: "Início", to: "/" },
-  { label: "Imóveis", to: "/imoveis" },
-  { label: "Sobre", to: "/sobre" },
-  { label: "Contato", to: "/contato" },
-];
-
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
-  const location = useLocation();
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [contactOpen, setContactOpen] = useState(false);
+/** Moldura do site público: cabeçalho fixo, menu lateral, conteúdo e rodapé. */
+export default function SiteLayout() {
+  const { pathname } = useLocation();
+  const legado = ehPaginaLegada(pathname);
+  const [rolou, setRolou] = useState(false);
+  const [oculto, setOculto] = useState(false);
+  const [menuAberto, setMenuAberto] = useState(false);
+  const [contatoAberto, setContatoAberto] = useState(false);
   useTrackPageview();
 
+  // Fundo aparece depois de 60px; some ao rolar para baixo e volta ao rolar para cima.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    let ultimo = window.scrollY;
+    const aoRolar = () => {
+      const y = window.scrollY;
+      setRolou(y > 60);
+      if (Math.abs(y - ultimo) > 6) {
+        setOculto(y > ultimo && y > 120);
+        ultimo = y;
+      }
+    };
+    aoRolar();
+    window.addEventListener("scroll", aoRolar, { passive: true });
+    return () => window.removeEventListener("scroll", aoRolar);
   }, []);
 
-  useEffect(() => setMobileOpen(false), [location.pathname]);
+  useEffect(() => {
+    setMenuAberto(false);
+    setOculto(false);
+  }, [pathname]);
+
+  const fecharMenu = useCallback(() => setMenuAberto(false), []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0a0a0a] text-white">
+    <div className="site">
       <ScrollToTop />
-      {/* Sticky Nav */}
-      <motion.header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/5"
-            : "bg-transparent"
-        }`}
+
+      <header
+        className="site-cabecalho site-tipo"
+        data-sobre-foto={legado && !rolou}
+        data-oculto={oculto && !menuAberto}
       >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
-          <Link to="/">
-            <img src={hrLogo} alt="HR Imóveis" className="h-12 w-auto object-contain" />
-          </Link>
+        <Link to="/" className="site-logo" aria-label="HR Imóveis, página inicial">
+          <SiteLogo />
+        </Link>
+        <button
+          type="button"
+          className="site-hamburguer"
+          onClick={() => setMenuAberto(true)}
+          aria-label="Abrir menu"
+          aria-expanded={menuAberto}
+          aria-controls="site-menu"
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </header>
 
-          <nav className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                  location.pathname === link.to
-                    ? "bg-white/10 text-white"
-                    : "text-white/50 hover:text-white/80"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+      <SiteMenu aberto={menuAberto} aoFechar={fecharMenu} />
 
-          <div className="flex items-center gap-3">
-            <Link
-              to="/contato"
-              className="hidden sm:inline-flex px-5 py-1.5 rounded-full text-sm font-medium bg-white text-black hover:bg-white/90 transition-all"
-            >
-              Fale Conosco
-            </Link>
-            <button
-              className="md:hidden text-white/70"
-              onClick={() => setMobileOpen(!mobileOpen)}
-            >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
-        </div>
+      <main className={legado ? "flex-1 site-legado" : "flex-1 site-tipo"}>
+        <Outlet />
+      </main>
 
-        {/* Mobile menu */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-[#0a0a0a]/95 backdrop-blur-xl border-b border-white/5 overflow-hidden"
-            >
-              <div className="px-6 py-4 flex flex-col gap-1">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.to}
-                    to={link.to}
-                    className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
-                      location.pathname === link.to
-                        ? "bg-white/10 text-white"
-                        : "text-white/50"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.header>
-
-      {/* Main */}
-      <main className="flex-1">{children}</main>
-
-      {/* Floating contact form button */}
-      <button
-        onClick={() => setContactOpen(true)}
-        aria-label="Fale conosco"
-        className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-5 h-14 rounded-full shadow-lg shadow-black/40 bg-white text-black hover:scale-105 transition-transform text-sm font-medium"
-      >
-        <MailIcon className="h-4 w-4" />
-        Fale conosco
+      <button type="button" className="site-contato-flutuante site-tipo" onClick={() => setContatoAberto(true)}>
+        fale conosco
       </button>
-      <ContactFormDialog open={contactOpen} onOpenChange={setContactOpen} />
+      <ContactFormDialog open={contatoAberto} onOpenChange={setContatoAberto} />
 
-
-      {/* Footer — minimal Apple-style */}
-      <footer className="border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-6 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="md:col-span-2">
-              <div className="flex items-center gap-2.5 mb-4">
-              <img src={hrLogo} alt="HR Imóveis" className="h-10 w-auto object-contain" />
-              </div>
-              <p className="text-sm text-white/60 leading-relaxed max-w-sm">
-                Referência no mercado imobiliário de Sinop-MT. Imóveis de alto padrão com atendimento personalizado.
-              </p>
-              <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-white/10 bg-white/5">
-                <span className="text-white/80 text-sm font-medium tracking-wide">CRECI Jurídico 18.050</span>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-semibold text-white/60 uppercase tracking-wider mb-4">Navegação</h4>
-              <ul className="space-y-2">
-                {navLinks.map((link) => (
-                  <li key={link.to}>
-                    <Link to={link.to} className="text-sm text-white/60 hover:text-white/60 transition-colors">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-semibold text-white/60 uppercase tracking-wider mb-4">Contato</h4>
-              <ul className="space-y-2 text-sm text-white/60">
-                <li className="flex items-center gap-2"><Phone className="h-3 w-3" /> (66) 99995-5881</li>
-                <li className="flex items-center gap-2"><Mail className="h-3 w-3" /> contato@hrimoveis.com.br</li>
-              </ul>
-              <div className="flex gap-2 mt-4">
-                <a href="#" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors text-white/60 hover:text-white/60">
-                  <Instagram className="h-3.5 w-3.5" />
-                </a>
-                <a href="#" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors text-white/60 hover:text-white/60">
-                  <Facebook className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="border-t border-white/5 mt-8 pt-6 text-center text-[10px] text-white/50">
-            © {new Date().getFullYear()} HR Imóveis. Todos os direitos reservados.
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

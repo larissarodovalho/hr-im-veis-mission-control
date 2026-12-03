@@ -56,6 +56,7 @@ import ImoveisPage from "@/pages/site/ImoveisPage";
 import ImovelDetalhePage from "@/pages/site/ImovelDetalhePage";
 import SobrePage from "@/pages/site/SobrePage";
 import ContatoPage from "@/pages/site/ContatoPage";
+import PaginaSecao from "@/pages/site/PaginaSecao";
 
 const queryClient = new QueryClient();
 
@@ -76,11 +77,40 @@ const App = () => (
             <Route path="/l/:token" element={<LinkImovelPublico />} />
 
             {/* Site público na raiz */}
-            <Route path="/" element={<SiteLayout><HomePage /></SiteLayout>} />
-            <Route path="/imoveis" element={<SiteLayout><ImoveisPage /></SiteLayout>} />
-            <Route path="/imovel/:id" element={<SiteLayout><ImovelDetalhePage /></SiteLayout>} />
-            <Route path="/sobre" element={<SiteLayout><SobrePage /></SiteLayout>} />
-            <Route path="/contato" element={<SiteLayout><ContatoPage /></SiteLayout>} />
+            <Route element={<SiteLayout />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/casas" element={<PaginaSecao titulo="casas" subtitulo="Casas e sobrados em Sinop." />} />
+              <Route
+                path="/gestao-inteligente"
+                element={
+                  <PaginaSecao
+                    titulo="gestão inteligente"
+                    subtitulo="A forma mais precisa de vender um imóvel de alto padrão"
+                  />
+                }
+              />
+              <Route path="/apartamentos" element={<PaginaSecao titulo="apartamentos" subtitulo="Apartamentos em Sinop." />} />
+              <Route
+                path="/oportunidades"
+                element={<PaginaSecao titulo="oportunidades" subtitulo="Imóveis com condições especiais de negociação." />}
+              />
+              <Route path="/lotes" element={<PaginaSecao titulo="lotes" subtitulo="Lotes para construir ou investir." />} />
+              <Route
+                path="/venda-conosco"
+                element={
+                  <PaginaSecao
+                    titulo="venda conosco"
+                    subtitulo="Um imóvel de alto padrão não se vende pela quantidade de visitas, e sim pela qualidade de cada uma delas."
+                  />
+                }
+              />
+
+              {/* Páginas ainda no layout anterior */}
+              <Route path="/imoveis" element={<ImoveisPage />} />
+              <Route path="/imovel/:id" element={<ImovelDetalhePage />} />
+              <Route path="/sobre" element={<SobrePage />} />
+              <Route path="/contato" element={<ContatoPage />} />
+            </Route>
 
             {/* Redirects das URLs antigas do site */}
             <Route path="/site" element={<Navigate to="/" replace />} />

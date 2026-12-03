@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         sans: ["Montserrat", "system-ui", "sans-serif"],
         display: ["Montserrat", "system-ui", "sans-serif"],
+        kanit: ["Kanit", "system-ui", "sans-serif"],
       },
       backgroundImage: {
         'gradient-primary': 'var(--gradient-primary)',
@@ -62,6 +63,16 @@ export default {
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
+        },
+        site: {
+          bege: "hsl(var(--site-bege))",
+          branco: "hsl(var(--site-branco))",
+          marrom: "hsl(var(--site-marrom))",
+          texto: "hsl(var(--site-texto))",
+          "texto-suave": "hsl(var(--site-texto-suave))",
+          "texto-claro": "hsl(var(--site-texto-claro))",
+          linha: "hsl(var(--site-linha))",
+          menu: "hsl(var(--site-menu))",
         },
         success: "hsl(var(--success))",
         warning: "hsl(var(--warning))",
