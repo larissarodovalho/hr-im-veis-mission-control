@@ -17,7 +17,13 @@ export interface ImovelSite {
 
 const COLUNAS = "id, titulo, tipo, bairro, cidade, valor, area_total, area_construida, fotos, oportunidade, lancamento";
 
-export const VALORES_FILTRO_SITE = Array.from({ length: 40 }, (_, i) => (i + 1) * 500000);
+export const FAIXAS_VALOR_SITE = [
+  { id: "500mil-1mi", minimo: 500000, maximo: 1000000, rotulo: "R$ 500 mil a R$ 1 milhão" },
+  ...Array.from({ length: 19 }, (_, i) => ({
+    id: `${i + 1}mi-${i + 2}mi`, minimo: (i + 1) * 1000000, maximo: (i + 2) * 1000000,
+    rotulo: `R$ ${i + 1} ${i === 0 ? "milhão" : "milhões"} a R$ ${i + 2} milhões`,
+  })),
+];
 
 /** Filtros locais sobre todos os imóveis publicados da categoria, sem novas consultas. */
 export function filtrarImoveisSite<T extends Pick<ImovelSite, "bairro" | "valor" | "tipo">>(

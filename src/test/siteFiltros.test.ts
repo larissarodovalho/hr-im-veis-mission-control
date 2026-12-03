@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filtrarImoveisSite, formatarValorFiltroSite, valorFiltroSite, VALORES_FILTRO_SITE } from "@/lib/siteImoveis";
+import { filtrarImoveisSite, formatarValorFiltroSite, valorFiltroSite, FAIXAS_VALOR_SITE } from "@/lib/siteImoveis";
 
 const itens = [
   { id: "a", bairro: "Centro", tipo: "Casa", valor: 500000 },
@@ -12,10 +12,12 @@ describe("filtros de imóveis do site", () => {
     expect(filtrarImoveisSite(itens, "cen", null, null)).toHaveLength(0);
     expect(filtrarImoveisSite(itens, "Centro", null, null).map(i => i.id)).toEqual(["a", "b", "d"]);
   });
-  it("oferece valores de 500 mil até 20 milhões", () => {
-    expect(VALORES_FILTRO_SITE[0]).toBe(500000);
-    expect(VALORES_FILTRO_SITE.at(-1)).toBe(20000000);
-    expect(VALORES_FILTRO_SITE).toContain(1000000);
+  it("oferece faixas de 500 mil a 1 milhão, 1 a 2 milhões e até 20 milhões", () => {
+    expect(FAIXAS_VALOR_SITE[0]).toMatchObject({ minimo: 500000, maximo: 1000000 });
+    expect(FAIXAS_VALOR_SITE[1]).toMatchObject({ minimo: 1000000, maximo: 2000000 });
+    expect(FAIXAS_VALOR_SITE.at(-1)).toMatchObject({ minimo: 19000000, maximo: 20000000 });
+    const faixa = FAIXAS_VALOR_SITE[1];
+    expect(filtrarImoveisSite(itens, "", faixa.minimo, faixa.maximo).map(i => i.id)).toEqual(["b", "c"]);
   });
   it("seleciona o bairro sem depender de espaços e maiúsculas", () => {
     expect(filtrarImoveisSite(itens, " centro ", null, null).map(i => i.id)).toEqual(["a", "b", "d"]);

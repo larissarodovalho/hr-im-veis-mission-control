@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import CartaoImovel from "@/components/site/CartaoImovel";
 import FormularioContato from "@/components/site/FormularioContato";
-import { buscarImoveisCategoria, filtrarImoveisSite, VALORES_FILTRO_SITE, valorFiltroSite, type CategoriaSite } from "@/lib/siteImoveis";
+import { buscarImoveisCategoria, filtrarImoveisSite, FAIXAS_VALOR_SITE, type CategoriaSite } from "@/lib/siteImoveis";
 import { linkWhatsApp } from "@/lib/siteConfig";
 
 const SECOES: Record<CategoriaSite, { subtitulo: string; vazio: string }> = {
@@ -21,8 +21,7 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
   useTituloPagina(titulo);
   const [tipo, setTipo] = useState("Todos");
   const [bairro, setBairro] = useState("");
-  const [minimo, setMinimo] = useState("");
-  const [maximo, setMaximo] = useState("");
+  const [faixa, setFaixa] = useState("todas");
   const consulta = useQuery({
     queryKey: ["site-imoveis-categoria", categoria],
     queryFn: () => buscarImoveisCategoria(categoria),
@@ -31,11 +30,9 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
   });
   const secao = SECOES[categoria];
   const bairros = [...new Set((consulta.data ?? []).map(i => i.bairro?.trim()).filter((b): b is string => Boolean(b)))].sort((a, b) => a.localeCompare(b, "pt-BR"));
-  const valorMinimo = valorFiltroSite(minimo);
-  const valorMaximo = valorFiltroSite(maximo);
-  const intervaloInvalido = valorMinimo !== null && valorMaximo !== null && valorMinimo > valorMaximo;
-  const filtrosAtivos = Boolean(bairro || minimo || maximo || tipo !== "Todos");
-  const imoveis = filtrarImoveisSite(consulta.data ?? [], bairro, valorMinimo, valorMaximo, categoria === "casas" ? tipo : "Todos");
+  const faixaSelecionada = FAIXAS_VALOR_SITE.find(f => f.id === faixa);
+  const filtrosAtivos = Boolean(bairro || faixa !== "todas" || tipo !== "Todos");
+  const imoveis = filtrarImoveisSite(consulta.data ?? [], bairro, faixaSelecionada?.minimo ?? null, faixaSelecionada?.maximo ?? null, categoria === "casas" ? tipo : "Todos");
 
   return (
     <>
@@ -64,28 +61,17 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
             </Select>
           </div>
           <div>
-            <label htmlFor="valor-minimo">valor mínimo (R$)</label>
-            <Select value={minimo || "sem"} onValueChange={v => setMinimo(v === "sem" ? "" : v)}>
-              <SelectTrigger id="valor-minimo" className="site-filtro-campo"><SelectValue /></SelectTrigger>
+            <label htmlFor="faixa-valor">valor</label>
+            <Select value={faixa} onValueChange={setFaixa}>
+              <SelectTrigger id="faixa-valor" className="site-filtro-campo"><SelectValue /></SelectTrigger>
               <SelectContent className="site site-filtro-opcoes">
-                <SelectItem value="sem">sem mínimo</SelectItem>
-                {VALORES_FILTRO_SITE.map(v => <SelectItem key={v} value={String(v)}>{v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 })}</SelectItem>)}
+                <SelectItem value="todas">todos os valores</SelectItem>
+                {FAIXAS_VALOR_SITE.map(f => <SelectItem key={f.id} value={f.id}>{f.rotulo}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
-          <div>
-            <label htmlFor="valor-maximo">valor máximo (R$)</label>
-            <Select value={maximo || "sem"} onValueChange={v => setMaximo(v === "sem" ? "" : v)}>
-              <SelectTrigger id="valor-maximo" className="site-filtro-campo" aria-invalid={intervaloInvalido}><SelectValue /></SelectTrigger>
-              <SelectContent className="site site-filtro-opcoes">
-                <SelectItem value="sem">sem máximo</SelectItem>
-                {VALORES_FILTRO_SITE.map(v => <SelectItem key={v} value={String(v)}>{v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 })}</SelectItem>)}
-              </SelectContent>
-            </Select>
-          </div>
-          {filtrosAtivos && <Button variant="link" className="site-link h-auto rounded-none px-0 font-extralight text-inherit justify-self-start" onClick={() => { setBairro(""); setMinimo(""); setMaximo(""); setTipo("Todos"); }}>limpar filtros</Button>}
+          {filtrosAtivos && <Button variant="link" className="site-link h-auto rounded-none px-0 font-extralight text-inherit justify-self-start" onClick={() => { setBairro(""); setFaixa("todas"); setTipo("Todos"); }}>limpar filtros</Button>}
         </div>
-        {intervaloInvalido && <p className="site-form-aviso" role="alert">O valor máximo deve ser maior ou igual ao mínimo.</p>}
         {!consulta.isLoading && !consulta.isError && <p className="site-abertura mt-6" role="status">{imoveis.length} {imoveis.length === 1 ? "imóvel encontrado" : "imóveis encontrados"}</p>}
         {consulta.isError ? (
           <div className="site-mais" role="alert">

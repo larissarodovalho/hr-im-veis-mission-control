@@ -736,7 +736,7 @@
   .site-numeros dd { font-size: 14px; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; }
 
   /* ---------- Formulário ---------- */
-  .site-filtros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 960px; margin: 40px auto 0; text-align: left; }
+  .site-filtros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 960px; margin: 40px auto 0; text-align: left; }
   .site-filtros label { display: block; margin-bottom: 8px; font-size: 16px; color: hsl(var(--site-texto)); }
   .site .site-filtro-campo { height: 48px; width: 100%; min-width: 0; padding: 10px 4px; border: 0; border-bottom: 1px solid hsl(var(--site-linha)); border-radius: 0; background: transparent; color: hsl(var(--site-marrom)); font: inherit; font-size: 18px; box-shadow: none; }
   .site .site-filtro-campo:focus-visible { outline: 1px solid hsl(var(--site-marrom)); outline-offset: 3px; }
