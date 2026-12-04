@@ -32,6 +32,18 @@ describe("busca do site", () => {
     expect(filtrarBusca(itens, interpretarBuscaLocal("3 ou mais quartos")).map(i => i.id)).toEqual(["casa3", "ap3"]);
   });
 
+  it("banheiros e vagas também são quantidade exata", () => {
+    const lista = [
+      imovel({ id: "v2", banheiros: 2, vagas: 2 }),
+      imovel({ id: "v3", banheiros: 3, vagas: 3 }),
+      imovel({ id: "v4", banheiros: 4, vagas: 4 }),
+    ];
+    const achar = (texto: string) => filtrarBusca(lista, interpretarBuscaLocal(texto)).map(i => i.id);
+    expect(achar("3 banheiros")).toEqual(["v3"]);
+    expect(achar("2 vagas")).toEqual(["v2"]);
+    expect(achar("garagem para 3 carros")).toEqual(["v3"]);
+  });
+
   it("conta suítes como quartos", () => {
     expect(ids({ tipos: ["Apartamento"], quartos: 3 })).toEqual(["ap3"]);
     expect(interpretarBuscaLocal("apartamento 3 suítes").quartos).toBe(3);
