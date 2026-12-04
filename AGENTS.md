@@ -17,5 +17,6 @@
 - Style the public site only through the `.site` wrapper, `--site-*` tokens and `site-*` classes in `src/index.css`; never change the global shadcn tokens or fonts for it, because the CRM shares them.
 - Keep public-site menu items, contact links and the list of pages still on the old dark layout in `src/lib/siteConfig.ts`, so header, side menu and footer stay in sync and a page leaves the legacy list when it is rebuilt.
 - Derive legacy public WhatsApp helpers from `SITE_CONTATOS` and use native anchors for contact actions, because all site entry points must share one destination without popup-blocker failures.
+- Render public-site contact sections with `ContatoWhatsapp` (a native anchor to the official number) instead of a lead form, because the site owner wants every contact to enter through the WhatsApp chatbot queue; `site_receber_contato` stays in the database but has no UI caller.
 - Render public-site pages as children of the single `SiteLayout` route (`<Outlet />`), because header, side menu, analytics and footer must not be duplicated per page.
 - Reuse `CategoriaImoveisPage` and paginated `imoveis_public` queries for site categories; match recorded property types and explicit `imoveis.oportunidade` / `imoveis.lancamento` independently, because editorial classifications must not override CRM type or publication choices.

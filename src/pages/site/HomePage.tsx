@@ -6,13 +6,13 @@ import video720 from "@/assets/site/home-720.mp4.asset.json";
 import capa from "@/assets/site/home-capa.jpg.asset.json";
 import fotoEscritorio from "@/assets/site/sobre-escritorio.jpg.asset.json";
 import CartaoImovel from "@/components/site/CartaoImovel";
-import FormularioContato from "@/components/site/FormularioContato";
+import ContatoWhatsapp from "@/components/site/ContatoWhatsapp";
 import Revelar from "@/components/site/Revelar";
 import TourYoutube from "@/components/site/TourYoutube";
 import { SITE_CONTATOS, SITE_TOURS } from "@/lib/siteConfig";
 import { buscarImoveisDestaque } from "@/lib/siteImoveis";
 
-/** Página inicial: capa em vídeo, destaques, tours, sobre nós e fale conosco. */
+/** Página inicial: capa em vídeo, destaques, tours, sobre nós e fale conosco (WhatsApp). */
 export default function HomePage() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -126,7 +126,7 @@ export default function HomePage() {
           <p className="site-abertura">Conte o que você procura. Nossa equipe responde pelo WhatsApp.</p>
         </Revelar>
         <Revelar>
-          <FormularioContato pagina="página inicial" />
+          <ContatoWhatsapp mensagem="Olá! Vim pelo site da HR Imóveis e gostaria de atendimento." />
         </Revelar>
       </section>
     </>

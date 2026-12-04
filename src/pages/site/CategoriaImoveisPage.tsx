@@ -4,7 +4,7 @@ import { useTituloPagina } from "@/hooks/useTituloPagina";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import CartaoImovel from "@/components/site/CartaoImovel";
-import FormularioContato from "@/components/site/FormularioContato";
+import ContatoWhatsapp from "@/components/site/ContatoWhatsapp";
 import { buscarImoveisCategoria, filtrarImoveisSite, FAIXAS_VALOR_SITE, type CategoriaSite } from "@/lib/siteImoveis";
 import { linkWhatsApp } from "@/lib/siteConfig";
 
@@ -97,7 +97,7 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
       </section>
       <section className="site-secao site-secao-branca" id="contato">
         <h2 className="site-titulo">fale conosco</h2>
-        <FormularioContato pagina={categoria} />
+        <ContatoWhatsapp mensagem={`Olá! Gostaria de conhecer os imóveis da seção ${titulo}.`} />
       </section>
     </>
   );

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import FormularioContato from "@/components/site/FormularioContato";
+import ContatoWhatsapp from "@/components/site/ContatoWhatsapp";
 import FotosAmpliadas from "@/components/site/FotosAmpliadas";
 import Revelar from "@/components/site/Revelar";
 import { useTituloPagina } from "@/hooks/useTituloPagina";
@@ -196,10 +196,10 @@ export default function ImovelDetalhePage() {
       <section className="site-secao" id="contato">
         <Revelar>
           <h2 className="site-titulo">fale conosco</h2>
-          <p className="site-abertura">Tem interesse neste imóvel? Deixe seu contato e nossa equipe fala com você.</p>
+          <p className="site-abertura">Tem interesse neste imóvel? Fale com nossa equipe pelo WhatsApp.</p>
         </Revelar>
         <Revelar>
-          <FormularioContato pagina={`imóvel ${identificacao}`} />
+          <ContatoWhatsapp mensagem={`Olá! Tenho interesse no imóvel ${identificacao}.`} />
         </Revelar>
       </section>
 

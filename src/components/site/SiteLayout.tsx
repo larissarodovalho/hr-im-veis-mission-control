@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import ScrollToTop from "./ScrollToTop";
-import ContactFormDialog from "./ContactFormDialog";
 import SiteLogo from "./SiteLogo";
 import SiteMenu from "./SiteMenu";
 import SiteFooter from "./SiteFooter";
 import { useTrackPageview } from "@/lib/siteAnalytics";
-import { ehPaginaLegada, temCapa, temFormulario } from "@/lib/siteConfig";
+import { ehPaginaLegada, linkWhatsApp, temCapa, temFormulario } from "@/lib/siteConfig";
 
 /** Moldura do site público: cabeçalho fixo, menu lateral, conteúdo e rodapé. */
 export default function SiteLayout() {
@@ -15,7 +14,6 @@ export default function SiteLayout() {
   const [rolou, setRolou] = useState(false);
   const [oculto, setOculto] = useState(false);
   const [menuAberto, setMenuAberto] = useState(false);
-  const [contatoAberto, setContatoAberto] = useState(false);
   useTrackPageview();
 
   // Fundo aparece depois de 60px; some ao rolar para baixo e volta ao rolar para cima.
@@ -74,11 +72,15 @@ export default function SiteLayout() {
       </main>
 
       {!temFormulario(pathname) && (
-        <button type="button" className="site-contato-flutuante site-tipo" onClick={() => setContatoAberto(true)}>
-          fale conosco
-        </button>
+        <a
+          className="site-contato-flutuante site-tipo"
+          href={linkWhatsApp("Olá! Vim pelo site da HR Imóveis e gostaria de atendimento.")}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          chamar no whatsapp
+        </a>
       )}
-      <ContactFormDialog open={contatoAberto} onOpenChange={setContatoAberto} />
 
       <SiteFooter />
     </div>

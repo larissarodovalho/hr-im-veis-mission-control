@@ -33,7 +33,7 @@ export function temCapa(pathname: string): boolean {
   return pathname === "/" || pathname.startsWith("/imovel/");
 }
 
-/** Páginas que já trazem o formulário de contato: o atalho flutuante não aparece nelas. */
+/** Páginas que já trazem a seção de contato com o WhatsApp: o atalho flutuante não aparece nelas. */
 export function temFormulario(pathname: string): boolean {
   return pathname === "/" || pathname.startsWith("/imovel/");
 }
