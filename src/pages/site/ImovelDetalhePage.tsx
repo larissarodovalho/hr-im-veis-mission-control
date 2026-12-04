@@ -11,7 +11,7 @@ import { imagemOtimizada, srcSetOtimizado, IMG_GALERIA, IMG_HERO } from "@/lib/i
 import { linkWhatsApp } from "@/lib/siteConfig";
 import { buscarImovel, fichaImovel, localImovel, precoImovel } from "@/lib/siteImoveis";
 
-/** Página de um imóvel do CRM: capa, apresentação, diferenciais, galeria e contato. */
+/** Página de um imóvel do CRM: capa, apresentação, galeria e contato. */
 export default function ImovelDetalhePage() {
   const { id } = useParams<{ id: string }>();
   const queryClient = useQueryClient();
@@ -82,7 +82,6 @@ export default function ImovelDetalhePage() {
 
   const local = localImovel(imovel);
   const ficha = fichaImovel(imovel);
-  const caracteristicas = (imovel.caracteristicas ?? []).filter(Boolean);
   const referencia = [imovel.codigo, imovel.tipo].filter(Boolean).join(" · ");
   const identificacao = imovel.codigo ? `${imovel.codigo} · ${nome}` : nome;
 
@@ -158,21 +157,6 @@ export default function ImovelDetalhePage() {
           </Revelar>
         </div>
       </section>
-
-      {caracteristicas.length > 0 && (
-        <section className="site-secao" id="diferenciais">
-          <Revelar>
-            <h2 className="site-titulo">diferenciais</h2>
-          </Revelar>
-          <Revelar>
-            <ul className="site-lista">
-              {caracteristicas.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </Revelar>
-        </section>
-      )}
 
       {fotos.length > 0 && (
         <section className="site-secao site-secao-branca" id="galeria">
