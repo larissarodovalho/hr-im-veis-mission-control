@@ -304,9 +304,9 @@ export default function Imoveis() {
     return (
       <div className="relative">
         {i.fotos?.[0] ? (
-          <img src={imagemOtimizada(i.fotos[0], IMG_CARD)} alt={i.titulo} loading="lazy" decoding="async" className="w-full h-36 object-cover" />
+          <img src={imagemOtimizada(i.fotos[0], IMG_CARD)} alt={i.titulo} loading="lazy" decoding="async" className="w-full aspect-[3/2] object-contain bg-muted" />
         ) : (
-          <div className="w-full h-36 bg-muted flex items-center justify-center text-muted-foreground">
+          <div className="w-full aspect-[3/2] bg-muted flex items-center justify-center text-muted-foreground">
             <HomeIcon className="h-10 w-10 opacity-30" />
           </div>
         )}

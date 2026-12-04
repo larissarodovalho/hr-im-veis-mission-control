@@ -466,9 +466,16 @@
       hsl(var(--site-veu) / 0.6)
     );
   }
+  /* Capa no formato da foto (3:2), sem cortar: nunca mais alta que a tela. */
+  .site-capa-imovel {
+    height: min(100vh, 66.667vw);
+    min-height: 0;
+  }
+  .site-capa-imovel .site-capa-texto { bottom: 8%; }
   .site-capa-foto {
     position: absolute;
     inset: 0;
+    object-fit: contain;
     opacity: 0;
     transition: opacity 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
@@ -586,13 +593,14 @@
   }
   .site-galeria button {
     display: block;
-    aspect-ratio: 4 / 3;
+    width: 100%;
+    aspect-ratio: 3 / 2;
     overflow: hidden;
     cursor: zoom-in;
     background: hsl(var(--site-menu));
   }
-  .site-galeria img { transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1); }
-  .site-galeria button:hover img { transform: scale(1.06); }
+  .site-galeria img { object-fit: contain; transition: opacity 0.4s; }
+  .site-galeria button:hover img { opacity: 0.85; }
 
   .site-ampliada {
     position: fixed;
@@ -618,12 +626,12 @@
   }
   .site-card { display: block; color: hsl(var(--site-texto)); line-height: 1.5; }
   .site-card-foto {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
     overflow: hidden;
     background: hsl(var(--site-menu));
   }
-  .site-card-foto img { transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1); }
-  .site-card:hover .site-card-foto img { transform: scale(1.06); }
+  .site-card-foto img { object-fit: contain; transition: opacity 0.4s; }
+  .site-card:hover .site-card-foto img { opacity: 0.85; }
   .site-card h3 {
     margin-top: 22px;
     font-size: 19px;
@@ -787,6 +795,9 @@
     .site-galeria { grid-template-columns: 1fr; gap: 12px; }
     .site-ficha dt { font-size: 34px; }
     .site-capa-texto h1 { letter-spacing: 5px; }
+    .site-capa-imovel .site-capa-texto { bottom: 6%; }
+    .site-capa-imovel .site-capa-texto h1 { font-size: 24px; letter-spacing: 4px; }
+    .site-capa-imovel .site-capa-texto p { margin-top: 6px; font-size: 11px; letter-spacing: 2px; }
     .site-seta-anterior { left: 4px; }
     .site-seta-proxima { right: 4px; }
     .site-ampliada img { max-width: 100vw; }

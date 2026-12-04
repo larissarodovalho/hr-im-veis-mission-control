@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { imagemOtimizada, IMG_CARD } from "@/lib/imagemOtimizada";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
@@ -336,9 +337,9 @@ export default function AccountDetail() {
                   <Card className="overflow-hidden transition hover:border-primary/50 hover:shadow-md">
                     <div className="relative">
                       {i.fotos?.[0] ? (
-                        <img src={i.fotos[0]} alt={i.titulo} className="w-full h-28 object-cover" />
+                        <img src={imagemOtimizada(i.fotos[0], IMG_CARD)} alt={i.titulo} loading="lazy" decoding="async" className="w-full aspect-[3/2] object-contain bg-muted" />
                       ) : (
-                        <div className="w-full h-28 bg-muted flex items-center justify-center text-muted-foreground">
+                        <div className="w-full aspect-[3/2] bg-muted flex items-center justify-center text-muted-foreground">
                           <HomeIcon className="h-8 w-8 opacity-30" />
                         </div>
                       )}

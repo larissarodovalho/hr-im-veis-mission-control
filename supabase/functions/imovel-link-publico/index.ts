@@ -277,7 +277,8 @@ Deno.serve(async (req) => {
   const urlPorPath = new Map<string, string>();
   if (todosPaths.length) {
     // Assina já com redimensionamento: a foto chega ~8x menor ao cliente.
-    const TRANSFORM = { width: 1400, quality: 75, resize: "cover" as const };
+    // "contain": só com a largura, "cover" manteria a altura original e cortaria as laterais.
+    const TRANSFORM = { width: 1400, quality: 75, resize: "contain" as const };
     const LOTE = 12;
     const assinar = async (lista: string[]) => {
       for (let i = 0; i < lista.length; i += LOTE) {

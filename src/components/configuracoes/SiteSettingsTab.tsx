@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { imagemOtimizada, IMG_THUMB } from "@/lib/imagemOtimizada";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -183,9 +184,9 @@ export default function SiteSettingsTab() {
                   return (
                     <div key={id} className="rounded-lg border overflow-hidden">
                       {im.fotos?.[0] ? (
-                        <img src={im.fotos[0]} alt={im.titulo} className="w-full h-24 object-cover" />
+                        <img src={imagemOtimizada(im.fotos[0], IMG_THUMB)} alt={im.titulo} loading="lazy" decoding="async" className="w-full aspect-[3/2] object-contain bg-muted" />
                       ) : (
-                        <div className="w-full h-24 bg-muted" />
+                        <div className="w-full aspect-[3/2] bg-muted" />
                       )}
                       <div className="p-2 space-y-1">
                         <p className="text-xs font-medium truncate">{im.titulo}</p>
@@ -223,9 +224,9 @@ export default function SiteSettingsTab() {
                       className="text-left rounded-lg border hover:border-primary transition-colors overflow-hidden bg-card"
                     >
                       {im.fotos?.[0] ? (
-                        <img src={im.fotos[0]} alt={im.titulo} className="w-full h-24 object-cover" />
+                        <img src={imagemOtimizada(im.fotos[0], IMG_THUMB)} alt={im.titulo} loading="lazy" decoding="async" className="w-full aspect-[3/2] object-contain bg-muted" />
                       ) : (
-                        <div className="w-full h-24 bg-muted" />
+                        <div className="w-full aspect-[3/2] bg-muted" />
                       )}
                       <div className="p-2 space-y-0.5">
                         <p className="text-xs font-medium truncate">{im.titulo}</p>

@@ -483,7 +483,7 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
                       }}
                       className="relative group rounded cursor-move"
                     >
-                      <img src={imagemOtimizada(url, IMG_THUMB)} alt="" loading="lazy" decoding="async" className="w-full h-20 object-cover rounded pointer-events-none" />
+                      <img src={imagemOtimizada(url, IMG_THUMB)} alt="" loading="lazy" decoding="async" className="w-full aspect-[3/2] object-contain bg-muted rounded pointer-events-none" />
                       {idx === 0 && (
                         <span className="absolute bottom-1 left-1 bg-primary text-primary-foreground text-[10px] px-1.5 py-0.5 rounded">
                           Capa
@@ -516,7 +516,7 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
                 <div className="grid grid-cols-4 gap-2">
                   {novasFotos.map((f, i) => (
                     <div key={i} className="relative group">
-                      <img src={URL.createObjectURL(f)} alt="" className="w-full h-20 object-cover rounded" />
+                      <img src={URL.createObjectURL(f)} alt="" className="w-full aspect-[3/2] object-contain bg-muted rounded" />
                       <button
                         type="button"
                         onClick={() => setNovasFotos((p) => p.filter((_, idx) => idx !== i))}

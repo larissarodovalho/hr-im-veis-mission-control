@@ -63,7 +63,7 @@ export default function ImovelDetalhePage() {
   useTituloPagina(nome);
 
   if (consulta.isLoading) {
-    return <section className="site-capa" aria-busy="true" aria-label="carregando imóvel" />;
+    return <section className="site-capa site-capa-imovel" aria-busy="true" aria-label="carregando imóvel" />;
   }
 
   if (!imovel) {

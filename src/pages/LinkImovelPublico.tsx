@@ -59,7 +59,7 @@ function Galeria({ fotos, onView }: { fotos: string[]; onView: () => void }) {
   }, [i, fotos]);
 
   if (!fotos.length) {
-    return <div className="aspect-[4/3] w-full rounded-xl bg-muted" />;
+    return <div className="aspect-[3/2] w-full rounded-xl bg-muted" />;
   }
   return (
     <div className="relative overflow-hidden rounded-xl bg-muted">
@@ -68,7 +68,7 @@ function Galeria({ fotos, onView }: { fotos: string[]; onView: () => void }) {
         alt={`Foto ${i + 1} do imóvel`}
         loading={i === 0 ? "eager" : "lazy"}
         decoding="async"
-        className="aspect-[4/3] w-full object-cover"
+        className="aspect-[3/2] w-full object-contain"
         onClick={onView}
       />
       {fotos.length > 1 && (

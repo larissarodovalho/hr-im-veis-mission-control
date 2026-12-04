@@ -31,8 +31,9 @@ export function imagemOtimizada(
   const params = new URLSearchParams(query || "");
   if (opts.width) params.set("width", String(opts.width));
   if (opts.quality) params.set("quality", String(opts.quality));
-  if (opts.resize) params.set("resize", opts.resize);
-  else params.delete("resize");
+  // Sem "contain", o servidor mantém a altura original e corta as laterais
+  // quando só a largura é informada; a foto deve chegar inteira.
+  params.set("resize", opts.resize ?? "contain");
   return `${alvo}?${params.toString()}`;
 }
 
