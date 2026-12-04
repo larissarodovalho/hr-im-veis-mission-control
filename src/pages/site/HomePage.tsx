@@ -47,18 +47,20 @@ export default function HomePage() {
               <div key={i} className="site-card-foto" />
             ))}
           </div>
-        ) : (
+        ) : destaques.data?.length ? (
           <div className="site-grade">
-            {destaques.data?.map((imovel) => (
+            {destaques.data.map((imovel) => (
               <Revelar key={imovel.id}>
                 <CartaoImovel imovel={imovel} />
               </Revelar>
             ))}
           </div>
+        ) : (
+          <p className="site-vazio">Nenhum imóvel GI em destaque no momento.</p>
         )}
         <div className="site-mais">
-          <Link to="/casas" className="site-link">
-            ver todas as casas
+          <Link to="/gestao-inteligente" className="site-link">
+            ver imóveis gi - gestão inteligente
           </Link>
         </div>
       </section>

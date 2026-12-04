@@ -2,12 +2,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const banco = vi.hoisted(() => {
   const consulta = {
-    select: vi.fn(), eq: vi.fn(), in: vi.fn(), order: vi.fn(), range: vi.fn(),
+    select: vi.fn(), eq: vi.fn(), in: vi.fn(), order: vi.fn(), range: vi.fn(), limit: vi.fn(),
   };
   return { consulta, from: vi.fn() };
 });
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: banco.from } }));
-import { buscarImoveisCategoria } from "@/lib/siteImoveis";
+import { buscarImoveisCategoria, buscarImoveisDestaque } from "@/lib/siteImoveis";
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -16,6 +16,7 @@ beforeEach(() => {
     method.mockReturnValue(banco.consulta);
   }
   banco.consulta.range.mockResolvedValue({ data: [], error: null });
+  banco.consulta.limit.mockResolvedValue({ data: [], error: null });
 });
 
 describe("consulta de oportunidades do site", () => {
@@ -56,5 +57,20 @@ describe("consulta de oportunidades do site", () => {
     expect(resultado).toHaveLength(201);
     expect(resultado[200]).toEqual({ id: "200" });
     expect(banco.consulta.range).toHaveBeenNthCalledWith(2, 200, 399);
+  });
+});
+
+describe("destaques GI da página inicial", () => {
+  it("exige as marcações GI e destaque e mantém no máximo 6 imóveis", async () => {
+    const imovel = { id: "gi-destaque-1", gestao_inteligente: true };
+    banco.consulta.limit.mockResolvedValueOnce({ data: [imovel], error: null });
+
+    expect(await buscarImoveisDestaque(6)).toEqual([imovel]);
+    expect(banco.from).toHaveBeenCalledWith("imoveis_public");
+    expect(banco.consulta.eq).toHaveBeenCalledWith("gestao_inteligente", true);
+    expect(banco.consulta.eq).toHaveBeenCalledWith("destaque", true);
+    expect(banco.consulta.order).toHaveBeenCalledWith("created_at", { ascending: false });
+    expect(banco.consulta.limit).toHaveBeenCalledWith(6);
+    expect(banco.consulta.in).not.toHaveBeenCalled();
   });
 });

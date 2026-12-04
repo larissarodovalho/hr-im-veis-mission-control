@@ -116,11 +116,12 @@ export async function buscarImoveisCategoria(categoria: CategoriaSite): Promise<
   }
 }
 
-/** Imóveis marcados como destaque no CRM, os mais recentes primeiro. */
+/** Imóveis GI marcados também como destaque no CRM, os mais recentes primeiro. */
 export async function buscarImoveisDestaque(limite = 6): Promise<ImovelSite[]> {
   const { data, error } = await (supabase
     .from("imoveis_public" as any)
     .select(COLUNAS)
+    .eq("gestao_inteligente", true)
     .eq("destaque", true)
     .order("created_at", { ascending: false })
     .limit(limite) as any);
