@@ -14,7 +14,7 @@ export default function ControleFotos({ reproduzindo, aoAlternar, aoAvancar, sus
     if (!reproduzindo || suspenso) return;
     const timer = window.setInterval(() => {
       if (!document.hidden) aoAvancar();
-    }, 6000);
+    }, 3000);
     return () => window.clearInterval(timer);
   }, [reproduzindo, suspenso, aoAvancar]);
 

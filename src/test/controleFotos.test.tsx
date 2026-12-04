@@ -19,7 +19,9 @@ describe("reprodução das fotos", () => {
     act(() => vi.advanceTimersByTime(6000));
     expect(screen.getByLabelText("Foto atual")).toHaveTextContent("0");
     fireEvent.click(screen.getByRole("button", { name: "Reproduzir fotos" }));
-    act(() => vi.advanceTimersByTime(6000));
+    act(() => vi.advanceTimersByTime(2999));
+    expect(screen.getByLabelText("Foto atual")).toHaveTextContent("0");
+    act(() => vi.advanceTimersByTime(1));
     expect(screen.getByLabelText("Foto atual")).toHaveTextContent("1");
     fireEvent.click(screen.getByRole("button", { name: "Pausar fotos" }));
     act(() => vi.advanceTimersByTime(12000));
