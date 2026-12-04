@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, Link } from "@/lib/router-compat";
+import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -35,7 +35,6 @@ export default function ResetPassword() {
     if (error) return toast.error(error.message);
     toast.success("Senha redefinida com sucesso!");
     navigate("/crm");
-    return undefined;
   };
 
   return (

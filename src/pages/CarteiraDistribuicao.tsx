@@ -89,7 +89,7 @@ export default function CarteiraDistribuicao() {
   };
 
   useEffect(() => { if (can) recarregarElegiveis(); /* eslint-disable-next-line */ }, [can]);
-  useEffect(() => { if (lotes.length && !loteDestino) setLoteDestino(lotes[0]!.id); }, [lotes, loteDestino]);
+  useEffect(() => { if (lotes.length && !loteDestino) setLoteDestino(lotes[0].id); }, [lotes, loteDestino]);
 
   const itensPorLote = useMemo(() => {
     const m = new Map<string, typeof itens>();
@@ -142,7 +142,6 @@ export default function CarteiraDistribuicao() {
       toast.error("Erro ao iniciar a distribuição: " + e.message);
     }
     setProcessando(false);
-    return undefined;
   };
 
   const gerarNovamente = async () => {
@@ -229,7 +228,6 @@ export default function CarteiraDistribuicao() {
       toast.error("Erro ao editar lote: " + e.message);
     }
     setProcessando(false);
-    return undefined;
   };
 
   const confirmarExcluirLote = async () => {

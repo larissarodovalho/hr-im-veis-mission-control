@@ -43,7 +43,7 @@ export default function ContaFechamentos({ contaId }: { contaId: string }) {
   const [items, setItems] = useState<Fechamento[]>([]);
   const [imoveis, setImoveis] = useState<Imovel[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
-  const [editing, setEditing] = useState<Partial<Fechamento> & { _date?: Date | undefined } | null>(null);
+  const [editing, setEditing] = useState<Partial<Fechamento> & { _date?: Date } | null>(null);
   const [saving, setSaving] = useState(false);
 
   const load = async () => {
@@ -100,7 +100,6 @@ export default function ContaFechamentos({ contaId }: { contaId: string }) {
     toast.success("Fechamento salvo");
     setEditing(null);
     load();
-    return undefined;
   };
 
   const excluir = async (id: string) => {
@@ -109,7 +108,6 @@ export default function ContaFechamentos({ contaId }: { contaId: string }) {
     if (error) return toast.error(error.message);
     toast.success("Excluído");
     setItems((prev) => prev.filter((i) => i.id !== id));
-    return undefined;
   };
 
   const imovelLabel = (id: string | null) => {

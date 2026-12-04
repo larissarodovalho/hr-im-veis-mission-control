@@ -11,8 +11,8 @@ export interface ImovelSite {
   area_total: number | null;
   area_construida: number | null;
   fotos: string[] | null;
-  oportunidade?: boolean | undefined;
-  lancamento?: boolean | undefined;
+  oportunidade?: boolean;
+  lancamento?: boolean;
 }
 
 const COLUNAS = "id, titulo, tipo, bairro, cidade, valor, area_total, area_construida, fotos, oportunidade, lancamento";

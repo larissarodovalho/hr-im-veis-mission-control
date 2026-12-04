@@ -31,7 +31,7 @@ export default function CriarOportunidadeDialog({
   onOpenChange: (v: boolean) => void;
   onCreated: (oportunidadeId?: string) => void;
   conta?: any | null;
-  definirDestinoComprar?: boolean | undefined;
+  definirDestinoComprar?: boolean;
 }) {
   const { user } = useAuth();
   const [contas, setContas] = useState<{ id: string; nome: string }[]>([]);
@@ -65,7 +65,7 @@ export default function CriarOportunidadeDialog({
   const [buscandoContas, setBuscandoContas] = useState(false);
   const buscarContas = async (q: string) => {
     setBuscandoContas(true);
-    const { data } = await supabase.rpc("search_contas_min", { ...(q ? { _q: q } : {}), _limit: 30 });
+    const { data } = await supabase.rpc("search_contas_min", { _q: q || null, _limit: 30 });
     setContas(((data ?? []) as any[]).map((r) => ({ id: r.id, nome: r.nome || "Sem nome" })));
     setBuscandoContas(false);
   };
@@ -155,7 +155,7 @@ export default function CriarOportunidadeDialog({
 
     if (imoveisVinculados.length && !resultado.ja_existia) {
       await supabase.from("oportunidade_imoveis").insert(
-        imoveisVinculados.map((imovel_id) => ({ oportunidade_id: opId, imovel_id, created_by: user?.id ?? null })) as any
+        imoveisVinculados.map((imovel_id) => ({ oportunidade_id: opId, imovel_id, created_by: user?.id })) as any
       );
     }
 

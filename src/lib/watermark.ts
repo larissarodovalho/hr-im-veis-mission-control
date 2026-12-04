@@ -17,11 +17,11 @@ function loadLogo(): Promise<HTMLImageElement> {
 }
 
 export interface WatermarkOptions {
-  opacity?: number | undefined;       // 0..1
-  widthRatio?: number | undefined;    // fração da menor dimensão da foto
-  marginRatio?: number | undefined;   // fração da menor dimensão da foto
-  quality?: number | undefined;       // 0..1
-  maxDimension?: number | undefined;  // limita lado maior pra não explodir memória
+  opacity?: number;       // 0..1
+  widthRatio?: number;    // fração da menor dimensão da foto
+  marginRatio?: number;   // fração da menor dimensão da foto
+  quality?: number;       // 0..1
+  maxDimension?: number;  // limita lado maior pra não explodir memória
 }
 
 export async function applyWatermark(

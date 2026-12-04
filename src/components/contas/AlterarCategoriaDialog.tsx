@@ -17,7 +17,7 @@ export interface CategoriaData {
 interface Props {
   open: boolean;
   onOpenChange: (v: boolean) => void;
-  contaNome?: string | undefined;
+  contaNome?: string;
   categoriaAtual: CategoriaConta | null;
   onConfirm: (d: CategoriaData) => Promise<void> | void;
 }
@@ -48,7 +48,6 @@ export default function AlterarCategoriaDialog({ open, onOpenChange, contaNome, 
     } finally {
       setSaving(false);
     }
-    return undefined;
   };
 
   return (

@@ -76,7 +76,7 @@ export default function ImovelDocumentosTab({ imovelId }: Props) {
         storage_path: path,
         tamanho_bytes: f.size,
         mime_type: "application/pdf",
-        created_by: uid ?? null,
+        created_by: uid,
       });
       if (insErr) {
         toast.error(`${f.name}: ${insErr.message}`);
@@ -96,7 +96,6 @@ export default function ImovelDocumentosTab({ imovelId }: Props) {
       .createSignedUrl(d.storage_path, 3600);
     if (error || !data) return toast.error(error?.message || "Falha ao gerar link");
     window.open(data.signedUrl, "_blank");
-    return undefined;
   };
 
   const remover = async (d: DocRow) => {
@@ -106,7 +105,6 @@ export default function ImovelDocumentosTab({ imovelId }: Props) {
     await supabase.storage.from("imoveis-docs").remove([d.storage_path]);
     toast.success("Documento removido");
     load();
-    return undefined;
   };
 
   return (

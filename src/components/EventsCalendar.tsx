@@ -4,21 +4,21 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { format, isSameDay } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Link } from "@/lib/router-compat";
+import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 type EventItem = {
   id: string;
   date: Date;
   title: string;
-  lead_id?: string | null | undefined;
-  status?: string | null | undefined;
-  description?: string | null | undefined;
+  lead_id?: string | null;
+  status?: string | null;
+  description?: string | null;
 };
 
 interface EventsCalendarProps {
   events: EventItem[];
-  title?: string | undefined;
+  title?: string;
 }
 
 export function EventsCalendar({ events, title = "Calendário" }: EventsCalendarProps) {

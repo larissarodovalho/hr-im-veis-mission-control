@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useParams, Link, useNavigate } from "@/lib/router-compat";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { Card } from "@/components/ui/card";
@@ -147,10 +147,9 @@ export default function LeadDetail() {
 
 
   const updateLead = async (patch: any) => {
-    const { error } = await supabase.from("leads").update(patch).eq("id", id!);
+    const { error } = await supabase.from("leads").update(patch).eq("id", id);
     if (error) return toast.error(error.message);
     load();
-    return undefined;
   };
 
   /** Transferência de corretor: só admin/gestor; repete a atribuição no Chatwoot e grava no histórico. */
@@ -172,19 +171,18 @@ export default function LeadDetail() {
     const { error } = await supabase.from("interacoes").insert({
       lead_id: id!, tipo: interaction.tipo, descricao: interaction.descricao,
       proxima_acao: interaction.proxima_acao, resultado: interaction.resultado || null,
-      created_by: user?.id ?? null,
+      created_by: user?.id,
     });
     if (error) return toast.error(error.message);
-    await supabase.from("leads").update({ ultima_interacao: new Date().toISOString() }).eq("id", id!);
+    await supabase.from("leads").update({ ultima_interacao: new Date().toISOString() }).eq("id", id);
     setInteraction({ tipo: "ligacao", resultado: "", descricao: "", proxima_acao: "" });
     toast.success("Interação registrada");
     load();
-    return undefined;
   };
 
   const openTentativa = () => {
     const feitas = interacoes.filter(i => TENTATIVA_TIPOS.includes(i.tipo)).length;
-    const prox = TENTATIVA_SEQ[Math.min(feitas, TENTATIVA_SEQ.length - 1)]!;
+    const prox = TENTATIVA_SEQ[Math.min(feitas, TENTATIVA_SEQ.length - 1)];
     setTentForm({ tipo: prox.tipo, resultado: "", canal: prox.tipo === "ligacao" ? "Ligação" : "WhatsApp", descricao: "", proxima_acao: "" });
     setTentOpen(true);
   };
@@ -200,15 +198,14 @@ export default function LeadDetail() {
       descricao: tentForm.descricao.trim() ? `${seqItem?.titulo ?? "Tentativa"} — ${tentForm.descricao.trim()}` : (seqItem?.titulo ?? "Tentativa de contato"),
       proxima_acao: tentForm.proxima_acao || null,
       pontualidade: pont?.id ?? null,
-      created_by: user?.id ?? null,
+      created_by: user?.id,
     });
     setSavingTent(false);
     if (error) return toast.error(error.message);
-    await supabase.from("leads").update({ ultima_interacao: new Date().toISOString() }).eq("id", id!);
+    await supabase.from("leads").update({ ultima_interacao: new Date().toISOString() }).eq("id", id);
     toast.success(pont ? `Tentativa registrada (${pont.emoji} ${pont.label})` : "Tentativa registrada no histórico");
     setTentOpen(false);
     load();
-    return undefined;
   };
 
   /** Recalcula pontualidade quando o admin edita data/hora de uma tentativa. */
@@ -230,19 +227,18 @@ export default function LeadDetail() {
       etapa_funil: "Conversa Ativa",
       tipo_acompanhamento: "corretor",
       ultima_interacao: new Date().toISOString(),
-    }).eq("id", id!);
+    }).eq("id", id);
     if (error) { setSavingSucesso(false); return toast.error(error.message); }
     sincronizarLeadChatwoot(id!).catch(() => {});
     await supabase.from("interacoes").insert({
       lead_id: id!, tipo: "nota", resultado: "encaminhado",
       descricao: `Sucesso no contato — lead encaminhado para o corretor ${nome}. Conversa ativa iniciada.`,
-      created_by: user?.id ?? null,
+      created_by: user?.id,
     });
     setSavingSucesso(false);
     toast.success(`Lead em Conversa Ativa com ${nome}`);
     setSucessoOpen(false);
     load();
-    return undefined;
   };
 
   const confirmSemContato = async () => {
@@ -252,30 +248,29 @@ export default function LeadDetail() {
     const { error } = await supabase.from("leads").update({
       corretor_id: semContatoCorretor,
       tipo_acompanhamento: "corretor",
-    }).eq("id", id!);
+    }).eq("id", id);
     if (error) { setSavingSemContato(false); return toast.error(error.message); }
     sincronizarLeadChatwoot(id!).catch(() => {});
     await supabase.from("tarefas").insert({
       titulo: `Tentar contato manual com ${lead.nome}`,
       descricao: "A sequência inicial (mensagem, áudio, ligação) terminou sem resposta. Realizar tentativa manual de contato com o lead.",
       responsavel_id: semContatoCorretor,
-      lead_id: id ?? null,
+      lead_id: id,
       prioridade: "Alta",
       status: "A fazer",
       prazo: new Date(Date.now() + 24 * 3600 * 1000).toISOString(),
-      created_by: user?.id ?? null,
+      created_by: user?.id,
     });
     await supabase.from("interacoes").insert({
       lead_id: id!, tipo: "nota", resultado: "sem_resposta",
       descricao: `Sequência inicial de tentativas encerrada sem resposta. Encaminhado para tentativa manual do corretor ${nome} (tarefa criada).`,
       proxima_acao: "Contato manual pelo corretor",
-      created_by: user?.id ?? null,
+      created_by: user?.id,
     });
     setSavingSemContato(false);
     toast.success(`Tarefa criada para ${nome}`);
     setSemContatoOpen(false);
     load();
-    return undefined;
   };
 
   const confirmDesclass = async () => {
@@ -297,7 +292,7 @@ export default function LeadDetail() {
       motivo_desclassificacao: motivo,
       motivo_cancelamento: motivo,
       cancelado_em: new Date().toISOString(),
-      created_by: user?.id ?? null,
+      created_by: user?.id,
       responsavel_id: lead.corretor_id ?? user?.id,
     }).select("id").single();
     if (error) { setSavingDesclass(false); return toast.error(error.message); }
@@ -307,7 +302,7 @@ export default function LeadDetail() {
       await supabase.from("interacoes").insert({
         lead_id: lead.id, conta_id: created.id, tipo: "nota", resultado: "desclassificado",
         descricao: `Lead desclassificado. Motivo: ${motivo}`,
-        created_by: user?.id ?? null,
+        created_by: user?.id,
       });
     }
     await supabase.from("leads").update({ motivo_desclassificacao: motivo }).eq("id", lead.id);
@@ -315,7 +310,6 @@ export default function LeadDetail() {
     toast.success("Conta desclassificada registrada — cadastro e histórico preservados.");
     setDesclassOpen(false);
     navigate("/crm/leads");
-    return undefined;
   };
 
   const addMeeting = async (e: React.FormEvent) => {
@@ -331,8 +325,8 @@ export default function LeadDetail() {
         duracao_seg: 30 * 60,
         resultado: "agendada",
         notas: meeting.notas || null,
-        created_by: user?.id ?? null,
-        corretor_id: user?.id ?? null,
+        created_by: user?.id,
+        corretor_id: user?.id,
       }).select("id").single();
       if (error) return toast.error(error.message);
       supabase.functions.invoke("gcal-push", {
@@ -349,8 +343,8 @@ export default function LeadDetail() {
         local: meeting.format === "virtual" ? null : (meeting.local || null),
         link: meeting.format === "virtual" ? (meeting.link || null) : null,
         notas: meeting.notas || null,
-        created_by: user?.id ?? null,
-        corretor_id: user?.id ?? null,
+        created_by: user?.id,
+        corretor_id: user?.id,
         status: "agendada",
       };
       const { data: created, error } = await supabase.from("reunioes").insert(payload).select("id").single();
@@ -362,7 +356,6 @@ export default function LeadDetail() {
     setMeeting({ agendada_para: "", local: "", link: "", notas: "", format: "escritorio" });
     toast.success(meeting.format === "ligacao" ? "Ligação agendada" : "Reunião agendada");
     load();
-    return undefined;
   };
 
   const saveMeetingEdit = async () => {
@@ -401,7 +394,6 @@ export default function LeadDetail() {
     setEditingMeeting(null);
     toast.success("Agendamento atualizado");
     load();
-    return undefined;
   };
 
   const openConvert = async () => {
@@ -547,8 +539,8 @@ export default function LeadDetail() {
       tags: ['marketing'],
       categoria: 'marketing',
       etapa_funil: 'a_contatar',
-      created_by: user?.id ?? null,
-      responsavel_id: user?.id ?? null,
+      created_by: user?.id,
+      responsavel_id: user?.id,
     }).select("id").single();
     setConverting(false);
     if (error) return toast.error(error.message);
@@ -557,7 +549,6 @@ export default function LeadDetail() {
     setConvertOpen(false);
     toast.success("Lead convertido em conta! Adicionado ao funil de Marketing.");
     navigate("/crm/contas?lista=marketing");
-    return undefined;
   };
 
   // Unifica o lead a uma conta já existente: não cria conta nova,
@@ -575,7 +566,6 @@ export default function LeadDetail() {
     const movidos = (resumo?.interacoes_movidas ?? 0) + (resumo?.tarefas_movidas ?? 0) + (resumo?.reunioes_movidas ?? 0);
     toast.success(`Lead unificado à conta existente — ${movidos} registro(s) de histórico transferido(s).`);
     navigate(`/crm/contas/${contaId}`);
-    return undefined;
   };
 
   return (
@@ -587,7 +577,7 @@ export default function LeadDetail() {
 
       <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <div className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-full bg-gradient-primary text-primary-foreground text-lg sm:text-xl font-semibold">{initials(lead.nome)}</div>
+          <div className="flex h-14 w-14 sm:h-16 sm:w-16 flex-shrink-0 items-center justify-center rounded-full bg-gradient-primary text-primary-foreground text-lg sm:text-xl font-semibold">{initials(lead.nome)}</div>
           <div className="min-w-0 flex-1">
             <h1 className="font-display text-2xl sm:text-3xl font-semibold break-words">{lead.nome}</h1>
             <div className="flex items-center gap-2 mt-2 flex-wrap">
@@ -877,7 +867,6 @@ export default function LeadDetail() {
               });
               setEditLead(null);
               toast.success("Lead atualizado");
-              return undefined;
             }}>Salvar</Button>
           </DialogFooter>
         </DialogContent>
@@ -1042,7 +1031,7 @@ export default function LeadDetail() {
                       {m.local || m.link} · <Badge variant="outline" className="text-[10px]">{m.status}</Badge>
                     </div>
                   </div>
-                  <Button size="icon" variant="ghost" className="h-7 w-7 shrink-0" onClick={() => setEditingMeeting({
+                  <Button size="icon" variant="ghost" className="h-7 w-7 flex-shrink-0" onClick={() => setEditingMeeting({
                     __isLigacao: !!m.__isLigacao,
                     id: m.id,
                     agendada_para: toCuiabaInputValue(m.agendada_para),

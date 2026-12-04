@@ -160,10 +160,10 @@ export function tempoRestante(l: LinkCompartilhado): string {
 
 export interface CriarLinkInput {
   imovelIds: string[];
-  tituloSelecao?: string | null | undefined;
-  mensagem?: string | null | undefined;
-  contaId?: string | null | undefined;
-  oportunidadeId?: string | null | undefined;
+  tituloSelecao?: string | null;
+  mensagem?: string | null;
+  contaId?: string | null;
+  oportunidadeId?: string | null;
   validadeMinutos: number;
   inicioValidade: "criacao" | "primeiro_acesso";
   exibirValor: boolean;
@@ -171,7 +171,7 @@ export interface CriarLinkInput {
   localizacao: "bairro_cidade" | "cidade" | "oculto" | "endereco_completo";
   permitirWhatsapp: boolean;
   permitirAgendarVisita: boolean;
-  substituiLinkId?: string | null | undefined;
+  substituiLinkId?: string | null;
 }
 
 /** Cria o link, espelha as fotos no bucket privado e grava os itens. */

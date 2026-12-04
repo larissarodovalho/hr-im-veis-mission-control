@@ -16,8 +16,8 @@ import { useAuth } from "@/contexts/AuthContext";
 interface Props {
   open: boolean;
   onOpenChange: (v: boolean) => void;
-  imovel: { id: string; titulo: string; fotos?: string[] | null | undefined; descricao?: string | null | undefined } | null;
-  onSaved?: (() => void) | undefined;
+  imovel: { id: string; titulo: string; fotos?: string[] | null; descricao?: string | null } | null;
+  onSaved?: () => void;
 }
 
 export default function ApresentacaoImovelDialog({ open, onOpenChange, imovel, onSaved }: Props) {

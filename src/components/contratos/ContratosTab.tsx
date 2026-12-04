@@ -132,7 +132,6 @@ export default function ContratosTab() {
     } catch (e: any) {
       toast.error(e.message || "Erro ao abrir o PDF");
     }
-    return undefined;
   };
 
   const handleDelete = async (id: string) => {
@@ -140,7 +139,6 @@ export default function ContratosTab() {
     if (error) return toast.error(error.message);
     toast.success("Contrato excluído");
     load();
-    return undefined;
   };
 
   return (

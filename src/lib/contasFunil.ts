@@ -46,7 +46,7 @@ export const etapaLabel = (id: string) =>
 export const etapaColor = (id: string) =>
   ETAPAS.find((e) => e.id === id)?.color ??
   ETAPAS_LEGADO.find((e) => e.id === id)?.color ??
-  ETAPAS[0]!.color;
+  ETAPAS[0].color;
 
 // ---- Categoria principal da conta ----
 export type CategoriaConta = "carteira" | "marketing";
@@ -63,7 +63,7 @@ export const ORIGENS_CARTEIRA = [
   "Outro",
 ];
 
-export const categoriaDe = (c: { categoria?: string | null | undefined; tags?: string[] | null | undefined }): CategoriaConta | null => {
+export const categoriaDe = (c: { categoria?: string | null; tags?: string[] | null }): CategoriaConta | null => {
   if (c.categoria === "carteira" || c.categoria === "marketing") return c.categoria;
   const tags = (c.tags ?? []).map((t) => t.toLowerCase());
   if (tags.includes("carteira")) return "carteira";

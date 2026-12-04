@@ -30,10 +30,10 @@ const resumoFiltros = (f: Record<string, any> | null) => {
   };
   arr("categoria", "Categoria"); arr("etapa_funil", "Etapa"); arr("origem", "Origem");
   arr("temperatura", "Temperatura"); arr("tags", "Tags");
-  if (f["cidade"]) partes.push(`Cidade: ${f["cidade"]}`);
-  if (f["interesse"]) partes.push(`Interesse: ${f["interesse"]}`);
-  if (f["sem_contato_dias"]) partes.push(`Sem contato há ${f["sem_contato_dias"]} dias`);
-  if (f["sem_oportunidade_ativa"]) partes.push("Sem oportunidade ativa");
+  if (f.cidade) partes.push(`Cidade: ${f.cidade}`);
+  if (f.interesse) partes.push(`Interesse: ${f.interesse}`);
+  if (f.sem_contato_dias) partes.push(`Sem contato há ${f.sem_contato_dias} dias`);
+  if (f.sem_oportunidade_ativa) partes.push("Sem oportunidade ativa");
   return partes.length ? partes.join(" · ") : "Sem filtros";
 };
 

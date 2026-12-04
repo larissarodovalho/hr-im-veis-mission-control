@@ -19,7 +19,7 @@ type Interacao = {
   created_at: string;
   created_by: string | null;
   pontualidade: string | null;
-  oportunidade_id?: string | null | undefined;
+  oportunidade_id?: string | null;
 };
 
 const TIPOS = [
@@ -31,7 +31,7 @@ const TIPOS = [
   { value: "nota", label: "Nota / Interesse", icon: StickyNote, color: "bg-amber-500/15 text-amber-700 border-amber-500/30" },
 ];
 
-const tipoMeta = (t: string) => TIPOS.find((x) => x.value === t) ?? TIPOS[TIPOS.length - 1]!;
+const tipoMeta = (t: string) => TIPOS.find((x) => x.value === t) ?? TIPOS[TIPOS.length - 1];
 
 export default function ContaInteracoesTimeline({ contaId }: { contaId: string }) {
   const { isAdmin, isGestor } = useRole();
@@ -85,7 +85,6 @@ export default function ContaInteracoesTimeline({ contaId }: { contaId: string }
     toast.success("Interação registrada");
     setDescricao("");
     load();
-    return undefined;
   };
 
   return (

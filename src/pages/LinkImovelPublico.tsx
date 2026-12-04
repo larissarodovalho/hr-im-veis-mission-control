@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useParams } from "@/lib/router-compat";
+import { useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
   abrirLink,
@@ -54,7 +54,7 @@ function Galeria({ fotos, onView }: { fotos: string[]; onView: () => void }) {
     if (fotos.length < 2) return;
     [(i + 1) % fotos.length, (i - 1 + fotos.length) % fotos.length].forEach((idx) => {
       const img = new Image();
-      const proxima = fotos[idx]; if (proxima) img.src = proxima;
+      img.src = fotos[idx];
     });
   }, [i, fotos]);
 
@@ -106,8 +106,8 @@ function ItemCard({
   item: LinkItemPublico;
   token: string;
   telefone: string | null;
-  codigoReferencia?: string | undefined;
-  bloqueado?: boolean | undefined;
+  codigoReferencia?: string;
+  bloqueado?: boolean;
 }) {
   const specs = [
     item.quartos ? { icon: BedDouble, label: `${item.quartos} quarto${item.quartos > 1 ? "s" : ""}` } : null,

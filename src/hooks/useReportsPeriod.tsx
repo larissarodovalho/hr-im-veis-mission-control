@@ -72,7 +72,7 @@ export function ReportsPeriodProvider({ children }: { children: ReactNode }) {
     } else {
       inicio = `${ano}-${pad(mes)}-01`;
       fim = `${ano}-${pad(mes)}-${pad(daysInMonth(ano, mes))}`;
-      label = `${(MESES[mes - 1] ?? "").slice(0, 3)}/${ano}`;
+      label = `${MESES[mes - 1].slice(0, 3)}/${ano}`;
     }
     const anos: number[] = [];
     const currentYear = now.getFullYear();

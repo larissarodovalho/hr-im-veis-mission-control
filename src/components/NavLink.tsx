@@ -1,11 +1,11 @@
-import { NavLink as RouterNavLink, NavLinkProps } from "@/lib/router-compat";
+import { NavLink as RouterNavLink, NavLinkProps } from "react-router-dom";
 import { forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
 interface NavLinkCompatProps extends Omit<NavLinkProps, "className"> {
-  className?: string | undefined;
-  activeClassName?: string | undefined;
-  pendingClassName?: string | undefined;
+  className?: string;
+  activeClassName?: string;
+  pendingClassName?: string;
 }
 
 const NavLink = forwardRef<HTMLAnchorElement, NavLinkCompatProps>(

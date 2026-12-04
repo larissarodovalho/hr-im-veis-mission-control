@@ -51,7 +51,7 @@ export default function NovaVendaDialog({
 }: {
   open: boolean;
   onOpenChange: (v: boolean) => void;
-  initial?: Partial<VendaRow> | null | undefined;
+  initial?: Partial<VendaRow> | null;
   onSaved: () => void;
 }) {
   const { user } = useAuth();
@@ -136,19 +136,19 @@ export default function NovaVendaDialog({
     setForm((f: any) => ({
       ...f,
       ...Object.fromEntries(Object.entries(initial || {}).map(([k, v]) => [k, v ?? f[k as keyof typeof f]])),
-      imovel_id: initial?.["imovel_id"] || "none",
-      lead_id: initial?.["lead_id"] || "none",
-      conta_id: initial?.["conta_id"] || "none",
-      corretor_id: initial?.["corretor_id"] || "none",
-      corretor_vendedor_id: initial?.["corretor_vendedor_id"] || "none",
-      corretor_captador_id: initial?.["corretor_captador_id"] || "none",
-      corretor_parceiro_id: initial?.["corretor_parceiro_id"] || "none",
-      origem_negocio: (initial?.["origem_negocio"] as OrigemNegocio) || DEFAULT_ORIGEM,
-      nivel_corretor: (initial?.["nivel_corretor"] as NivelCorretor) || DEFAULT_NIVEL,
-      percent_vendedor: initial?.["percent_vendedor"] != null ? String(initial["percent_vendedor"]) : "2",
-      percent_captador: initial?.["percent_captador"] != null ? String(initial["percent_captador"]) : "1",
-      percent_hr: initial?.["percent_hr"] != null ? String(initial["percent_hr"]) : "2",
-      data_venda: initial?.["data_venda"] ? new Date(initial["data_venda"]).toISOString().slice(0, 16) : new Date().toISOString().slice(0, 16),
+      imovel_id: initial?.imovel_id || "none",
+      lead_id: initial?.lead_id || "none",
+      conta_id: initial?.conta_id || "none",
+      corretor_id: initial?.corretor_id || "none",
+      corretor_vendedor_id: initial?.corretor_vendedor_id || "none",
+      corretor_captador_id: initial?.corretor_captador_id || "none",
+      corretor_parceiro_id: initial?.corretor_parceiro_id || "none",
+      origem_negocio: (initial?.origem_negocio as OrigemNegocio) || DEFAULT_ORIGEM,
+      nivel_corretor: (initial?.nivel_corretor as NivelCorretor) || DEFAULT_NIVEL,
+      percent_vendedor: initial?.percent_vendedor != null ? String(initial.percent_vendedor) : "2",
+      percent_captador: initial?.percent_captador != null ? String(initial.percent_captador) : "1",
+      percent_hr: initial?.percent_hr != null ? String(initial.percent_hr) : "2",
+      data_venda: initial?.data_venda ? new Date(initial.data_venda).toISOString().slice(0, 16) : new Date().toISOString().slice(0, 16),
     }));
   }, [open, initial]);
 
@@ -169,7 +169,7 @@ export default function NovaVendaDialog({
   useEffect(() => {
     if (!open) return;
     // Em edição: se já existe nome de cliente mas sem conta vinculada, abre em modo manual
-    setManualCliente(!!initial?.["cliente_nome"] && (!initial?.["conta_id"] || initial["conta_id"] === "none"));
+    setManualCliente(!!initial?.cliente_nome && (!initial?.conta_id || initial.conta_id === "none"));
     setManualImovel(false);
     setImovelManual({ titulo: "", tipo: "Casa", finalidade: "Venda", endereco: "", bairro: "", cidade: "", valor: "" });
     setContratoFile(null);
@@ -249,7 +249,7 @@ export default function NovaVendaDialog({
           cidade: imovelManual.cidade || null,
           valor: valorImv,
           status: "Não divulgado",
-          created_by: user?.id ?? null,
+          created_by: user?.id,
           corretor_id: form.corretor_vendedor_id !== "none" ? form.corretor_vendedor_id : null,
         })
         .select("id")
@@ -281,13 +281,13 @@ export default function NovaVendaDialog({
       origem: form.origem || null,
       data_venda: new Date(form.data_venda).toISOString(),
       observacoes: form.observacoes || null,
-      created_by: user?.id ?? null,
+      created_by: user?.id,
     };
 
-    let vendaId = initial?.["id"] as string | undefined;
+    let vendaId = initial?.id as string | undefined;
     let error;
-    if (initial?.["id"]) {
-      ({ error } = await supabase.from("vendas").update(payload).eq("id", initial["id"]));
+    if (initial?.id) {
+      ({ error } = await supabase.from("vendas").update(payload).eq("id", initial.id));
     } else {
       const ins = await supabase.from("vendas").insert(payload).select("id").single();
       error = ins.error;
@@ -323,17 +323,16 @@ export default function NovaVendaDialog({
     }
 
     setSaving(false);
-    toast.success(initial?.["id"] ? "Venda atualizada" : "Venda registrada 🎉");
+    toast.success(initial?.id ? "Venda atualizada" : "Venda registrada 🎉");
     onOpenChange(false);
     onSaved();
-    return undefined;
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[min(1280px,95vw)] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{initial?.["id"] ? "Editar venda" : "Nova venda"}</DialogTitle>
+          <DialogTitle>{initial?.id ? "Editar venda" : "Nova venda"}</DialogTitle>
         </DialogHeader>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="md:col-span-2">
@@ -449,7 +448,7 @@ export default function NovaVendaDialog({
             ) : (
               <>
                 <SearchableSelect value={form.imovel_id} onChange={(v) => setForm({ ...form, imovel_id: v })} options={imoveis} placeholder="Buscar imóvel…" emptyLabel="—" />
-                {!initial?.["id"] && (
+                {!initial?.id && (
                   <button
                     type="button"
                     className="text-xs text-muted-foreground hover:text-primary hover:underline mt-1"
@@ -627,9 +626,9 @@ export default function NovaVendaDialog({
           </div>
           <div className="md:col-span-2 space-y-2">
             <Label>Fluxo de pagamento</Label>
-            {initial?.["id"] ? (
+            {initial?.id ? (
               <VendaFluxoPagamento
-                vendaId={initial["id"] as string}
+                vendaId={initial.id as string}
                 valorVenda={parseFloat(form.valor_venda) || 0}
                 valorComissao={parseFloat(form.valor_comissao) || 0}
                 onStatusChange={(s) => setForm((f: any) => ({ ...f, status_pagamento: s }))}

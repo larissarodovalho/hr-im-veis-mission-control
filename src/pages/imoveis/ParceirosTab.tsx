@@ -38,7 +38,6 @@ export default function ParceirosTab() {
     if (error) return toast.error(error.message);
     toast.success("Parceiro excluído");
     load();
-    return undefined;
   };
 
   const filtered = parceiros.filter((p) => {

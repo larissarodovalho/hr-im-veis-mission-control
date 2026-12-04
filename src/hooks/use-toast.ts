@@ -7,9 +7,9 @@ const TOAST_REMOVE_DELAY = 1000000;
 
 type ToasterToast = ToastProps & {
   id: string;
-  title?: React.ReactNode | undefined;
-  description?: React.ReactNode | undefined;
-  action?: ToastActionElement | undefined;
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  action?: ToastActionElement;
 };
 
 const actionTypes = {
@@ -39,11 +39,11 @@ type Action =
     }
   | {
       type: ActionType["DISMISS_TOAST"];
-      toastId?: ToasterToast["id"] | undefined;
+      toastId?: ToasterToast["id"];
     }
   | {
       type: ActionType["REMOVE_TOAST"];
-      toastId?: ToasterToast["id"] | undefined;
+      toastId?: ToasterToast["id"];
     };
 
 interface State {

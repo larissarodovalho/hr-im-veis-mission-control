@@ -11,7 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus, FileText, Pencil, Trash2, Save, CalendarIcon, CheckCircle2, XCircle, Clock, Building2, Target } from "lucide-react";
-import { Link } from "@/lib/router-compat";
+import { Link } from "react-router-dom";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
@@ -52,7 +52,7 @@ const schema = z.object({
 });
 
 const neutral = "bg-muted/60 text-muted-foreground border-border";
-const STATUS_META: Record<StatusProposta, { label: string; badge: string; icon: import("react").JSX.Element }> = {
+const STATUS_META: Record<StatusProposta, { label: string; badge: string; icon: JSX.Element }> = {
   pendente: {
     label: "Pendente",
     badge: "bg-amber-500/15 text-amber-700 border-amber-500/30",
@@ -88,7 +88,7 @@ export default function ContaPropostas({ contaId }: { contaId: string }) {
   const [imoveis, setImoveis] = useState<ImovelLite[]>([]);
   const [oportunidades, setOportunidades] = useState<OportunidadeLite[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
-  const [editing, setEditing] = useState<(Partial<Proposta> & { _date?: Date | undefined }) | null>(null);
+  const [editing, setEditing] = useState<(Partial<Proposta> & { _date?: Date }) | null>(null);
   const [saving, setSaving] = useState(false);
 
   const ativas = oportunidades.filter((o) => !["ganha", "perdida"].includes(o.estagio));
@@ -129,7 +129,7 @@ export default function ContaPropostas({ contaId }: { contaId: string }) {
       valor: null,
       descricao: "",
       imovel_id: null,
-      oportunidade_id: unica.length === 1 ? unica[0]!.id : null,
+      oportunidade_id: unica.length === 1 ? unica[0].id : null,
     });
   };
   const openEdit = (p: Proposta) =>
@@ -170,7 +170,6 @@ export default function ContaPropostas({ contaId }: { contaId: string }) {
     toast.success("Proposta salva");
     setEditing(null);
     load();
-    return undefined;
   };
 
   const excluir = async (id: string) => {
@@ -179,7 +178,6 @@ export default function ContaPropostas({ contaId }: { contaId: string }) {
     if (error) return toast.error(error.message);
     toast.success("Excluída");
     setItems((prev) => prev.filter((i) => i.id !== id));
-    return undefined;
   };
 
   const alterarStatus = async (p: Proposta, novo: StatusProposta) => {
@@ -190,7 +188,6 @@ export default function ContaPropostas({ contaId }: { contaId: string }) {
       .eq("id", p.id);
     if (error) return toast.error(error.message);
     setItems((prev) => prev.map((i) => (i.id === p.id ? { ...i, status: novo } : i)));
-    return undefined;
   };
 
   return (

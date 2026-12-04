@@ -20,7 +20,7 @@ export type InteracaoEditavel = {
   resultado: string | null;
   descricao: string | null;
   created_at: string;
-  pontualidade?: string | null | undefined;
+  pontualidade?: string | null;
 };
 
 const TIPOS = [
@@ -49,12 +49,12 @@ type Props = {
   interacao: InteracaoEditavel;
   onChanged: () => void;
   /** Recalcula a pontualidade após editar data/hora. Retorne undefined para manter o valor atual. */
-  pontualidadeFor?: ((
+  pontualidadeFor?: (
     novoIso: string,
     descricao: string | null,
     tipo: string,
     original: InteracaoEditavel,
-  ) => string | null | undefined) | undefined;
+  ) => string | null | undefined;
 };
 
 /** Botões de editar/excluir interação — somente administradores (RLS já restringe no banco). */
@@ -101,7 +101,6 @@ export default function InteracaoAdminActions({ interacao, onChanged, pontualida
     toast.success("Interação atualizada");
     setEditOpen(false);
     onChanged();
-    return undefined;
   };
 
   const excluir = async () => {
@@ -110,7 +109,6 @@ export default function InteracaoAdminActions({ interacao, onChanged, pontualida
     toast.success("Interação excluída");
     setDelOpen(false);
     onChanged();
-    return undefined;
   };
 
   return (

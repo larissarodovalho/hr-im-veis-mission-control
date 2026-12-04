@@ -2,8 +2,8 @@ import { supabase } from "@/integrations/supabase/client";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 
 type Handlers = {
-  onConvChange?: ((payload: any) => void) | undefined;
-  onMsgNew?: ((payload: any) => void) | undefined;
+  onConvChange?: (payload: any) => void;
+  onMsgNew?: (payload: any) => void;
 };
 
 /**

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate, Link } from "@/lib/router-compat";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -29,7 +29,6 @@ export default function DocumentDetail() {
     if (error) return toast.error(error.message);
     toast.success("Documento excluído");
     navigate("/crm/documentos");
-    return undefined;
   };
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -76,7 +75,6 @@ export default function DocumentDetail() {
     } catch (e: any) {
       toast.error(e.message || "Não foi possível baixar o documento");
     }
-    return undefined;
   };
 
   const resend = async (signerId: string) => {
@@ -85,7 +83,6 @@ export default function DocumentDetail() {
     setBusy(false);
     if (error) return toast.error(error.message);
     toast.success("Notificação reenviada");
-    return undefined;
   };
 
   const cancelDoc = async () => {
@@ -96,7 +93,6 @@ export default function DocumentDetail() {
     if (error) return toast.error(error.message);
     toast.success("Documento cancelado");
     load();
-    return undefined;
   };
 
   const downloadSigned = async () => {
@@ -106,7 +102,6 @@ export default function DocumentDetail() {
     if (error) return toast.error(error.message);
     const url = (data as any)?.url;
     await downloadAsBlob(url, `${doc?.name || "documento"}-assinado.pdf`);
-    return undefined;
   };
 
   const downloadOriginal = async () => {
@@ -114,9 +109,8 @@ export default function DocumentDetail() {
     const { data, error } = await supabase.storage.from("signed-documents").createSignedUrl(doc.file_url, 3600);
     if (error) return toast.error(error.message);
     const raw = (data as any)?.signedUrl ?? (data as any)?.signedURL;
-    const full = raw ? (raw.startsWith("http") ? raw : `${import.meta.env["VITE_SUPABASE_URL"]}/storage/v1${raw}`) : null;
+    const full = raw ? (raw.startsWith("http") ? raw : `${import.meta.env.VITE_SUPABASE_URL}/storage/v1${raw}`) : null;
     await downloadAsBlob(full, `${doc?.name || "documento"}.pdf`);
-    return undefined;
   };
 
   if (loading) return <div className="p-4 sm:p-6 lg:p-8 text-muted-foreground">Carregando...</div>;

@@ -15,7 +15,7 @@ export interface CancelamentoData {
 interface Props {
   open: boolean;
   onOpenChange: (v: boolean) => void;
-  contaNome?: string | undefined;
+  contaNome?: string;
   onConfirm: (d: CancelamentoData) => Promise<void> | void;
 }
 
@@ -45,7 +45,6 @@ export default function ContaCancelarDialog({ open, onOpenChange, contaNome, onC
     } finally {
       setSaving(false);
     }
-    return undefined;
   };
 
   return (

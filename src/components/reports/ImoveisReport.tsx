@@ -586,7 +586,7 @@ export default function ImoveisReport() {
   );
 }
 
-function Kpi({ label, value, small, icon }: { label: string; value: any; small?: boolean | undefined; icon?: React.ReactNode | undefined }) {
+function Kpi({ label, value, small, icon }: { label: string; value: any; small?: boolean; icon?: React.ReactNode }) {
   return (
     <Card className="p-3 min-w-0">
       <div className="text-xs text-muted-foreground flex items-center gap-1 min-w-0"><span className="shrink-0">{icon}</span><span className="truncate">{label}</span></div>

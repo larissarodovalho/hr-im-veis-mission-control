@@ -62,7 +62,6 @@ export default function MigracaoLegadasPanel() {
     const n = (data ?? []).length;
     toast.success(n ? `${n} oportunidade(s) criada(s) a partir das etapas legadas` : "Nada a migrar — já está tudo migrado");
     load();
-    return undefined;
   };
 
   const migraveis = rows.filter((r) => ETAPAS_AUTO.includes(r.etapa_funil) && !r.temOportunidade);

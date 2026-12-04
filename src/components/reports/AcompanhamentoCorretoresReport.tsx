@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link } from "@/lib/router-compat";
+import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { consultarPerfisRelatorios } from "@/lib/consultarPerfisRelatorios";
 import { criarRotuloResponsavel } from "@/lib/usuariosRelatorios";
@@ -82,7 +82,7 @@ interface LinhaDiariaCorretor {
   corretor_nome: string;
   conta_dias_exigiveis: number;
   contas_exigiveis: number;
-  crm_base?: number | undefined;
+  crm_base?: number;
   crm_atualizado: number;
   crm_desatualizado: number;
   falta_followup: number;
@@ -301,7 +301,6 @@ export default function AcompanhamentoCorretoresReport() {
     toast.success("Classificação atualizada");
     setEdit(null);
     carregar();
-    return undefined;
   };
 
   const gerarPdf = async () => {
@@ -852,7 +851,7 @@ export default function AcompanhamentoCorretoresReport() {
   );
 }
 
-function Kpi({ titulo, valor, nota, alerta }: { titulo: string; valor: string; nota?: string | undefined; alerta?: boolean | undefined }) {
+function Kpi({ titulo, valor, nota, alerta }: { titulo: string; valor: string; nota?: string; alerta?: boolean }) {
   return (
     <Card className="p-4">
       <p className="text-xs uppercase tracking-wide text-muted-foreground">{titulo}</p>

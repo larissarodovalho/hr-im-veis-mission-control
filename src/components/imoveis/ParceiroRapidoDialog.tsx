@@ -44,7 +44,6 @@ export default function ParceiroRapidoDialog({
     onCreated(data, true);
     setF({ nome: "", telefone: "", creci: "", comissao: "" });
     onOpenChange(false);
-    return undefined;
   };
 
   return (

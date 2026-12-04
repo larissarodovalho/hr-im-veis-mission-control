@@ -17,10 +17,10 @@ export type DuplicateMatch = {
   nome: string;
   email: string | null;
   telefone: string | null;
-  documento?: string | null | undefined;
-  etapa?: string | null | undefined;
-  categoria?: string | null | undefined;
-  responsavel_nome?: string | null | undefined;
+  documento?: string | null;
+  etapa?: string | null;
+  categoria?: string | null;
+  responsavel_nome?: string | null;
   matchedBy: ("email" | "telefone" | "documento" | "nome")[];
 };
 
@@ -36,10 +36,10 @@ export const isStrongMatch = (m: DuplicateMatch) => m.matchedBy.some((b) => b !=
  * ou e-mail dos registros que o corretor não pode ver.
  */
 export async function findDuplicates(input: {
-  email?: string | null | undefined;
-  telefone?: string | null | undefined;
-  documento?: string | null | undefined;
-  nome?: string | null | undefined;
+  email?: string | null;
+  telefone?: string | null;
+  documento?: string | null;
+  nome?: string | null;
 }): Promise<DuplicateMatch[]> {
   const email = normEmail(input.email);
   const telDigits = onlyDigits(input.telefone);

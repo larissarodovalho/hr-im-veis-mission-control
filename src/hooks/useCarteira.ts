@@ -26,16 +26,16 @@ export interface ContaElegivel {
 }
 
 export interface FiltrosCarteira {
-  categoria?: string[] | undefined;
-  etapa_funil?: string[] | undefined;
-  origem?: string[] | undefined;
-  temperatura?: string[] | undefined;
-  tags?: string[] | undefined;
-  cidade?: string | undefined;
-  interesse?: string | undefined;
-  responsavel_id?: string | undefined;
-  sem_oportunidade_ativa?: boolean | undefined;
-  sem_contato_dias?: string | undefined;
+  categoria?: string[];
+  etapa_funil?: string[];
+  origem?: string[];
+  temperatura?: string[];
+  tags?: string[];
+  cidade?: string;
+  interesse?: string;
+  responsavel_id?: string;
+  sem_oportunidade_ativa?: boolean;
+  sem_contato_dias?: string;
 }
 
 export function limparFiltros(f: FiltrosCarteira): Record<string, unknown> {
@@ -91,14 +91,14 @@ export function useResponsaveisContas() {
         if (!c.responsavel_id) return;
         counts.set(c.responsavel_id, (counts.get(c.responsavel_id) ?? 0) + 1);
       });
-      const nomes = new Map<string, { nome: string; email?: string | undefined }>();
+      const nomes = new Map<string, { nome: string; email?: string }>();
       (profiles ?? []).forEach((p: any) => nomes.set(p.user_id, { nome: p.nome || p.email || "Sem nome", email: p.email }));
       setResponsaveis(
         [...counts.entries()]
           .map(([user_id, total]) => ({
             user_id,
             nome: nomes.get(user_id)?.nome ?? "Usuário removido",
-            email: nomes.get(user_id)?.email ?? null,
+            email: nomes.get(user_id)?.email,
             total,
           }))
           .sort((a, b) => a.nome.localeCompare(b.nome))

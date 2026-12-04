@@ -9,7 +9,7 @@ import { Loader2, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { MENU_ITEMS, defaultForRole, MenuKey } from "@/hooks/useMenuAccess";
 
-type Target = { user_id: string; nome: string | null; email: string | null; roles: AppRole[]; notify_new_leads?: boolean | undefined };
+type Target = { user_id: string; nome: string | null; email: string | null; roles: AppRole[]; notify_new_leads?: boolean };
 
 export function UserPermissionsDialog({
   target,
@@ -63,7 +63,6 @@ export function UserPermissionsDialog({
     setSaving(null);
     if (error) return toast.error(error.message);
     setOverrides((o) => ({ ...o, [key]: value }));
-    return undefined;
   }
 
   async function restoreDefaults() {
@@ -73,7 +72,6 @@ export function UserPermissionsDialog({
     if (error) return toast.error(error.message);
     setOverrides({});
     toast.success("Permissões restauradas ao padrão");
-    return undefined;
   }
 
   const groups = ["CRM", "Administração", "Pessoal"] as const;
@@ -125,7 +123,6 @@ export function UserPermissionsDialog({
                         setSaving(null);
                         if (error) return toast.error(error.message);
                         setNotifyNewLeads(v);
-                        return undefined;
                       }}
                     />
                   </div>

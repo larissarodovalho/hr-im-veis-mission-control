@@ -1,20 +1,20 @@
 import React from "react";
 import { AlertCircle } from "lucide-react";
 
-interface State { hasError: boolean; message?: string | undefined }
+interface State { hasError: boolean; message?: string }
 
 export default class AgendarErrorBoundary extends React.Component<{ children: React.ReactNode }, State> {
-  override state: State = { hasError: false };
+  state: State = { hasError: false };
 
   static getDerivedStateFromError(error: Error): State {
     return { hasError: true, message: error?.message };
   }
 
-  override componentDidCatch(error: Error, info: React.ErrorInfo) {
+  componentDidCatch(error: Error, info: React.ErrorInfo) {
     console.error("[AgendarPage] crash", error, info);
   }
 
-  override render() {
+  render() {
     if (this.state.hasError) {
       return (
         <main className="min-h-screen bg-[#0a0a0a] text-white flex items-center justify-center px-6">

@@ -88,7 +88,6 @@ export default function AcompanhamentoCarteira({ profiles }: { profiles: Record<
       toast.error("Erro ao cancelar lote: " + e.message);
     }
     setCancelando(false);
-    return undefined;
   };
 
   return (

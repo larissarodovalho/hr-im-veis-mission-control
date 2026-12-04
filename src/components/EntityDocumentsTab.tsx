@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "@/lib/router-compat";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -10,9 +10,9 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 interface Props {
-  leadId?: string | null | undefined;
-  contaId?: string | null | undefined;
-  defaultSigner?: { name?: string | undefined; email?: string | undefined; cpf?: string | undefined } | undefined;
+  leadId?: string | null;
+  contaId?: string | null;
+  defaultSigner?: { name?: string; email?: string; cpf?: string };
 }
 
 export default function EntityDocumentsTab({ leadId, contaId, defaultSigner }: Props) {

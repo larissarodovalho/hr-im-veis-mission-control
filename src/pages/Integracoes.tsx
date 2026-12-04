@@ -18,8 +18,8 @@ interface Integracao {
   icon: React.ElementType;
   status: "conectado" | "desconectado" | "erro";
   ativa: boolean;
-  ultimaSync?: string | undefined;
-  detalhes?: string | undefined;
+  ultimaSync?: string;
+  detalhes?: string;
 }
 
 const INTEGRACOES_INICIAIS: Integracao[] = [
@@ -184,7 +184,7 @@ export default function Integracoes() {
           <Card key={integ.id} className={`border-border/50 transition-all ${integ.status === "erro" ? "border-red-500/40" : ""}`}>
             <CardContent className="p-4">
               <div className="flex items-center gap-4">
-                <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
+                <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
                   integ.status === "conectado" ? "bg-primary/10" : integ.status === "erro" ? "bg-red-500/10" : "bg-muted"
                 }`}>
                   <integ.icon className={`h-5 w-5 ${
@@ -209,7 +209,7 @@ export default function Integracoes() {
                   )}
                 </div>
 
-                <div className="flex items-center gap-3 shrink-0">
+                <div className="flex items-center gap-3 flex-shrink-0">
                   {integ.status === "erro" && (
                     <Button size="sm" variant="destructive" className="h-7 text-xs gap-1" onClick={() => reconectar(integ.id)}>
                       <RefreshCw className="h-3 w-3" /> Reconectar

@@ -16,7 +16,7 @@ export interface InteracaoDB {
   created_at: string;
 }
 
-export function useInteracoes(opts: { leadId?: string | undefined; contaId?: string | undefined }) {
+export function useInteracoes(opts: { leadId?: string; contaId?: string }) {
   const { user } = useAuth();
   const { leadId, contaId } = opts;
   const [items, setItems] = useState<InteracaoDB[]>([]);

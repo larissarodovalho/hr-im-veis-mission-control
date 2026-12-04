@@ -5,8 +5,8 @@ import { AlertasCorretor } from "@/hooks/useCarteira";
 
 interface Props {
   dados: AlertasCorretor | null;
-  filtro?: string | null | undefined;
-  onFiltrar?: ((f: "atrasadas" | "acao_vencida" | "prazo_hoje" | null) => void) | undefined;
+  filtro?: string | null;
+  onFiltrar?: (f: "atrasadas" | "acao_vencida" | "prazo_hoje" | null) => void;
 }
 
 export default function CarteiraAlertas({ dados, filtro, onFiltrar }: Props) {

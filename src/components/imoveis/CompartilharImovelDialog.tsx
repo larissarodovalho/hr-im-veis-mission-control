@@ -21,15 +21,15 @@ import { useRole } from "@/hooks/useRole";
 interface Props {
   open: boolean;
   onOpenChange: (v: boolean) => void;
-  imoveis: { id: string; titulo: string; codigo?: string | null | undefined }[];
-  onCreated?: (() => void) | undefined;
+  imoveis: { id: string; titulo: string; codigo?: string | null }[];
+  onCreated?: () => void;
   /** Conta pré-selecionada (ex.: fluxo "envio de link" na Conta). */
-  contaId?: string | null | undefined;
-  contaNome?: string | null | undefined;
+  contaId?: string | null;
+  contaNome?: string | null;
   /** Oportunidade pré-selecionada. */
-  oportunidadeId?: string | null | undefined;
+  oportunidadeId?: string | null;
   /** Link que está sendo renovado — o antigo vira "substituído" e fica no histórico. */
-  substituiLinkId?: string | null | undefined;
+  substituiLinkId?: string | null;
 }
 
 export default function CompartilharImovelDialog({
@@ -58,7 +58,7 @@ export default function CompartilharImovelDialog({
   const [buscandoContas, setBuscandoContas] = useState(false);
 
   // Seleção de imóvel quando o diálogo é aberto sem imóvel definido (fluxo da Conta)
-  const [catalogo, setCatalogo] = useState<{ id: string; titulo: string; codigo?: string | null | undefined }[]>([]);
+  const [catalogo, setCatalogo] = useState<{ id: string; titulo: string; codigo?: string | null }[]>([]);
   const [imovelSel, setImovelSel] = useState<string>("none");
   const escolherImovel = imoveis.length === 0;
   const alvo = escolherImovel
@@ -67,7 +67,7 @@ export default function CompartilharImovelDialog({
 
   const buscarContas = async (q: string) => {
     setBuscandoContas(true);
-    const { data } = await supabase.rpc("search_contas_min", { ...(q ? { _q: q } : {}), _limit: 30 });
+    const { data } = await supabase.rpc("search_contas_min", { _q: q || null, _limit: 30 });
     setContas(((data ?? []) as any[]).map((r) => ({ id: r.id, nome: r.nome || "Sem nome" })));
     setBuscandoContas(false);
   };
@@ -95,7 +95,7 @@ export default function CompartilharImovelDialog({
         supabase
           .from("imovel_apresentacao_config")
           .select("exibir_valor_padrao, localizacao_padrao")
-          .eq("imovel_id", imoveis[0]!.id)
+          .eq("imovel_id", imoveis[0].id)
           .maybeSingle()
           .then(({ data }: any) => {
             if (!data) return;

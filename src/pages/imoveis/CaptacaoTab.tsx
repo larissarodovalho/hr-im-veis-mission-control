@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "@/lib/router-compat";
+import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -60,9 +60,9 @@ function CaptacaoCard({
   onClick,
 }: {
   c: Captacao;
-  conta?: Conta | undefined;
-  responsavelNome?: string | undefined;
-  imovel?: Imovel | undefined;
+  conta?: Conta;
+  responsavelNome?: string;
+  imovel?: Imovel;
   onClick: () => void;
 }) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: c.id });
@@ -259,8 +259,8 @@ export default function CaptacaoTab() {
       <DndContext sensors={sensors} onDragStart={onDragStart} onDragEnd={onDragEnd}>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
           {ESTAGIOS_CAPTACAO.map((est) => (
-            <Coluna key={est.id} estagio={est} count={(byEstagio[est.id] ?? []).length}>
-              {(byEstagio[est.id] ?? []).map((c) => (
+            <Coluna key={est.id} estagio={est} count={byEstagio[est.id].length}>
+              {byEstagio[est.id].map((c) => (
                 <CaptacaoCard
                   key={c.id}
                   c={c}
@@ -270,7 +270,7 @@ export default function CaptacaoTab() {
                   onClick={() => setEditing(c)}
                 />
               ))}
-              {(byEstagio[est.id] ?? []).length === 0 && (
+              {byEstagio[est.id].length === 0 && (
                 <div className="text-[11px] text-muted-foreground text-center py-6">Vazio</div>
               )}
             </Coluna>
@@ -299,7 +299,7 @@ function CaptacaoDialog({
   onSaved,
 }: {
   captacao: Captacao | null;
-  conta?: Conta | undefined;
+  conta?: Conta;
   imoveis: Imovel[];
   open: boolean;
   onOpenChange: (v: boolean) => void;

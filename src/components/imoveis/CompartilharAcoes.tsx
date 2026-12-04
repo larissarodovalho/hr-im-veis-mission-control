@@ -14,10 +14,10 @@ import { copiarTexto, mensagemWhatsapp, registrarEventoInterno } from "@/lib/imo
 interface Props {
   link: LinkCompartilhado;
   titulo: string;
-  codigoImovel?: string | null | undefined;
-  quantidade?: number | undefined;
+  codigoImovel?: string | null;
+  quantidade?: number;
   /** Chamado quando o link está expirado/revogado e o usuário pede um novo. */
-  onGerarNovo?: (() => void) | undefined;
+  onGerarNovo?: () => void;
 }
 
 export default function CompartilharAcoes({ link, titulo, codigoImovel, quantidade = 1, onGerarNovo }: Props) {
@@ -46,7 +46,6 @@ export default function CompartilharAcoes({ link, titulo, codigoImovel, quantida
     if (!ok) return toast.error("Não foi possível copiar. Selecione o link e copie manualmente.");
     registrarEventoInterno(link.id, "copia_link_interno");
     toast.success("Link copiado");
-    return undefined;
   };
 
   const copiarMensagem = async () => {
@@ -54,7 +53,6 @@ export default function CompartilharAcoes({ link, titulo, codigoImovel, quantida
     if (!ok) return toast.error("Não foi possível copiar a mensagem.");
     registrarEventoInterno(link.id, "copia_link_interno", { com_mensagem: true });
     toast.success("Mensagem copiada");
-    return undefined;
   };
 
   const whatsapp = () => {

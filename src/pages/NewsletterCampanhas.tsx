@@ -87,7 +87,6 @@ export default function NewsletterCampanhas() {
     if (error) return toast.error("Erro ao enviar: " + error.message);
     toast.success(`Enviados: ${data?.enviados ?? 0} · Falhas: ${data?.falhas ?? 0} · Suprimidos: ${data?.suprimidos ?? 0}`);
     load();
-    return undefined;
   };
 
   const handleTeste = async () => {
@@ -112,7 +111,6 @@ export default function NewsletterCampanhas() {
     } finally {
       setTestando(false);
     }
-    return undefined;
   };
 
   return (
@@ -266,7 +264,6 @@ function CampanhaDialog({
     if (selecionados.some((s) => s.id === im.id)) return;
     setSelecionados([...selecionados, im]);
     setBusca(""); setResultados([]);
-    return undefined;
   };
   const remove = (id: string) => setSelecionados(selecionados.filter((s) => s.id !== id));
 
@@ -287,7 +284,7 @@ function CampanhaDialog({
     } else {
       const { data: { user } } = await supabase.auth.getUser();
       const { data, error } = await supabase.from("newsletter_campanhas")
-        .insert({ ...payload, criada_por: user?.id ?? null })
+        .insert({ ...payload, criada_por: user?.id })
         .select("id").maybeSingle();
       if (error) { setSaving(false); return toast.error(error.message); }
       campanhaId = data?.id;
@@ -303,7 +300,6 @@ function CampanhaDialog({
     }
     setSaving(false);
     onSaved();
-    return undefined;
   };
 
   return (

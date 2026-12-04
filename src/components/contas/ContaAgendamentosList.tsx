@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "@/lib/router-compat";
+import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,9 +17,9 @@ type Item = {
   id: string;
   kind: "reuniao" | "ligacao" | "visita" | "captacao";
   when: string;
-  status?: string | null | undefined;
-  subtitle?: string | null | undefined;
-  notes?: string | null | undefined;
+  status?: string | null;
+  subtitle?: string | null;
+  notes?: string | null;
 };
 
 const META = {
@@ -133,7 +133,6 @@ export default function ContaAgendamentosList({ contaId }: { contaId: string }) 
       body: { entity_type: "captacao", entity_id: editing.id, action: "update" },
     }).catch(() => {});
     closeEdit();
-    return undefined;
   };
 
   return (

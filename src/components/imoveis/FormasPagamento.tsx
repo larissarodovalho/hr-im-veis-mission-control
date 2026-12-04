@@ -17,7 +17,7 @@ export const formaPagamentoLabel = (v: string) =>
 export const formaPagamentoLabelComAnos = (v: string, anos?: number | null) =>
   v === "anual" && anos ? `Pagamento anual — até ${anos} ano${anos > 1 ? "s" : ""}` : formaPagamentoLabel(v);
 
-export function FormasPagamentoSection({ value, onChange, anos, onAnosChange }: { value: string[]; onChange: (v: string[]) => void; anos?: number | null | undefined; onAnosChange?: ((n: number | null) => void) | undefined }) {
+export function FormasPagamentoSection({ value, onChange, anos, onAnosChange }: { value: string[]; onChange: (v: string[]) => void; anos?: number | null; onAnosChange?: (n: number | null) => void }) {
   const toggle = (v: string) => {
     const on = value.includes(v);
     onChange(on ? value.filter((x) => x !== v) : [...value, v]);

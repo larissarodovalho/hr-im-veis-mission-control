@@ -1,8 +1,3 @@
-import { metaTestToken } from "@/lib/metaTestToken.functions";
-import { metaWebhookHealth } from "@/lib/metaWebhookHealth.functions";
-import { metaForceSubscribe } from "@/lib/metaForceSubscribe.functions";
-import { metaDebugSubscription } from "@/lib/metaDebugSubscription.functions";
-import { metaCreateTestLead } from "@/lib/metaCreateTestLead.functions";
 import { useMemo, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -29,7 +24,7 @@ import { STAGES } from "@/lib/leads";
 import { useMetaLeadForms, MetaLeadForm, MetaLeadFormInput } from "@/hooks/useMetaLeadForms";
 import { useEffect } from "react";
 
-const WEBHOOK_URL = `${import.meta.env["VITE_SUPABASE_URL"]}/functions/v1/meta-leadgen-webhook`;
+const WEBHOOK_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/meta-leadgen-webhook`;
 
 type Corretor = { user_id: string; nome: string | null };
 
@@ -64,7 +59,8 @@ export default function MetaLeadAdsTab() {
     setHealthLoading(true);
     setHealthResult(null);
     try {
-      const data = await metaWebhookHealth();
+      const { data, error } = await supabase.functions.invoke("meta-webhook-health");
+      if (error) throw new Error(error.message);
       setHealthResult(data);
       if ((data as any).ok) toast.success("Webhook responde OK");
       else toast.warning("Webhook não respondeu ao handshake");
@@ -80,7 +76,8 @@ export default function MetaLeadAdsTab() {
     setDiagLoading(true);
     setDiagResult(null);
     try {
-      const data = await metaDebugSubscription();
+      const { data, error } = await supabase.functions.invoke("meta-debug-subscription");
+      if (error) throw new Error(error.message);
       setDiagResult(data);
       if ((data as any).ok) toast.success("Inscrição OK");
       else toast.warning("Inscrição com problemas — veja diagnóstico");
@@ -95,7 +92,8 @@ export default function MetaLeadAdsTab() {
   async function forcarInscricao() {
     setForceLoading(true);
     try {
-      const data = await metaForceSubscribe();
+      const { data, error } = await supabase.functions.invoke("meta-force-subscribe");
+      if (error) throw new Error(error.message);
       if ((data as any).ok) {
         toast.success("Página inscrita em leadgen com sucesso");
       } else {
@@ -113,7 +111,10 @@ export default function MetaLeadAdsTab() {
   async function dispararLeadTeste(form_id: string) {
     setTestLeadLoading(form_id);
     try {
-      const data = await metaCreateTestLead({ data: { form_id } });
+      const { data, error } = await supabase.functions.invoke("meta-create-test-lead", {
+        body: { form_id },
+      });
+      if (error) throw new Error(error.message);
       if ((data as any).ok) {
         toast.success("Lead de teste enviado — aguarde alguns segundos e confira a aba Leads");
       } else {
@@ -184,7 +185,8 @@ export default function MetaLeadAdsTab() {
     setTesting(true);
     setTestResult(null);
     try {
-      const data = await metaTestToken();
+      const { data, error } = await supabase.functions.invoke("meta-test-token");
+      if (error) throw new Error(error.message);
       if ((data as any).ok) {
         setTestResult({
           ok: true,

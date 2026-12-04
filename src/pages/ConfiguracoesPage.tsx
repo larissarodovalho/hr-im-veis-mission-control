@@ -23,7 +23,7 @@ import GoogleCalendarConnect from "@/components/configuracoes/GoogleCalendarConn
 import CarteiraConfigCard from "@/components/carteira/CarteiraConfigCard";
 import SharedCalendarCard from "@/components/configuracoes/SharedCalendarCard";
 import RodizioWhatsappTab from "@/components/configuracoes/RodizioWhatsappTab";
-import { Link } from "@/lib/router-compat";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 
 const STORAGE_KEY = "hr-system-settings";
@@ -137,7 +137,7 @@ export default function ConfiguracoesPage() {
     }
   }
 
-  const projectUrl = import.meta.env["VITE_SUPABASE_URL"] || "https://pbqiwdwwabvjmybbatdv.supabase.co";
+  const projectUrl = import.meta.env.VITE_SUPABASE_URL || "https://pbqiwdwwabvjmybbatdv.supabase.co";
   const webhookUrl = `${projectUrl}/functions/v1/whatsapp-webhook?secret=SEU_TOKEN`;
 
   return (
@@ -483,7 +483,7 @@ function BackupRecuperacao() {
 // =================== Webhook captação de leads ===================
 
 function WebhookCaptacao() {
-  const projectUrl = import.meta.env["VITE_SUPABASE_URL"] || "https://pbqiwdwwabvjmybbatdv.supabase.co";
+  const projectUrl = import.meta.env.VITE_SUPABASE_URL || "https://pbqiwdwwabvjmybbatdv.supabase.co";
   const webhookLead = `${projectUrl}/functions/v1/lead-webhook`;
   const [copied, setCopied] = useState(false);
   const jsonExample = `{ "full_name": "...", "phone": "...", "email": "...", "source": "meta_ads", "interest": "compra", "region": "MT", "notes": "..." }`;

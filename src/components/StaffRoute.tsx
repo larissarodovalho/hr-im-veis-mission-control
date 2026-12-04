@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Navigate } from "@/lib/router-compat";
+import { Navigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 
 /**
@@ -11,7 +11,7 @@ export default function StaffRoute({
   allowMarketing = false,
 }: {
   children: ReactNode;
-  allowMarketing?: boolean | undefined;
+  allowMarketing?: boolean;
 }) {
   const { isAdmin, isGestor, isMarketing, isSecretariaOnly, loading } = useAuth();
   if (loading) return null;

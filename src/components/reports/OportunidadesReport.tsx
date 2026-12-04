@@ -11,7 +11,7 @@ import { formatBRL } from "@/lib/format";
 
 const PIE_COLORS = ["hsl(var(--chart-1, 220 70% 50%))", "hsl(var(--chart-2, 160 60% 45%))", "hsl(var(--chart-3, 30 80% 55%))", "hsl(var(--chart-4, 280 65% 60%))", "hsl(var(--chart-5, 340 75% 55%))"];
 
-const Kpi = ({ icon: Icon, label, value, sub }: { icon: any; label: string; value: string | number; sub?: string | undefined }) => (
+const Kpi = ({ icon: Icon, label, value, sub }: { icon: any; label: string; value: string | number; sub?: string }) => (
   <Card className="p-4">
     <div className="flex items-center gap-2 text-muted-foreground text-xs"><Icon className="h-4 w-4" />{label}</div>
     <p className="text-2xl font-bold mt-1">{value}</p>
@@ -95,7 +95,7 @@ export default function OportunidadesReport({ inicioISO, fimISO }: { inicioISO: 
     }
     const avancoPorEtapa: Record<string, number | null> = {};
     FLUXO_KEYS.forEach((k, i) => {
-      avancoPorEtapa[k] = i < FLUXO_KEYS.length - 1 && (accum[i] ?? 0) > 0 ? ((accum[i + 1] ?? 0) / (accum[i] ?? 1)) * 100 : null;
+      avancoPorEtapa[k] = i < FLUXO_KEYS.length - 1 && accum[i] > 0 ? (accum[i + 1] / accum[i]) * 100 : null;
     });
 
     const catCount: Record<string, number> = {};
@@ -255,7 +255,7 @@ export default function OportunidadesReport({ inicioISO, fimISO }: { inicioISO: 
           <TableBody>
             {d.porEstagio.map((e, i) => (
               <TableRow key={e.name}>
-                <TableCell>{estagioLabel(ESTAGIOS[i]!.key)}</TableCell>
+                <TableCell>{estagioLabel(ESTAGIOS[i].key)}</TableCell>
                 <TableCell className="text-right">{e.total}</TableCell>
                 <TableCell className="text-right">
                   {d.avancoPorEtapa[e.key] != null ? `${d.avancoPorEtapa[e.key]!.toFixed(1)}%` : "—"}

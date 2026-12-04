@@ -22,8 +22,8 @@ export function SearchableSelect({
   placeholder: string;
   emptyLabel: string;
   /** Quando informado, a busca é feita no servidor (debounce ~250ms) em vez de filtrar localmente. */
-  onSearch?: ((query: string) => void) | undefined;
-  loading?: boolean | undefined;
+  onSearch?: (query: string) => void;
+  loading?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -52,12 +52,12 @@ export function SearchableSelect({
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" align="start">
+      <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
         <Command shouldFilter={!serverSearch}>
           <CommandInput
             placeholder={placeholder}
-            {...(serverSearch ? { value: query, onValueChange: setQuery } : {})}
-            
+            value={serverSearch ? query : undefined}
+            onValueChange={serverSearch ? setQuery : undefined}
           />
           <CommandList>
             <CommandEmpty>{loading ? "Buscando..." : "Nenhum resultado."}</CommandEmpty>

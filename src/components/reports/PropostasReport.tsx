@@ -18,7 +18,7 @@ import Papa from "papaparse";
 import * as XLSX from "xlsx";
 import { toast } from "sonner";
 import { formatBRL } from "@/lib/format";
-import { Link } from "@/lib/router-compat";
+import { Link } from "react-router-dom";
 import { useReportsPeriod } from "@/hooks/useReportsPeriod";
 
 type Row = {
@@ -31,11 +31,11 @@ type Row = {
   corretor_id: string | null;
   created_by: string | null;
   imovel_id: string | null;
-  conta_nome?: string | null | undefined;
-  responsavel_nome?: string | null | undefined;
-  responsavel_id?: string | null | undefined;
-  imovel_codigo?: string | null | undefined;
-  imovel_titulo?: string | null | undefined;
+  conta_nome?: string | null;
+  responsavel_nome?: string | null;
+  responsavel_id?: string | null;
+  imovel_codigo?: string | null;
+  imovel_titulo?: string | null;
 };
 
 const STATUS_LABEL: Record<string, string> = {
@@ -391,9 +391,9 @@ export default function PropostasReport() {
                   <YAxis allowDecimals={false} />
                   <RTooltip />
                   <Legend />
-                  <Bar dataKey="aceita" name="Aceitas" stackId="a" fill={STATUS_COLOR["aceita"]} />
-                  <Bar dataKey="pendente" name="Pendentes" stackId="a" fill={STATUS_COLOR["pendente"]} />
-                  <Bar dataKey="recusada" name="Recusadas" stackId="a" fill={STATUS_COLOR["recusada"]} />
+                  <Bar dataKey="aceita" name="Aceitas" stackId="a" fill={STATUS_COLOR.aceita} />
+                  <Bar dataKey="pendente" name="Pendentes" stackId="a" fill={STATUS_COLOR.pendente} />
+                  <Bar dataKey="recusada" name="Recusadas" stackId="a" fill={STATUS_COLOR.recusada} />
                 </BarChart>
               </ResponsiveContainer>
             )}

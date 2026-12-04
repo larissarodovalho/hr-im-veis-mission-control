@@ -25,7 +25,7 @@ import {
   Briefcase,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { NavLink, useLocation, useSearchParams, useNavigate } from "@/lib/router-compat";
+import { NavLink, useLocation, useSearchParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import hrLogo from "@/assets/hr-imoveis-logo.png";
@@ -129,7 +129,7 @@ export function AppSidebar() {
     <Sidebar collapsible="icon" className="border-r-0">
       <SidebarContent className="pt-6">
         <div className={`px-4 mb-8 flex items-center gap-3 ${collapsed ? "justify-center" : ""}`}>
-          <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden">
+          <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center flex-shrink-0 overflow-hidden">
             <img src={hrLogo} alt="HR Imóveis" className="w-8 h-8 object-contain" />
           </div>
           {!collapsed && (
@@ -175,7 +175,7 @@ export function AppSidebar() {
                                   : "text-sidebar-foreground/70 hover:bg-sidebar-accent/40 hover:text-sidebar-foreground"
                               }`}
                             >
-                              <sub.icon className="h-3.5 w-3.5 shrink-0" />
+                              <sub.icon className="h-3.5 w-3.5 flex-shrink-0" />
                               <span>{sub.label}</span>
                             </button>
                           );
@@ -197,7 +197,7 @@ export function AppSidebar() {
                                   : "text-sidebar-foreground/70 hover:bg-sidebar-accent/40 hover:text-sidebar-foreground"
                               }`}
                             >
-                              <sub.icon className="h-3.5 w-3.5 shrink-0" />
+                              <sub.icon className="h-3.5 w-3.5 flex-shrink-0" />
                               <span>{sub.label}</span>
                             </button>
                           );

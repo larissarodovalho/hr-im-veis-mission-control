@@ -26,6 +26,6 @@ export function criarRotuloResponsavel(perfis: PerfilRelatorio[]) {
   return (nome: string, userId?: string | null) => {
     if (userId) return porId.get(userId) ?? nome;
     const candidatos = porNome.get(nome.trim());
-    return candidatos?.length === 1 ? (candidatos[0] ?? nome) : nome;
+    return candidatos?.length === 1 ? candidatos[0] : nome;
   };
 }

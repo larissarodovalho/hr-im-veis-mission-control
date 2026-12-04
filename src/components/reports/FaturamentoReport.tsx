@@ -382,7 +382,7 @@ export default function FaturamentoReport() {
                         <div>{v.status_pagamento || "—"}</div>
                         {comPagas[v.id] && (
                           <div className="text-[10px] text-muted-foreground">
-                            Comissão recebida {comPagas[v.id]!.pago.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} · falta {Math.max(0, comPagas[v.id]!.total - comPagas[v.id]!.pago).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
+                            Comissão recebida {comPagas[v.id].pago.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} · falta {Math.max(0, comPagas[v.id].total - comPagas[v.id].pago).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
                           </div>
                         )}
                       </TableCell>

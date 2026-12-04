@@ -161,7 +161,7 @@ export default function MetaAdsMapping() {
             {referralsSemMap.slice(0, 10).map((r) => (
               <div key={r.id} className="flex items-center gap-3 p-2 rounded-md bg-card border border-border/50">
                 {r.thumbnail_url && (
-                  <img src={r.thumbnail_url} alt="" className="w-12 h-12 rounded object-cover shrink-0" />
+                  <img src={r.thumbnail_url} alt="" className="w-12 h-12 rounded object-cover flex-shrink-0" />
                 )}
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium truncate">{r.title || r.body || "(sem título)"}</p>
@@ -198,9 +198,9 @@ export default function MetaAdsMapping() {
             <Card key={m.id} className={`border-border/50 ${!m.ativo ? "opacity-60" : ""}`}>
               <CardContent className="p-4 flex items-center gap-4">
                 {m.imovel?.fotos?.[0] ? (
-                  <img src={m.imovel.fotos[0]} alt="" className="w-16 h-16 rounded-md object-cover shrink-0" />
+                  <img src={m.imovel.fotos[0]} alt="" className="w-16 h-16 rounded-md object-cover flex-shrink-0" />
                 ) : (
-                  <div className="w-16 h-16 rounded-md bg-muted flex items-center justify-center shrink-0">
+                  <div className="w-16 h-16 rounded-md bg-muted flex items-center justify-center flex-shrink-0">
                     <Facebook className="h-6 w-6 text-muted-foreground/50" />
                   </div>
                 )}
@@ -220,7 +220,7 @@ export default function MetaAdsMapping() {
                     <span className="font-mono">ID: {m.ad_id}</span>
                   </p>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-2 flex-shrink-0">
                   <Switch
                     checked={m.ativo}
                     onCheckedChange={(v) => updateMapping(m.id, { ativo: v })}
@@ -246,13 +246,13 @@ export default function MetaAdsMapping() {
           {referrals.slice(0, 20).map((r) => (
             <div key={r.id} className="flex items-center gap-3 p-3 rounded-md border border-border/50 bg-card/50 text-xs">
               {r.thumbnail_url && (
-                <img src={r.thumbnail_url} alt="" className="w-10 h-10 rounded object-cover shrink-0" />
+                <img src={r.thumbnail_url} alt="" className="w-10 h-10 rounded object-cover flex-shrink-0" />
               )}
               <div className="flex-1 min-w-0">
                 <p className="font-medium truncate">{r.title || "(sem título)"}</p>
                 <p className="text-muted-foreground font-mono text-[10px]">ID: {r.ad_id ?? "—"}</p>
               </div>
-              <div className="text-right shrink-0">
+              <div className="text-right flex-shrink-0">
                 {r.imovel_id_resolvido
                   ? <Badge className="bg-green-500/20 text-green-400 border-green-500/30 text-[10px]">vinculado</Badge>
                   : <Badge variant="outline" className="text-[10px]">sem vínculo</Badge>}

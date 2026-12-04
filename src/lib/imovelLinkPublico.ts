@@ -1,6 +1,6 @@
 // Cliente do endpoint público dos links temporários de imóveis.
-const FN_URL = `${import.meta.env["VITE_SUPABASE_URL"]}/functions/v1/imovel-link-publico`;
-const ANON = import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+const FN_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/imovel-link-publico`;
+const ANON = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 export interface LinkItemPublico {
   item_id: string;
@@ -27,14 +27,14 @@ export interface LinkItemPublico {
 
 export interface LinkPublicoResponse {
   status: "ativo" | "expirado" | "revogado" | "invalido" | "indisponivel" | "erro_rede";
-  tipo?: string | undefined;
-  codigo_referencia?: string | undefined;
-  titulo?: string | null | undefined;
-  mensagem?: string | null | undefined;
-  expira_em?: string | null | undefined;
-  configuracao_publica?: Record<string, unknown> | undefined;
-  corretor?: { nome: string | null; telefone: string | null } | null | undefined;
-  itens?: LinkItemPublico[] | undefined;
+  tipo?: string;
+  codigo_referencia?: string;
+  titulo?: string | null;
+  mensagem?: string | null;
+  expira_em?: string | null;
+  configuracao_publica?: Record<string, unknown>;
+  corretor?: { nome: string | null; telefone: string | null } | null;
+  itens?: LinkItemPublico[];
 }
 
 /** Identificador anônimo estável por navegador (não contém dados pessoais). */
@@ -81,7 +81,7 @@ export async function abrirLink(token: string): Promise<LinkPublicoResponse> {
 export async function registrarEventoLink(
   token: string,
   tipo_evento: string,
-  extras: { item_id?: string | undefined; metadata?: Record<string, unknown> | undefined } = {},
+  extras: { item_id?: string; metadata?: Record<string, unknown> } = {},
 ) {
   try {
     await post({ token, action: "event", tipo_evento, ...extras });

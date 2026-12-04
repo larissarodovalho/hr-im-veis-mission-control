@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "@/lib/router-compat";
+import { Link, useParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import FormularioContato from "@/components/site/FormularioContato";
@@ -8,13 +8,13 @@ import Revelar from "@/components/site/Revelar";
 import { useTituloPagina } from "@/hooks/useTituloPagina";
 import { imagemOtimizada, srcSetOtimizado, IMG_GALERIA, IMG_HERO } from "@/lib/imagemOtimizada";
 import { linkWhatsApp } from "@/lib/siteConfig";
-import { buscarImovel, fichaImovel, localImovel, precoImovel, type ImovelSiteDetalhe } from "@/lib/siteImoveis";
+import { buscarImovel, fichaImovel, localImovel, precoImovel } from "@/lib/siteImoveis";
 
 const FOTOS_NA_CAPA = 3;
 const TROCA_DA_CAPA_MS = 6000;
 
 /** Página de um imóvel do CRM: capa, apresentação, diferenciais, galeria e contato. */
-export default function ImovelDetalhePage({ inicial }: { inicial?: ImovelSiteDetalhe | null | undefined }) {
+export default function ImovelDetalhePage() {
   const { id } = useParams<{ id: string }>();
   const queryClient = useQueryClient();
   const [fotoCapa, setFotoCapa] = useState(0);
@@ -24,8 +24,6 @@ export default function ImovelDetalhePage({ inicial }: { inicial?: ImovelSiteDet
     queryKey: ["site", "imovel", id],
     queryFn: () => buscarImovel(id!),
     enabled: Boolean(id),
-    // O servidor já entrega o imóvel; a consulta só confirma os dados em seguida.
-    ...(inicial && inicial.id === id ? { initialData: inicial } : {}),
   });
   const imovel = consulta.data ?? null;
 

@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogTrigger } from "@/components/ui/dialog";
-import { Link } from "@/lib/router-compat";
+import { Link } from "react-router-dom";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Plus, Pencil, Home } from "lucide-react";
@@ -63,13 +63,12 @@ export default function Visits() {
       imovel_id: form.imovel_id === "none" ? null : form.imovel_id,
       data_visita: new Date(form.data_visita).toISOString(),
       observacoes: form.observacoes || null,
-      created_by: user?.id ?? null, corretor_id: user?.id ?? null,
+      created_by: user?.id, corretor_id: user?.id,
     } as any);
     if (error) return toast.error(error.message);
     toast.success("Visita registrada");
     setForm({ lead_id: "none", conta_id: "none", imovel_id: "none", data_visita: "", observacoes: "" });
     setOpen(false); load();
-    return undefined;
   };
 
   const openEdit = (v: any) => {
@@ -101,7 +100,6 @@ export default function Visits() {
     toast.success("Visita atualizada");
     setEditing(null);
     load();
-    return undefined;
   };
 
   const quickStatus = async (v: any, status: string) => {
@@ -109,7 +107,6 @@ export default function Visits() {
     if (error) return toast.error(error.message);
     toast.success(`Status: ${status}`);
     load();
-    return undefined;
   };
 
   const remove = async () => {
@@ -120,7 +117,6 @@ export default function Visits() {
     toast.success("Visita excluída");
     setEditing(null);
     load();
-    return undefined;
   };
 
   return (

@@ -69,14 +69,13 @@ export default function RodizioWhatsappTab() {
         ...renumerar(fila.filter((f) => f.user_id !== c.user_id)),
       ]);
     }
-    return undefined;
   };
 
   const mover = (indice: number, direcao: -1 | 1) => {
     const destino = indice + direcao;
     if (destino < 0 || destino >= fila.length) return;
     const nova = [...fila];
-    [nova[indice], nova[destino]] = [nova[destino]!, nova[indice]!];
+    [nova[indice], nova[destino]] = [nova[destino], nova[indice]];
     salvar.mutate(renumerar(nova));
   };
 
@@ -93,7 +92,6 @@ export default function RodizioWhatsappTab() {
     } else {
       salvar.mutate([{ user_id: c.user_id, patch: { chatwoot_agent_id: agente } }]);
     }
-    return undefined;
   };
 
   const linha = (c: Linha, posicao: number | null) => (

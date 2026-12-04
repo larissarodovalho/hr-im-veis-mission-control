@@ -1,6 +1,6 @@
 import { consultarPerfisRelatorios } from "@/lib/consultarPerfisRelatorios";
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "@/lib/router-compat";
+import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -189,14 +189,14 @@ export default function FunilLeadsReport() {
   const funilData = useMemo(() => {
     const accum: number[] = new Array(ETAPAS_ATIVAS_FUNIL.length).fill(0);
     for (let i = ETAPAS_ATIVAS_FUNIL.length - 1; i >= 0; i--) {
-      accum[i] = (byStage[ETAPAS_ATIVAS_FUNIL[i]!] ?? 0) + (accum[i + 1] ?? 0);
+      accum[i] = (byStage[ETAPAS_ATIVAS_FUNIL[i]] ?? 0) + (accum[i + 1] ?? 0);
     }
     return ETAPAS_ATIVAS_FUNIL.map((id, i) => ({
       id,
       label: stageLabel(id),
       quantidade: byStage[id] ?? 0,
       acumulado: accum[i],
-      avanco: i < ETAPAS_ATIVAS_FUNIL.length - 1 && (accum[i] ?? 0) > 0 ? ((accum[i + 1] ?? 0) / (accum[i] ?? 1)) * 100 : null,
+      avanco: i < ETAPAS_ATIVAS_FUNIL.length - 1 && accum[i] > 0 ? (accum[i + 1] / accum[i]) * 100 : null,
       color: STAGE_COLORS[id],
     }));
   }, [byStage]);
@@ -392,9 +392,9 @@ export default function FunilLeadsReport() {
                   <TableCell className="font-medium whitespace-nowrap">{s.label}</TableCell>
                   <TableCell className="text-muted-foreground whitespace-nowrap">{s.prazo}</TableCell>
                   <TableCell className="text-right">{s.total}</TableCell>
-                  <TableCell className="text-right" style={{ color: PONT_COLORS["no_prazo"] }}>{s.noPrazo}</TableCell>
-                  <TableCell className="text-right" style={{ color: PONT_COLORS["adiantada"] }}>{s.adiantada}</TableCell>
-                  <TableCell className="text-right" style={{ color: PONT_COLORS["atrasada"] }}>{s.atrasada}</TableCell>
+                  <TableCell className="text-right" style={{ color: PONT_COLORS.no_prazo }}>{s.noPrazo}</TableCell>
+                  <TableCell className="text-right" style={{ color: PONT_COLORS.adiantada }}>{s.adiantada}</TableCell>
+                  <TableCell className="text-right" style={{ color: PONT_COLORS.atrasada }}>{s.atrasada}</TableCell>
                   <TableCell className="text-right font-semibold">
                     {s.taxa != null ? `${s.taxa.toFixed(1)}%` : "—"}
                   </TableCell>
@@ -485,9 +485,9 @@ function Kpi({
 }: {
   label: string;
   value: number | string;
-  tone?: "success" | "danger" | undefined;
-  link?: string | undefined;
-  hint?: string | undefined;
+  tone?: "success" | "danger";
+  link?: string;
+  hint?: string;
 }) {
   const color =
     tone === "success" ? "text-success" : tone === "danger" ? "text-danger" : "text-foreground";

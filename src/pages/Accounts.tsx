@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { safeRows, safeCell } from "@/lib/csvSafe";
-import { Link, useSearchParams } from "@/lib/router-compat";
+import { Link, useSearchParams } from "react-router-dom";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
@@ -46,7 +46,7 @@ type Account = {
   documento: string | null;
   tipo: "PF" | "PJ" | null;
   responsavel_id: string | null;
-  created_by?: string | null | undefined;
+  created_by?: string | null;
   status: Status | null;
   observacoes: string | null;
   created_at: string;
@@ -56,14 +56,14 @@ type Account = {
   etapa_funil: string | null;
   temperatura: string | null;
   ramo_atividade: string | null;
-  categoria?: string | null | undefined;
-  origem?: string | null | undefined;
-  data_entrada_carteira?: string | null | undefined;
-  destino_comercial?: string | null | undefined;
-  motivo_cancelamento?: string | null | undefined;
-  lead_id_origem?: string | null | undefined;
-  qualificacao_status?: string | null | undefined;
-  proxima_acao_em?: string | null | undefined;
+  categoria?: string | null;
+  origem?: string | null;
+  data_entrada_carteira?: string | null;
+  destino_comercial?: string | null;
+  motivo_cancelamento?: string | null;
+  lead_id_origem?: string | null;
+  qualificacao_status?: string | null;
+  proxima_acao_em?: string | null;
 };
 
 const formatDoc = (doc: string | null, tipo: string | null) => {
@@ -462,7 +462,7 @@ export default function Accounts() {
     if (contactFilter !== "todos") {
       const days = parseInt(contactFilter, 10);
       const last = lastContactMap[a.id];
-      const tarefaFutura = nextTaskMap[a.id]?.prazo && new Date(nextTaskMap[a.id]!.prazo).getTime() >= Date.now();
+      const tarefaFutura = nextTaskMap[a.id]?.prazo && new Date(nextTaskMap[a.id].prazo).getTime() >= Date.now();
       if (!tarefaFutura) {
         if (!last) return false;
         const diffDays = (Date.now() - new Date(last).getTime()) / 86400000;
@@ -503,7 +503,7 @@ export default function Accounts() {
     | "nome" | "telefone" | "email" | "documento" | "responsavel" | "tipo" | "status" | "criado_em"
     | "interesse" | "temperatura" | "tags" | "ramo" | "etapa" | "observacoes" | "endereco"
     | "valor_negocio" | "valor_comissao";
-  const COLUMNS: { key: ColKey; label: string; default?: boolean | undefined }[] = [
+  const COLUMNS: { key: ColKey; label: string; default?: boolean }[] = [
     { key: "nome", label: "Nome", default: true },
     { key: "telefone", label: "Telefone", default: true },
     { key: "email", label: "Email", default: true },
@@ -596,7 +596,6 @@ export default function Accounts() {
       toast.success("Arquivo CSV gerado");
     }
     setExportOpen(false);
-    return undefined;
   };
 
 
@@ -635,14 +634,14 @@ export default function Accounts() {
     const patch: Record<string, any> = { etapa_funil: etapa };
     // Saindo do cancelamento: limpa os campos de cancelamento
     if (conta?.etapa_funil === "contato_cancelado") {
-      patch["motivo_cancelamento"] = null;
-      patch["cancelado_em"] = null;
-      patch["cancelado_por"] = null;
+      patch.motivo_cancelamento = null;
+      patch.cancelado_em = null;
+      patch.cancelado_por = null;
     }
     // Entrando em Contato estabelecido: inicia a qualificação (pendente),
     // exceto se já houver oportunidade ativa vinculada
     if (etapa === "contato_estabelecido" && conta?.qualificacao_status !== "oportunidade_ativa") {
-      patch["qualificacao_status"] = "pendente";
+      patch.qualificacao_status = "pendente";
     }
     setAccounts((cur) => cur.map((a) => (a.id === id ? ({ ...a, ...patch } as Account) : a)));
     const { error } = await supabase.from("contas").update(patch as any).eq("id", id);
@@ -695,8 +694,8 @@ export default function Accounts() {
     const patch: Record<string, any> = { categoria: nova };
     const tags = new Set((catTarget.tags ?? []).filter((t) => !["carteira", "marketing"].includes(t.toLowerCase())));
     tags.add(nova);
-    patch["tags"] = Array.from(tags);
-    if (reiniciar) patch["etapa_funil"] = "a_contatar";
+    patch.tags = Array.from(tags);
+    if (reiniciar) patch.etapa_funil = "a_contatar";
     const { error } = await supabase.from("contas").update(patch as any).eq("id", id);
     if (error) {
       toast.error("Não foi possível transferir: " + error.message);
@@ -718,7 +717,6 @@ export default function Accounts() {
     if (error) return toast.error(error.message);
     toast.success(`Conta "${name}" excluída`);
     setAccounts((prev) => prev.filter((a) => a.id !== id));
-    return undefined;
   };
 
   return (

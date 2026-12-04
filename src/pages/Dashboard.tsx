@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { STAGES, ETAPAS_ATIVAS_FUNIL, daysSince, slaColor, slaLabel, SOURCES } from "@/lib/leads";
 import { dayKeyCRM, todayCRM } from "@/lib/datetime";
-import { Link, useNavigate } from "@/lib/router-compat";
+import { Link, useNavigate } from "react-router-dom";
 import { TrendingUp, Users, Clock, Calendar, AlertTriangle, Phone, MapPin, Globe, UserPlus, UserCheck, Activity, CheckCircle2, XCircle, Briefcase } from "lucide-react";
 import {
   ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -189,7 +189,7 @@ export default function Dashboard() {
 
   const leadsTrend = useMemo(() => {
     const days: any[] = [];
-    const [y = 0, m = 1, dd = 1] = todayCRM().split("-").map(Number);
+    const [y, m, dd] = todayCRM().split("-").map(Number);
     for (let i = 29; i >= 0; i--) {
       // meio-dia UTC = 08h em Cuiabá: mesmo dia garantido para gerar a chave
       const base = new Date(Date.UTC(y, m - 1, dd - i, 12));
@@ -478,7 +478,7 @@ const KPI_STYLES: Record<KPIVariant, { card: string; icon: string }> = {
   danger: { card: "border-danger/30", icon: "bg-danger/10 text-danger" },
 };
 
-function KPI({ icon: Icon, label, value, hint, variant = "default", to }: { icon: any; label: string; value: any; hint?: string | undefined; variant?: KPIVariant | undefined; to?: string | undefined }) {
+function KPI({ icon: Icon, label, value, hint, variant = "default", to }: { icon: any; label: string; value: any; hint?: string; variant?: KPIVariant; to?: string }) {
   const s = KPI_STYLES[variant];
   const card = (
     <Card className={"p-5 " + s.card + (to ? " hover:shadow-soft transition cursor-pointer" : "")}>

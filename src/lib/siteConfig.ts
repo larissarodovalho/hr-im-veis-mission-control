@@ -49,8 +49,8 @@ export const SITE_TOURS = [
 export interface DadosContato {
   nome: string;
   telefone: string;
-  email?: string | undefined;
-  mensagem?: string | undefined;
+  email?: string;
+  mensagem?: string;
 }
 
 /**
