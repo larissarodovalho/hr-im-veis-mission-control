@@ -58,6 +58,7 @@ import SobrePage from "@/pages/site/SobrePage";
 import ContatoPage from "@/pages/site/ContatoPage";
 import PaginaSecao from "@/pages/site/PaginaSecao";
 import CategoriaImoveisPage from "@/pages/site/CategoriaImoveisPage";
+import BuscaPage from "@/pages/site/BuscaPage";
 
 const queryClient = new QueryClient();
 
@@ -97,6 +98,7 @@ const App = () => (
               />
               <Route path="/lotes" element={<CategoriaImoveisPage key="lotes" categoria="lotes" />} />
               <Route path="/lancamentos" element={<CategoriaImoveisPage key="lancamentos" categoria="lancamentos" />} />
+              <Route path="/busca" element={<BuscaPage />} />
               <Route
                 path="/venda-conosco"
                 element={

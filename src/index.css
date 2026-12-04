@@ -241,6 +241,42 @@
     background: currentColor;
   }
 
+  .site-cabecalho-acoes { display: flex; align-items: center; gap: 14px; }
+  .site-lupa { display: flex; padding: 8px; color: inherit; transition: opacity 0.3s; }
+  .site-lupa:hover { opacity: 0.55; }
+
+  /* ---------- Busca ---------- */
+  .site-busca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid hsl(var(--site-marrom));
+    color: hsl(var(--site-marrom));
+  }
+  .site-busca input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 200;
+    letter-spacing: 1.5px;
+    outline: none;
+    appearance: none;
+  }
+  .site-busca input::placeholder { color: hsl(var(--site-texto-suave)); }
+  .site-busca input::-webkit-search-cancel-button { appearance: none; }
+  .site .site-busca input:focus-visible { outline: none; }
+  .site-busca:focus-within { box-shadow: 0 1px 0 hsl(var(--site-marrom)); }
+  .site-busca button { display: flex; padding: 6px 0 6px 6px; color: inherit; transition: opacity 0.3s; }
+  .site-busca button:hover { opacity: 0.55; }
+  .site-busca-dica { margin: 12px 0 44px; font-size: 14px; font-weight: 300; letter-spacing: 1px; color: hsl(var(--site-texto-suave)); }
+  .site-busca-pagina { max-width: 560px; margin: 44px auto 0; }
+  .site-busca-resumo { max-width: 720px; margin: 14px auto 0; text-align: center; font-size: 16px; font-weight: 300; letter-spacing: 1.5px; color: hsl(var(--site-texto)); }
+
   /* ---------- Menu lateral ---------- */
   .site-veu {
     position: fixed;

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
+import IconeLupa from "./IconeLupa";
 import ScrollToTop from "./ScrollToTop";
 import SiteLogo from "./SiteLogo";
 import SiteMenu from "./SiteMenu";
@@ -14,6 +15,7 @@ export default function SiteLayout() {
   const [rolou, setRolou] = useState(false);
   const [oculto, setOculto] = useState(false);
   const [menuAberto, setMenuAberto] = useState(false);
+  const [focarBusca, setFocarBusca] = useState(false);
   useTrackPageview();
 
   // Fundo aparece depois de 60px; some ao rolar para baixo e volta ao rolar para cima.
@@ -51,21 +53,37 @@ export default function SiteLayout() {
         <Link to="/" className="site-logo" aria-label="HR Imóveis, página inicial">
           <SiteLogo />
         </Link>
-        <button
-          type="button"
-          className="site-hamburguer"
-          onClick={() => setMenuAberto(true)}
-          aria-label="Abrir menu"
-          aria-expanded={menuAberto}
-          aria-controls="site-menu"
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+        <div className="site-cabecalho-acoes">
+          <button
+            type="button"
+            className="site-lupa"
+            onClick={() => {
+              setFocarBusca(true);
+              setMenuAberto(true);
+            }}
+            aria-label="Buscar imóvel"
+          >
+            <IconeLupa />
+          </button>
+          <button
+            type="button"
+            className="site-hamburguer"
+            onClick={() => {
+              setFocarBusca(false);
+              setMenuAberto(true);
+            }}
+            aria-label="Abrir menu"
+            aria-expanded={menuAberto}
+            aria-controls="site-menu"
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </header>
 
-      <SiteMenu aberto={menuAberto} aoFechar={fecharMenu} />
+      <SiteMenu aberto={menuAberto} aoFechar={fecharMenu} focarBusca={focarBusca} />
 
       <main className={legado ? "flex-1 site-legado" : "flex-1 site-tipo"}>
         <Outlet />
