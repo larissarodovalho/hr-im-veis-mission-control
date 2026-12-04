@@ -466,7 +466,7 @@
       hsl(var(--site-veu) / 0.6)
     );
   }
-  /* Capa no formato da foto (3:2), sem cortar: nunca mais alta que a tela. */
+  /* Capa no formato da foto (3:2), nunca mais alta que a tela; a foto preenche a capa, sem faixas. */
   .site-capa-imovel {
     height: min(100vh, 66.667vw);
     min-height: 0;
@@ -475,7 +475,7 @@
   .site-capa-foto {
     position: absolute;
     inset: 0;
-    object-fit: contain;
+    object-fit: cover;
     opacity: 0;
     transition: opacity 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
