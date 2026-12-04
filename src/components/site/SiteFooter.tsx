@@ -49,8 +49,10 @@ export default function SiteFooter() {
         </nav>
 
         <address className="mt-8 not-italic px-4">
-          {SITE_CONTATOS.endereco}<br />
-          {SITE_CONTATOS.bairroCidade}
+          <a href={SITE_CONTATOS.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label="Abrir endereço da HR Imóveis no Google Maps">
+            {SITE_CONTATOS.endereco}<br />
+            {SITE_CONTATOS.bairroCidade}
+          </a>
         </address>
 
         <p className="mt-12">© HR Imóveis · Sinop, MT · Todos os direitos reservados</p>

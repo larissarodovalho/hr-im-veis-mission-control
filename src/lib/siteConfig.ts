@@ -17,6 +17,7 @@ export const SITE_CONTATOS = {
   creci: "J-18050",
   endereco: "Av. dos Ingás, 2075",
   bairroCidade: "Jardim Maringá — Sinop, MT",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Av. dos Ingás, 2075, Jardim Maringá, Sinop, MT"),
 } as const;
 
 /**
