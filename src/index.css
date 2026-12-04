@@ -685,24 +685,24 @@
   .site-card:hover .site-card-foto img { opacity: 0.85; }
   .site-card-identificacao {
     margin-top: 22px;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
+    min-height: 55.1px;
     gap: 6px 16px;
   }
   .site-card h3 {
     min-width: 0;
     overflow-wrap: anywhere;
     font-size: 19px;
-    letter-spacing: 4px;
+    letter-spacing: 0;
     line-height: 1.45;
     text-transform: uppercase;
     color: hsl(var(--site-marrom));
   }
   .site-card-codigo {
-    flex-shrink: 0;
-    margin-left: auto;
+    grid-column: 2;
+    grid-row: 1;
     font-size: 16px;
     font-weight: 300;
     color: hsl(var(--site-texto-suave));
