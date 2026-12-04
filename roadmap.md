@@ -1,5 +1,12 @@
 # Roadmap
 
+## Fale Conosco — rodízio
+
+- [x] Encaminhar os formulários do site somente para corretores ativos participantes do rodízio.
+- [x] Corrigir envio anônimo/autenticado sem expor dados.
+- [x] Testar distribuição, permissões e chegada dos contatos no CRM.
+- [ ] Confirmar notificações existentes por e-mail: função corrigida e publicada, mas disparo existente chama `extensions.http_post` ausente; atualização para `net.http_post` bloqueada pela proteção de acesso a segredos da plataforma.
+
 ## Lançamentos
 
 - [x] Adicionar classificação no CRM e página no site após Oportunidades.

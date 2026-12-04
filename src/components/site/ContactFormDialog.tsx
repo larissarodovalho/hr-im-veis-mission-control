@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { z } from "zod";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { supabase } from "@/integrations/supabase/client";
+import { enviarContatoDoSite } from "@/lib/siteContato";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 
@@ -21,6 +21,7 @@ interface Props {
 }
 
 export default function ContactFormDialog({ open, onOpenChange }: Props) {
+  const submissionId = useRef(crypto.randomUUID());
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({ nome: "", telefone: "", email: "", mensagem: "" });
 
@@ -32,24 +33,17 @@ export default function ContactFormDialog({ open, onOpenChange }: Props) {
       return;
     }
     setLoading(true);
-    const { error } = await supabase.from("leads").insert({
-      nome: parsed.data.nome,
-      telefone: parsed.data.telefone,
-      email: parsed.data.email,
-      observacoes: parsed.data.mensagem,
-      origem: "Formulário Site",
-      status: "novo",
-      etapa_funil: "Novo Lead",
-      tags: ["site"],
-    } as any);
-    setLoading(false);
-    if (error) {
-      toast.error("Erro ao enviar: " + error.message);
-      return;
+    try {
+      await enviarContatoDoSite({ ...parsed.data, nome: parsed.data.nome ?? "", telefone: parsed.data.telefone ?? "" }, "fale conosco", submissionId.current);
+      toast.success("Mensagem enviada! Entraremos em contato em breve.");
+      setForm({ nome: "", telefone: "", email: "", mensagem: "" });
+      submissionId.current = crypto.randomUUID();
+      onOpenChange(false);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Não foi possível enviar agora.");
+    } finally {
+      setLoading(false);
     }
-    toast.success("Mensagem enviada! Entraremos em contato em breve.");
-    setForm({ nome: "", telefone: "", email: "", mensagem: "" });
-    onOpenChange(false);
   };
 
   return (

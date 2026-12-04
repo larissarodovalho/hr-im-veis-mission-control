@@ -1,12 +1,9 @@
 // Envia e-mail aos usuários que ativaram "Receber e-mail de novos leads" quando
 // um lead é inserido. Acionada pelo trigger trg_notify_new_lead via pg_net.
 import { trySendLoggedEmail } from '../_shared/send-logged-email.ts'
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { z } from "npm:zod@3";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -19,21 +16,22 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { lead_id } = await req.json();
-    if (!lead_id) {
+    const parsed = z.object({ lead_id: z.string().uuid() }).safeParse(await req.json());
+    if (!parsed.success) {
       return new Response(JSON.stringify({ error: "lead_id obrigatório" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-    );
+    const { lead_id } = parsed.data;
+    const url = Deno.env.get("SUPABASE_URL");
+    const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!url || !key) throw new Error("Configuração de envio indisponível");
+    const supabase = createClient(url, key);
 
     const { data: lead } = await supabase
       .from("leads")
-      .select("id, nome, telefone, email, origem, fonte, observacoes")
+      .select("id, nome, telefone, email, origem, observacoes, corretor_id")
       .eq("id", lead_id)
       .maybeSingle();
 
@@ -46,9 +44,14 @@ Deno.serve(async (req) => {
     const { data: recipients } = await supabase
       .from("profiles")
       .select("user_id, email, nome")
-      .eq("notify_new_leads", true);
+      .eq("notify_new_leads", true)
+      .eq("ativo", true);
 
-    const list = (recipients ?? []).filter((p: any) => p.email);
+    const { data: roles, error: rolesError } = await supabase.from("user_roles")
+      .select("user_id, role").in("role", ["admin", "gestor", "marketing"]);
+    if (rolesError) throw rolesError;
+    const privileged = new Set((roles ?? []).map((r) => r.user_id));
+    const list = (recipients ?? []).filter((p) => p.email && (p.user_id === lead.corretor_id || privileged.has(p.user_id)));
     if (list.length === 0) {
       return new Response(JSON.stringify({ ok: true, sent: 0 }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -62,6 +65,7 @@ Deno.serve(async (req) => {
 
     const results: any[] = [];
     for (const r of list) {
+      if (!r.email) continue;
       const { error } = await trySendLoggedEmail("new-lead-alert", r.email, {
           idempotencyKey: `new-lead-${lead.id}-${r.user_id}`,
           templateData: {
@@ -69,7 +73,7 @@ Deno.serve(async (req) => {
             leadPhone: lead.telefone || "—",
             leadEmail: lead.email || "—",
             origem: lead.origem || "—",
-            fonte: lead.fonte || "—",
+            fonte: lead.origem || "—",
             interest,
             leadUrl,
           },

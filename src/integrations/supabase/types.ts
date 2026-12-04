@@ -2544,6 +2544,7 @@ export type Database = {
           origem: string | null
           qualificacao: string | null
           regiao: string | null
+          site_submission_id: string | null
           status: string
           tags: string[] | null
           telefone: string | null
@@ -2574,6 +2575,7 @@ export type Database = {
           origem?: string | null
           qualificacao?: string | null
           regiao?: string | null
+          site_submission_id?: string | null
           status?: string
           tags?: string[] | null
           telefone?: string | null
@@ -2603,6 +2605,7 @@ export type Database = {
           origem?: string | null
           qualificacao?: string | null
           regiao?: string | null
+          site_submission_id?: string | null
           status?: string
           tags?: string[] | null
           telefone?: string | null
@@ -5436,6 +5439,17 @@ export type Database = {
           id: string
           nome: string
         }[]
+      }
+      site_receber_contato: {
+        Args: {
+          p_email?: string
+          p_mensagem?: string
+          p_nome: string
+          p_pagina?: string
+          p_submission_id: string
+          p_telefone: string
+        }
+        Returns: undefined
       }
       telefone_chave: { Args: { p: string }; Returns: string }
       unificar_lead_em_conta: {

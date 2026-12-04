@@ -1,8 +1,8 @@
-import { type FormEvent } from "react";
+import { useRef, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { z } from "zod";
-import { supabase } from "@/integrations/supabase/client";
-import { SITE_CONTATOS, montarLeadDoSite, type DadosContato } from "@/lib/siteConfig";
+import { enviarContatoDoSite } from "@/lib/siteContato";
+import { SITE_CONTATOS, type DadosContato } from "@/lib/siteConfig";
 
 const esquema = z.object({
   nome: z.string().trim().min(2, "Informe seu nome.").max(100),
@@ -18,12 +18,12 @@ interface Props {
 
 /** Formulário do site: grava o contato como lead no CRM para a equipe retornar. */
 export default function FormularioContato({ pagina }: Props) {
+  const submissionId = useRef(crypto.randomUUID());
   const envio = useMutation({
     mutationFn: async (dados: DadosContato) => {
       const validado = esquema.safeParse(dados);
       if (!validado.success) throw new Error(validado.error.errors[0]?.message ?? "Confira os campos.");
-      const { error } = await supabase.from("leads").insert(montarLeadDoSite(validado.data as DadosContato, pagina) as any);
-      if (error) throw new Error("Não foi possível enviar agora. Tente novamente em instantes.");
+      await enviarContatoDoSite({ ...validado.data, nome: validado.data.nome ?? "", telefone: validado.data.telefone ?? "" }, pagina, submissionId.current);
     },
   });
 

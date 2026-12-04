@@ -274,6 +274,13 @@
       "when": 1796341228235,
       "tag": "0038_imoveis_classificacao_lancamento",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796348319564,
+      "tag": "0039_site_contato_rodizio_corretores",
+      "breakpoints": true
     }
   ]
 }
