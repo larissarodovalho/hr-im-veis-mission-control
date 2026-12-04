@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 /** Imóvel publicado no site, vindo do cadastro do CRM. */
 export interface ImovelSite {
   id: string;
+  codigo?: string | null;
   titulo: string | null;
   tipo: string | null;
   bairro: string | null;
@@ -16,7 +17,7 @@ export interface ImovelSite {
   gestao_inteligente?: boolean;
 }
 
-const COLUNAS = "id, titulo, tipo, bairro, cidade, valor, area_total, area_construida, fotos, oportunidade, lancamento, gestao_inteligente";
+const COLUNAS = "id, codigo, titulo, tipo, bairro, cidade, valor, area_total, area_construida, fotos, oportunidade, lancamento, gestao_inteligente";
 
 export const FAIXAS_VALOR_SITE = [
   { id: "500mil-1mi", minimo: 500000, maximo: 1000000, rotulo: "R$ 500 mil a R$ 1 milhão" },

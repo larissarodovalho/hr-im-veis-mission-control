@@ -21,7 +21,10 @@ export default function CartaoImovel({ imovel }: { imovel: ImovelSite }) {
           />
         )}
       </div>
-      <h3>{nome}</h3>
+      <div className="site-card-identificacao">
+        <h3>{nome}</h3>
+        {imovel.codigo?.trim() && <span className="site-card-codigo">{imovel.codigo.trim()}</span>}
+      </div>
       {local && <p className="site-card-meta">{local}</p>}
       {areas && <p className="site-card-meta">{areas}</p>}
       <p className="site-card-preco">{precoImovel(imovel.valor)}</p>

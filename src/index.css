@@ -683,13 +683,30 @@
   }
   .site-card-foto img { transition: opacity 0.4s; }
   .site-card:hover .site-card-foto img { opacity: 0.85; }
-  .site-card h3 {
+  .site-card-identificacao {
     margin-top: 22px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+  .site-card h3 {
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-size: 19px;
     letter-spacing: 4px;
     line-height: 1.45;
     text-transform: uppercase;
     color: hsl(var(--site-marrom));
+  }
+  .site-card-codigo {
+    flex-shrink: 0;
+    margin-left: auto;
+    font-size: 16px;
+    font-weight: 300;
+    color: hsl(var(--site-texto-suave));
+    white-space: nowrap;
   }
   .site-card-meta { margin-top: 6px; font-size: 16px; font-weight: 300; letter-spacing: 1.5px; }
   .site-card-preco {
