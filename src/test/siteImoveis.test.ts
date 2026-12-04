@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ABA_GI, atendeFiltroCategoria, fichaImovel, filtrarImoveisSite, filtroCategoria, linhaAreas, localImovel, precoImovel, pertenceCategoria } from "@/lib/siteImoveis";
+import { ABA_GI, ABA_OPORTUNIDADES, atendeFiltroCategoria, fichaImovel, filtrarImoveisSite, filtroCategoria, linhaAreas, localImovel, precoImovel, pertenceCategoria } from "@/lib/siteImoveis";
 import { montarLeadDoSite } from "@/lib/siteConfig";
 
 describe("cartão de imóvel do site", () => {
@@ -110,5 +110,13 @@ describe("categorias públicas do CRM", () => {
     ];
     expect(filtrarImoveisSite(casas, "", null, null, ABA_GI).map(i => i.id)).toEqual(["a", "c"]);
     expect(filtrarImoveisSite(casas, "", null, null, "Todos")).toHaveLength(3);
+  });
+  it("a aba Oportunidades mostra apenas os imóveis marcados como Oportunidade", () => {
+    const casas = [
+      { id: "a", tipo: "Casa", bairro: null, valor: null, oportunidade: true, gestao_inteligente: false },
+      { id: "b", tipo: "Sobrado", bairro: null, valor: null, oportunidade: false, gestao_inteligente: true },
+    ];
+    expect(filtrarImoveisSite(casas, "", null, null, ABA_OPORTUNIDADES).map(i => i.id)).toEqual(["a"]);
+    expect(filtrarImoveisSite(casas, "", null, null, ABA_GI).map(i => i.id)).toEqual(["b"]);
   });
 });

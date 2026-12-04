@@ -5,17 +5,17 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import CartaoImovel from "@/components/site/CartaoImovel";
 import ContatoWhatsapp from "@/components/site/ContatoWhatsapp";
-import { ABA_GI, buscarImoveisCategoria, filtrarImoveisSite, FAIXAS_VALOR_SITE, type CategoriaSite } from "@/lib/siteImoveis";
+import { ABA_GI, ABA_OPORTUNIDADES, buscarImoveisCategoria, filtrarImoveisSite, FAIXAS_VALOR_SITE, type CategoriaSite } from "@/lib/siteImoveis";
 import { linkWhatsApp } from "@/lib/siteConfig";
 
-const ABA_TODOS = { valor: "Todos", rotulo: "todos" };
-const ABA_GESTAO = { valor: ABA_GI, rotulo: "gi - gestão inteligente" };
-
-/** A aba GI aparece em todas as categorias (pedido da Larissa); a página GI já lista só esses imóveis. */
+/** As abas de Oportunidades e GI aparecem em todas as categorias (pedido da Larissa), menos na página da própria classificação. */
 function abasDaCategoria(categoria: CategoriaSite) {
-  if (categoria === "gi") return [];
-  if (categoria === "casas") return [ABA_TODOS, { valor: "Casa", rotulo: "casa" }, { valor: "Sobrado", rotulo: "sobrado" }, ABA_GESTAO];
-  return [ABA_TODOS, ABA_GESTAO];
+  return [
+    { valor: "Todos", rotulo: "todos" },
+    ...(categoria === "casas" ? [{ valor: "Casa", rotulo: "casa" }, { valor: "Sobrado", rotulo: "sobrado" }] : []),
+    ...(categoria === "oportunidades" ? [] : [{ valor: ABA_OPORTUNIDADES, rotulo: "oportunidades" }]),
+    ...(categoria === "gi" ? [] : [{ valor: ABA_GI, rotulo: "gi - gestão inteligente" }]),
+  ];
 }
 
 const SECOES: Record<CategoriaSite, { titulo?: string; subtitulo: string; vazio: string }> = {
