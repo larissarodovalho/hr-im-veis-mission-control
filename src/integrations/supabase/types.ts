@@ -1877,6 +1877,7 @@ export type Database = {
           finalidade: string
           formas_pagamento: string[]
           fotos: string[] | null
+          gestao_inteligente: boolean
           id: string
           lancamento: boolean
           matricula: string | null
@@ -1923,6 +1924,7 @@ export type Database = {
           finalidade?: string
           formas_pagamento?: string[]
           fotos?: string[] | null
+          gestao_inteligente?: boolean
           id?: string
           lancamento?: boolean
           matricula?: string | null
@@ -1968,6 +1970,7 @@ export type Database = {
           finalidade?: string
           formas_pagamento?: string[]
           fotos?: string[] | null
+          gestao_inteligente?: boolean
           id?: string
           lancamento?: boolean
           matricula?: string | null
@@ -4712,6 +4715,7 @@ export type Database = {
           estado: string | null
           finalidade: string | null
           fotos: string[] | null
+          gestao_inteligente: boolean | null
           id: string | null
           lancamento: boolean | null
           numero: string | null
@@ -4746,6 +4750,7 @@ export type Database = {
           estado?: string | null
           finalidade?: string | null
           fotos?: string[] | null
+          gestao_inteligente?: boolean | null
           id?: string | null
           lancamento?: boolean | null
           numero?: string | null
@@ -4779,6 +4784,7 @@ export type Database = {
           estado?: string | null
           finalidade?: string | null
           fotos?: string[] | null
+          gestao_inteligente?: boolean | null
           id?: string | null
           lancamento?: boolean | null
           numero?: string | null

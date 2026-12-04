@@ -13,9 +13,10 @@ export interface ImovelSite {
   fotos: string[] | null;
   oportunidade?: boolean;
   lancamento?: boolean;
+  gestao_inteligente?: boolean;
 }
 
-const COLUNAS = "id, titulo, tipo, bairro, cidade, valor, area_total, area_construida, fotos, oportunidade, lancamento";
+const COLUNAS = "id, titulo, tipo, bairro, cidade, valor, area_total, area_construida, fotos, oportunidade, lancamento, gestao_inteligente";
 
 export const FAIXAS_VALOR_SITE = [
   { id: "500mil-1mi", minimo: 500000, maximo: 1000000, rotulo: "R$ 500 mil a R$ 1 milhão" },
@@ -25,12 +26,15 @@ export const FAIXAS_VALOR_SITE = [
   })),
 ];
 
+/** Aba que, em Casas, mostra só os imóveis classificados como GI - Gestão Inteligente no CRM. */
+export const ABA_GI = "GI";
+
 /** Filtros locais sobre todos os imóveis publicados da categoria, sem novas consultas. */
-export function filtrarImoveisSite<T extends Pick<ImovelSite, "bairro" | "valor" | "tipo">>(
+export function filtrarImoveisSite<T extends Pick<ImovelSite, "bairro" | "valor" | "tipo" | "gestao_inteligente">>(
   itens: T[], bairro: string, minimo: number | null, maximo: number | null, tipo = "Todos",
 ): T[] {
   return itens.filter(i => {
-    if (tipo !== "Todos" && i.tipo !== tipo) return false;
+    if (tipo === ABA_GI ? i.gestao_inteligente !== true : tipo !== "Todos" && i.tipo !== tipo) return false;
     if (bairro && i.bairro?.trim().toLocaleLowerCase("pt-BR") !== bairro.trim().toLocaleLowerCase("pt-BR")) return false;
     if (minimo === null && maximo === null) return true;
     if (i.valor === null || !Number.isFinite(i.valor) || i.valor <= 0) return false;
@@ -48,35 +52,55 @@ export function formatarValorFiltroSite(texto: string): string {
   return valor === null ? "" : valor.toLocaleString("pt-BR");
 }
 
-export type CategoriaSite = "casas" | "apartamentos" | "lotes" | "oportunidades" | "lancamentos";
+export type CategoriaSite = "casas" | "apartamentos" | "lotes" | "oportunidades" | "lancamentos" | "gi";
 
-/** Categorias públicas seguem o tipo cadastrado; não inferir oportunidades por preço ou destaque. */
-export const TIPOS_POR_CATEGORIA: Record<CategoriaSite, readonly string[]> = {
-  casas: ["Casa", "Sobrado"],
-  apartamentos: ["Apartamento"],
-  lotes: ["Terreno", "Lote"],
-  oportunidades: [],
-  lancamentos: [],
+type Classificacao = "oportunidade" | "lancamento" | "gestao_inteligente";
+
+/** Regra única de cada categoria: a consulta ao banco e a conferência local leem a mesma descrição. */
+export type FiltroCategoria =
+  | { coluna: "tipo"; valores: readonly string[] }
+  | { coluna: Classificacao; valor: true };
+
+/** Categorias por tipo seguem o tipo cadastrado; as demais, só a classificação marcada no CRM, nunca preço ou destaque. */
+const FILTROS_CATEGORIA: Record<CategoriaSite, FiltroCategoria> = {
+  casas: { coluna: "tipo", valores: ["Casa", "Sobrado"] },
+  apartamentos: { coluna: "tipo", valores: ["Apartamento"] },
+  lotes: { coluna: "tipo", valores: ["Terreno", "Lote"] },
+  oportunidades: { coluna: "oportunidade", valor: true },
+  lancamentos: { coluna: "lancamento", valor: true },
+  gi: { coluna: "gestao_inteligente", valor: true },
 };
 
-export function pertenceCategoria(tipo: string | null, categoria: CategoriaSite, oportunidade = false, lancamento = false): boolean {
-  if (categoria === "oportunidades") return oportunidade;
-  if (categoria === "lancamentos") return lancamento;
-  return tipo !== null && TIPOS_POR_CATEGORIA[categoria].includes(tipo);
+export function filtroCategoria(categoria: CategoriaSite): FiltroCategoria {
+  return FILTROS_CATEGORIA[categoria];
+}
+
+export function atendeFiltroCategoria(
+  imovel: Partial<Record<Classificacao, boolean | null>> & { tipo?: string | null },
+  filtro: FiltroCategoria,
+): boolean {
+  if (filtro.coluna === "tipo") return imovel.tipo != null && filtro.valores.includes(imovel.tipo);
+  return imovel[filtro.coluna] === true;
+}
+
+export function pertenceCategoria(
+  tipo: string | null, categoria: CategoriaSite, oportunidade = false, lancamento = false, gestaoInteligente = false,
+): boolean {
+  return atendeFiltroCategoria(
+    { tipo, oportunidade, lancamento, gestao_inteligente: gestaoInteligente }, filtroCategoria(categoria),
+  );
 }
 
 /** A visão pública já restringe a disponíveis/publicados; paginação evita truncar a lista. */
 export async function buscarImoveisCategoria(categoria: CategoriaSite): Promise<ImovelSite[]> {
-  const tipos = TIPOS_POR_CATEGORIA[categoria];
+  const regra = filtroCategoria(categoria);
   const itens: ImovelSite[] = [];
   const tamanho = 200;
   for (let inicio = 0; ; inicio += tamanho) {
     const consulta = supabase
       .from("imoveis_public" as any)
       .select(COLUNAS);
-    const filtro = categoria === "oportunidades" ? consulta.eq("oportunidade", true)
-      : categoria === "lancamentos" ? consulta.eq("lancamento", true)
-      : consulta.in("tipo", [...tipos]);
+    const filtro = regra.coluna === "tipo" ? consulta.in("tipo", [...regra.valores]) : consulta.eq(regra.coluna, true);
     const { data, error } = await (filtro
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })

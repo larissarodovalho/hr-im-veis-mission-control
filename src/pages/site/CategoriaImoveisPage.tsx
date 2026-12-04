@@ -5,19 +5,30 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import CartaoImovel from "@/components/site/CartaoImovel";
 import ContatoWhatsapp from "@/components/site/ContatoWhatsapp";
-import { buscarImoveisCategoria, filtrarImoveisSite, FAIXAS_VALOR_SITE, type CategoriaSite } from "@/lib/siteImoveis";
+import { ABA_GI, buscarImoveisCategoria, filtrarImoveisSite, FAIXAS_VALOR_SITE, type CategoriaSite } from "@/lib/siteImoveis";
 import { linkWhatsApp } from "@/lib/siteConfig";
 
-const SECOES: Record<CategoriaSite, { subtitulo: string; vazio: string }> = {
+const ABA_TODOS = { valor: "Todos", rotulo: "todos" };
+const ABA_GESTAO = { valor: ABA_GI, rotulo: "gi - gestão inteligente" };
+
+/** A aba GI aparece em todas as categorias (pedido da Larissa); a página GI já lista só esses imóveis. */
+function abasDaCategoria(categoria: CategoriaSite) {
+  if (categoria === "gi") return [];
+  if (categoria === "casas") return [ABA_TODOS, { valor: "Casa", rotulo: "casa" }, { valor: "Sobrado", rotulo: "sobrado" }, ABA_GESTAO];
+  return [ABA_TODOS, ABA_GESTAO];
+}
+
+const SECOES: Record<CategoriaSite, { titulo?: string; subtitulo: string; vazio: string }> = {
   casas: { subtitulo: "Casas e sobrados em Sinop.", vazio: "Nenhuma casa disponível com os filtros selecionados." },
   apartamentos: { subtitulo: "Apartamentos em Sinop.", vazio: "Nenhum apartamento publicado no momento." },
   lotes: { subtitulo: "Lotes para construir ou investir.", vazio: "Os lotes disponíveis serão publicados aqui. Fale com a HR para saber o que temos hoje." },
   oportunidades: { subtitulo: "Imóveis com condições especiais de negociação.", vazio: "Novas oportunidades serão publicadas aqui. Fale com a HR para receber as opções em primeira mão." },
-  lancamentos: { subtitulo: "Lançamentos imobiliários.", vazio: "Nenhum lançamento publicado no momento." },
+  lancamentos: { titulo: "lançamentos", subtitulo: "Lançamentos imobiliários.", vazio: "Nenhum lançamento publicado no momento." },
+  gi: { titulo: "gestão inteligente", subtitulo: "A forma mais precisa de vender um imóvel de alto padrão", vazio: "Os imóveis em Gestão Inteligente serão publicados aqui. Fale com a HR para saber o que temos hoje." },
 };
 
 export default function CategoriaImoveisPage({ categoria }: { categoria: CategoriaSite }) {
-  const titulo = categoria === "lancamentos" ? "lançamentos" : categoria;
+  const titulo = SECOES[categoria].titulo ?? categoria;
   useTituloPagina(titulo);
   const [tipo, setTipo] = useState("Todos");
   const [bairro, setBairro] = useState("");
@@ -29,22 +40,23 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
     refetchInterval: 60_000,
   });
   const secao = SECOES[categoria];
+  const abas = abasDaCategoria(categoria);
   const bairros = [...new Set((consulta.data ?? []).map(i => i.bairro?.trim()).filter((b): b is string => Boolean(b)))].sort((a, b) => a.localeCompare(b, "pt-BR"));
   const faixaSelecionada = FAIXAS_VALOR_SITE.find(f => f.id === faixa);
   const filtrosAtivos = Boolean(bairro || faixa !== "todas" || tipo !== "Todos");
-  const imoveis = filtrarImoveisSite(consulta.data ?? [], bairro, faixaSelecionada?.minimo ?? null, faixaSelecionada?.maximo ?? null, categoria === "casas" ? tipo : "Todos");
+  const imoveis = filtrarImoveisSite(consulta.data ?? [], bairro, faixaSelecionada?.minimo ?? null, faixaSelecionada?.maximo ?? null, abas.length ? tipo : "Todos");
 
   return (
     <>
       <section className="site-secao site-topo-interno">
         <h1 className="site-titulo">{titulo}</h1>
         <p className="site-abertura">{secao.subtitulo}</p>
-        {categoria === "casas" && (
-          <div className="mt-10 flex justify-center gap-6 flex-wrap" role="group" aria-label="Tipo de casa">
-            {["Todos", "Casa", "Sobrado"].map(opcao => (
-              <Button key={opcao} variant="link" aria-pressed={tipo === opcao} onClick={() => setTipo(opcao)}
+        {abas.length > 0 && (
+          <div className="mt-10 flex justify-center gap-6 flex-wrap" role="group" aria-label="Tipo de imóvel">
+            {abas.map(({ valor, rotulo }) => (
+              <Button key={valor} variant="link" aria-pressed={tipo === valor} onClick={() => setTipo(valor)}
                 className="site-link h-auto rounded-none px-0 py-2 font-extralight tracking-normal text-inherit no-underline hover:no-underline border-b-transparent aria-pressed:border-current">
-                {opcao.toLowerCase()}
+                {rotulo}
               </Button>
             ))}
           </div>

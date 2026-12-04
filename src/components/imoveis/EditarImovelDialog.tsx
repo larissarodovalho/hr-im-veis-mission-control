@@ -36,7 +36,7 @@ const empty = {
   area_total: "", area_construida: "", area_util: "",
   quartos: "", suites: "", banheiros: "", vagas: "",
   cep: "", endereco: "", numero: "", complemento: "", bairro: "", cidade: "", estado: "",
-  destaque: false, oportunidade: false, lancamento: false, publicado: true, matricula: "",
+  destaque: false, oportunidade: false, lancamento: false, gestao_inteligente: false, publicado: true, matricula: "",
   exclusividade_inicio: "", exclusividade_fim: "", exclusividade_observacoes: "",
 };
 
@@ -76,7 +76,7 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
       quartos: s(imovel.quartos), suites: s(imovel.suites), banheiros: s(imovel.banheiros), vagas: s(imovel.vagas),
       cep: s(imovel.cep), endereco: s(imovel.endereco), numero: s(imovel.numero),
       complemento: s(imovel.complemento), bairro: s(imovel.bairro), cidade: s(imovel.cidade), estado: s(imovel.estado),
-      destaque: !!imovel.destaque, oportunidade: !!imovel.oportunidade, lancamento: !!imovel.lancamento, publicado: imovel.publicado ?? true, matricula: s(imovel.matricula),
+      destaque: !!imovel.destaque, oportunidade: !!imovel.oportunidade, lancamento: !!imovel.lancamento, gestao_inteligente: !!imovel.gestao_inteligente, publicado: imovel.publicado ?? true, matricula: s(imovel.matricula),
       exclusividade_inicio: s(imovel.exclusividade_inicio),
       exclusividade_fim: s(imovel.exclusividade_fim),
       exclusividade_observacoes: s(imovel.exclusividade_observacoes),
@@ -238,6 +238,7 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
         destaque: form.destaque,
         oportunidade: form.oportunidade,
         lancamento: form.lancamento,
+        gestao_inteligente: form.gestao_inteligente,
         publicado: form.publicado,
         matricula: form.matricula || null,
         caracteristicas: caracs,
@@ -335,6 +336,10 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
               <div className="flex items-center gap-2">
                 <Switch id="edit-lancamento" checked={form.lancamento} onCheckedChange={(v) => upd("lancamento", v)} />
                 <Label htmlFor="edit-lancamento" className="cursor-pointer">Lançamento</Label>
+              </div>
+              <div className="flex items-center gap-2">
+                <Switch id="edit-gestao-inteligente" checked={form.gestao_inteligente} onCheckedChange={(v) => upd("gestao_inteligente", v)} />
+                <Label htmlFor="edit-gestao-inteligente" className="cursor-pointer">GI - Gestão Inteligente</Label>
               </div>
               <div className="flex items-center gap-2">
                 <Switch id="edit-destaque" checked={form.destaque} onCheckedChange={(v) => upd("destaque", v)} />

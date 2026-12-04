@@ -288,6 +288,13 @@
       "when": 1796348880188,
       "tag": "0040_chatwoot_rodizio_apenas_corretores",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1796414787382,
+      "tag": "0041_imoveis_gestao_inteligente",
+      "breakpoints": true
     }
   ]
 }

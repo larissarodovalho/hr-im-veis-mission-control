@@ -35,6 +35,14 @@ describe("consulta de oportunidades do site", () => {
     expect(banco.consulta.eq).toHaveBeenCalledWith("oportunidade", true);
     expect(banco.consulta.in).not.toHaveBeenCalled();
   });
+  it("consulta GI pela classificação do CRM, a mesma regra conferida nos testes de categoria", async () => {
+    const imovel = { id: "gi-1", tipo: "Casa", gestao_inteligente: true };
+    banco.consulta.range.mockResolvedValueOnce({ data: [imovel], error: null });
+    expect(await buscarImoveisCategoria("gi")).toEqual([imovel]);
+    expect(banco.from).toHaveBeenCalledWith("imoveis_public");
+    expect(banco.consulta.eq).toHaveBeenCalledWith("gestao_inteligente", true);
+    expect(banco.consulta.in).not.toHaveBeenCalled();
+  });
   it("mantém busca de casas pelo tipo sem depender da classificação", async () => {
     await buscarImoveisCategoria("casas");
     expect(banco.consulta.in).toHaveBeenCalledWith("tipo", ["Casa", "Sobrado"]);

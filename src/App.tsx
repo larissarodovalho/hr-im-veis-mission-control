@@ -82,15 +82,7 @@ const App = () => (
             <Route element={<SiteLayout />}>
               <Route path="/" element={<HomePage />} />
               <Route path="/casas" element={<CategoriaImoveisPage key="casas" categoria="casas" />} />
-              <Route
-                path="/gestao-inteligente"
-                element={
-                  <PaginaSecao
-                    titulo="gestão inteligente"
-                    subtitulo="A forma mais precisa de vender um imóvel de alto padrão"
-                  />
-                }
-              />
+              <Route path="/gestao-inteligente" element={<CategoriaImoveisPage key="gi" categoria="gi" />} />
               <Route path="/apartamentos" element={<CategoriaImoveisPage key="apartamentos" categoria="apartamentos" />} />
               <Route
                 path="/oportunidades"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fichaImovel, linhaAreas, localImovel, precoImovel, pertenceCategoria } from "@/lib/siteImoveis";
+import { ABA_GI, atendeFiltroCategoria, fichaImovel, filtrarImoveisSite, filtroCategoria, linhaAreas, localImovel, precoImovel, pertenceCategoria } from "@/lib/siteImoveis";
 import { montarLeadDoSite } from "@/lib/siteConfig";
 
 describe("cartão de imóvel do site", () => {
@@ -93,5 +93,22 @@ describe("categorias públicas do CRM", () => {
   it("classificar como oportunidade não remove o imóvel da categoria original", () => {
     expect(pertenceCategoria("Casa", "casas", true)).toBe(true);
     expect(pertenceCategoria("Apartamento", "apartamentos", true)).toBe(true);
+  });
+  it("GI - Gestão Inteligente depende só da marcação do CRM e não tira o imóvel de Casas", () => {
+    for (const tipo of ["Casa", "Apartamento", "Terreno"]) {
+      expect(pertenceCategoria(tipo, "gi", false, false, true)).toBe(true);
+      expect(pertenceCategoria(tipo, "gi", true, true, false)).toBe(false);
+    }
+    expect(pertenceCategoria("Casa", "casas", false, false, true)).toBe(true);
+    expect(atendeFiltroCategoria({ tipo: "Casa", gestao_inteligente: true }, filtroCategoria("gi"))).toBe(true);
+  });
+  it("em Casas, a aba GI mostra apenas os imóveis marcados como GI", () => {
+    const casas = [
+      { id: "a", tipo: "Casa", bairro: null, valor: null, gestao_inteligente: true },
+      { id: "b", tipo: "Sobrado", bairro: null, valor: null, gestao_inteligente: false },
+      { id: "c", tipo: "Sobrado", bairro: null, valor: null, gestao_inteligente: true },
+    ];
+    expect(filtrarImoveisSite(casas, "", null, null, ABA_GI).map(i => i.id)).toEqual(["a", "c"]);
+    expect(filtrarImoveisSite(casas, "", null, null, "Todos")).toHaveLength(3);
   });
 });

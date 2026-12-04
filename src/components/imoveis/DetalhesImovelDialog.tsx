@@ -56,6 +56,7 @@ export default function DetalhesImovelDialog({ open, onOpenChange, imovel, corre
             <Badge variant="secondary">{i.tipo}</Badge>
             {i.oportunidade && <Badge variant="outline">Oportunidade</Badge>}
             {i.lancamento && <Badge variant="outline">Lançamento</Badge>}
+            {i.gestao_inteligente && <Badge variant="outline">GI - Gestão Inteligente</Badge>}
             {i.destaque && <Badge className="bg-amber-500 text-white border-0">Destaque</Badge>}
             {i.publicado === false && <Badge variant="outline">Não publicado</Badge>}
           </div>
