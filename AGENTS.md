@@ -1,5 +1,7 @@
 # Architecture rules
 
+- Share slideshow timing through `ControleFotos` for the property cover and enlarged viewer; start only on explicit play and clean up timers on pause/unmount so photos never advance without consent.
+
 - Submit public-site contacts through `site_receber_contato`, which validates fields, derives ownership from `auth.uid()`, and atomically selects only active broker-role round-robin participants under the Chatwoot queue lock; return no CRM data and deduplicate by submission UUID to prevent leaks and repeated queue turns.
 
 - Store institutional annual VGV targets in `metas_institucionais`, separately from user-linked `metas_vgv`, because HRX Produções is not a person or operational assignee.

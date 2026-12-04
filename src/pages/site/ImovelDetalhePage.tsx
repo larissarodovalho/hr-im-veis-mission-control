@@ -4,25 +4,24 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import ContatoWhatsapp from "@/components/site/ContatoWhatsapp";
 import FotosAmpliadas from "@/components/site/FotosAmpliadas";
+import ControleFotos from "@/components/site/ControleFotos";
 import Revelar from "@/components/site/Revelar";
 import { useTituloPagina } from "@/hooks/useTituloPagina";
 import { imagemOtimizada, srcSetOtimizado, IMG_GALERIA, IMG_HERO } from "@/lib/imagemOtimizada";
 import { linkWhatsApp } from "@/lib/siteConfig";
 import { buscarImovel, fichaImovel, localImovel, precoImovel } from "@/lib/siteImoveis";
 
-const FOTOS_NA_CAPA = 3;
-const TROCA_DA_CAPA_MS = 6000;
-
 /** Página de um imóvel do CRM: capa, apresentação, diferenciais, galeria e contato. */
 export default function ImovelDetalhePage() {
   const { id } = useParams<{ id: string }>();
   const queryClient = useQueryClient();
   const [fotoCapa, setFotoCapa] = useState(0);
+  const [reproduzindo, setReproduzindo] = useState(false);
   const [ampliada, setAmpliada] = useState<number | null>(null);
 
   const consulta = useQuery({
     queryKey: ["site", "imovel", id],
-    queryFn: () => buscarImovel(id!),
+    queryFn: () => id ? buscarImovel(id) : Promise.resolve(null),
     enabled: Boolean(id),
   });
   const imovel = consulta.data ?? null;
@@ -42,20 +41,17 @@ export default function ImovelDetalhePage() {
   }, [id, queryClient]);
 
   const fotos = imovel?.fotos?.filter(Boolean) ?? [];
-  const fotosCapa = fotos.slice(0, FOTOS_NA_CAPA);
+  const fotosCapa = fotos;
   const totalCapa = fotosCapa.length;
 
   useEffect(() => {
     setFotoCapa(0);
+    setReproduzindo(false);
   }, [id]);
 
-  // A capa troca sozinha a cada 6s; para enquanto uma foto está ampliada ou se o visitante pediu menos movimento.
-  useEffect(() => {
-    if (totalCapa < 2 || ampliada !== null) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setInterval(() => setFotoCapa((i) => (i + 1) % totalCapa), TROCA_DA_CAPA_MS);
-    return () => window.clearInterval(t);
-  }, [totalCapa, ampliada, fotoCapa]);
+  const avancarCapa = useCallback(() => {
+    if (totalCapa > 1) setFotoCapa((i) => (i + 1) % totalCapa);
+  }, [totalCapa]);
 
   const fecharAmpliada = useCallback(() => setAmpliada(null), []);
 
@@ -108,6 +104,8 @@ export default function ImovelDetalhePage() {
         ))}
         {totalCapa > 1 && (
           <>
+            <ControleFotos reproduzindo={reproduzindo} aoAlternar={() => setReproduzindo((valor) => !valor)}
+              aoAvancar={avancarCapa} suspenso={ampliada !== null} />
             <button
               type="button"
               className="site-seta site-seta-anterior"

@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { imagemOtimizada, IMG_HERO } from "@/lib/imagemOtimizada";
+import ControleFotos from "@/components/site/ControleFotos";
 
 interface Props {
   fotos: string[];
@@ -13,6 +14,10 @@ interface Props {
 export default function FotosAmpliadas({ fotos, indice, descricao, aoMudar, aoFechar }: Props) {
   const fecharRef = useRef<HTMLButtonElement>(null);
   const total = fotos.length;
+  const [reproduzindo, setReproduzindo] = useState(false);
+  const avancar = useCallback(() => {
+    if (total > 1) aoMudar((indice + 1) % total);
+  }, [indice, total, aoMudar]);
 
   useEffect(() => {
     fecharRef.current?.focus();
@@ -42,6 +47,10 @@ export default function FotosAmpliadas({ fotos, indice, descricao, aoMudar, aoFe
         {indice + 1} de {total}
       </p>
       <button ref={fecharRef} type="button" className="site-fechar" onClick={aoFechar} aria-label="Fechar fotos" />
+      {total > 1 && (
+        <ControleFotos reproduzindo={reproduzindo} aoAlternar={() => setReproduzindo((valor) => !valor)}
+          aoAvancar={avancar} />
+      )}
       {total > 1 && (
         <button
           type="button"

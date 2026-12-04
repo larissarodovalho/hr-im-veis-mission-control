@@ -650,6 +650,21 @@
   }
   .site-ampliada img { width: auto; height: auto; max-width: 86vw; max-height: 84vh; object-fit: contain; }
   .site-ampliada .site-fechar { top: 22px; right: 26px; }
+  .site .site-fotos-play {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    width: 48px;
+    height: 48px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    color: hsl(var(--site-branco));
+    background: hsl(var(--site-noite) / 0.6);
+  }
+  .site .site-fotos-play:hover { background: hsl(var(--site-noite) / 0.85); }
+  .site .site-fotos-play:focus-visible { outline: 2px solid hsl(var(--site-branco)); outline-offset: 4px; }
   .site-ampliada-conta { position: absolute; left: 26px; top: 26px; font-size: 15px; letter-spacing: 2px; line-height: 1.5; }
 
   /* ---------- Cartões de imóvel ---------- */
