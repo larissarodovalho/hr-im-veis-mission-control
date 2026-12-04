@@ -54,9 +54,6 @@ export default function BuscaPage() {
         </>
       ) : resultados.length ? (
         <>
-          <p className="site-abertura" role="status">
-            {resultados.length} {resultados.length === 1 ? "imóvel encontrado" : "imóveis encontrados"}
-          </p>
           {resumo && <p className="site-busca-resumo">{resumo}</p>}
           <div className="site-grade">
             {resultados.map(imovel => <CartaoImovel key={imovel.id} imovel={imovel} />)}

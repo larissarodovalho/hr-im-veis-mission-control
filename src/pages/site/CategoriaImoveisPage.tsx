@@ -72,7 +72,6 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
           </div>
           {filtrosAtivos && <Button variant="link" className="site-link h-auto rounded-none px-0 font-extralight text-inherit justify-self-start" onClick={() => { setBairro(""); setFaixa("todas"); setTipo("Todos"); }}>limpar filtros</Button>}
         </div>
-        {!consulta.isLoading && !consulta.isError && <p className="site-abertura mt-6" role="status">{imoveis.length} {imoveis.length === 1 ? "imóvel encontrado" : "imóveis encontrados"}</p>}
         {consulta.isError ? (
           <div className="site-mais" role="alert">
             <p>Não foi possível carregar os imóveis agora.</p>
