@@ -135,9 +135,6 @@ export default function ImovelDetalhePage() {
             {referencia && <p className="site-apresentacao-meta">{referencia}</p>}
             <p className="site-apresentacao-preco">{precoImovel(imovel.valor)}</p>
             <div className="site-mais-linha">
-              <a href="#contato" className="site-link">
-                tenho interesse
-              </a>
               <a
                 href={linkWhatsApp(`Olá! Tenho interesse no imóvel ${identificacao}.`)}
                 target="_blank"
