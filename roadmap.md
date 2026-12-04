@@ -1,5 +1,11 @@
 # Roadmap
 
+## WhatsApp do site — chatbot
+
+- [x] Unificar botões do site para a central oficial e corrigir Solicitar visita.
+- [x] Restringir a fila do WhatsApp aos corretores ativos participantes.
+- [x] Validar links no navegador e distribuição em testes (20 testes aprovados; mensagem real depende do envio no WhatsApp).
+
 ## Fale Conosco — rodízio
 
 - [x] Encaminhar os formulários do site somente para corretores ativos participantes do rodízio.

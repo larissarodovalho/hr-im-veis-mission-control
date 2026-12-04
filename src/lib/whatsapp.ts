@@ -1,4 +1,6 @@
-export const WHATSAPP_PHONE = "5566996515883";
+import { SITE_CONTATOS } from "@/lib/siteConfig";
+
+export const WHATSAPP_PHONE = new URL(SITE_CONTATOS.whatsappUrl).pathname.slice(1);
 
 export function createWhatsAppUrl(message?: string) {
   const base = `https://wa.me/${WHATSAPP_PHONE}`;
