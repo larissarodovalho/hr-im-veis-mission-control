@@ -4,6 +4,7 @@ import { imagemOtimizada, IMG_THUMB } from "@/lib/imagemOtimizada";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatBRL } from "@/lib/format";
+import { formatarNumeroBr } from "@/lib/numeroBr";
 import { Home as HomeIcon, MapPin, Ruler, BedDouble, Bath, Car, FileText } from "lucide-react";
 
 type Props = {
@@ -74,9 +75,9 @@ export default function DetalhesImovelDialog({ open, onOpenChange, imovel, corre
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <Field label="Área útil" value={i.area_util ? `${i.area_util} m²` : "—"} />
-            <Field label="Área total" value={i.area_total ? `${i.area_total} m²` : "—"} />
-            <Field label="Área construída" value={i.area_construida ? `${i.area_construida} m²` : "—"} />
+            <Field label="Área útil" value={i.area_util ? `${formatarNumeroBr(i.area_util)} m²` : "—"} />
+            <Field label="Área total" value={i.area_total ? `${formatarNumeroBr(i.area_total)} m²` : "—"} />
+            <Field label="Área construída" value={i.area_construida ? `${formatarNumeroBr(i.area_construida)} m²` : "—"} />
             <Field label="Matrícula" value={i.matricula} />
           </div>
 

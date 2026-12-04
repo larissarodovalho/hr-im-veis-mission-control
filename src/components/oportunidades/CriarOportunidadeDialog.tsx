@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { CurrencyInput } from "@/components/ui/currency-input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -272,7 +273,7 @@ export default function CriarOportunidadeDialog({
           <div className="grid grid-cols-3 gap-3">
             <div>
               <Label>Valor alvo (R$)</Label>
-              <Input type="number" value={f("valor_alvo")} onChange={(e) => set("valor_alvo", e.target.value)} placeholder="3000000" />
+              <CurrencyInput value={f("valor_alvo")} onChange={(v) => set("valor_alvo", v)} placeholder="R$ 3.000.000,00" />
             </div>
             <div>
               <Label>Tipo de imóvel</Label>

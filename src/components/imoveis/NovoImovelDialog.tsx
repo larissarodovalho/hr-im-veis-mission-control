@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { DecimalInput } from "@/components/ui/decimal-input";
+import { formatarNumeroBr, parseNumeroBr } from "@/lib/numeroBr";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -164,6 +166,9 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
 
   const submit = async () => {
     if (!form.titulo.trim()) return toast.error("Título é obrigatório");
+    if ([form.area_total, form.area_construida, form.area_util].some((a) => a.trim() !== "" && parseNumeroBr(a) === null)) {
+      return toast.error("Confira a metragem: use o formato 1.718,30");
+    }
     setSaving(true);
     try {
       const { data: auth } = await supabase.auth.getUser();
@@ -192,9 +197,9 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
         valor: num(form.valor),
         valor_condominio: num(form.valor_condominio),
         valor_iptu: num(form.valor_iptu),
-        area_total: num(form.area_total),
-        area_construida: num(form.area_construida),
-        area_util: num(form.area_util),
+        area_total: parseNumeroBr(form.area_total),
+        area_construida: parseNumeroBr(form.area_construida),
+        area_util: parseNumeroBr(form.area_util),
         quartos: int(form.quartos) ?? 0,
         suites: int(form.suites) ?? 0,
         banheiros: int(form.banheiros) ?? 0,
@@ -349,18 +354,18 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               <div>
                 <Label>Área total (m²)</Label>
-                <Input type="number" inputMode="decimal" value={form.area_total} onChange={(e) => upd("area_total", e.target.value)} />
+                <DecimalInput value={form.area_total} onChange={(v) => upd("area_total", v)} placeholder="0,00" />
               </div>
               {!isTerreno && (
                 <div>
                   <Label>Área construída (m²)</Label>
-                  <Input type="number" inputMode="decimal" value={form.area_construida} onChange={(e) => upd("area_construida", e.target.value)} />
+                  <DecimalInput value={form.area_construida} onChange={(v) => upd("area_construida", v)} placeholder="0,00" />
                 </div>
               )}
               {!isTerreno && (
                 <div>
                   <Label>Área útil (m²)</Label>
-                  <Input type="number" inputMode="decimal" value={form.area_util} onChange={(e) => upd("area_util", e.target.value)} />
+                  <DecimalInput value={form.area_util} onChange={(v) => upd("area_util", v)} placeholder="0,00" />
                 </div>
               )}
               <div>
