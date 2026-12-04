@@ -45,7 +45,7 @@ const s = (v: any) => (v == null ? "" : String(v));
 function extractStoragePath(url: string): string | null {
   // public URL: .../storage/v1/object/public/imoveis/<path>
   const m = url.match(/\/imoveis\/(.+)$/);
-  return m ? m[1] : null;
+  return m?.[1] ?? null;
 }
 
 export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved }: Props) {
@@ -259,6 +259,7 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
     } finally {
       setSaving(false);
     }
+    return undefined;
   };
 
   return (
@@ -477,7 +478,7 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
                         setFotosExistentes((prev) => {
                           const next = [...prev];
                           const [moved] = next.splice(from, 1);
-                          next.splice(to, 0, moved);
+                          if (moved !== undefined) next.splice(to, 0, moved);
                           return next;
                         });
                       }}

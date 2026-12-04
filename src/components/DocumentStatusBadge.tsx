@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 
-const map: Record<string, { label: string; variant: "default" | "secondary" | "destructive" | "outline"; className?: string }> = {
+const map: Record<string, { label: string; variant: "default" | "secondary" | "destructive" | "outline"; className?: string | undefined }> = {
   draft: { label: "Rascunho", variant: "outline" },
   sent: { label: "Aguardando", variant: "secondary" },
   partially_signed: { label: "Parcial", variant: "secondary", className: "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100" },

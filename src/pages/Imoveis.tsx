@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { imagemOtimizada, IMG_CARD } from "@/lib/imagemOtimizada";
 import { formatBRL } from "@/lib/format";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -299,7 +299,7 @@ export default function Imoveis() {
     toast.success(novo ? "Imóvel publicado no site" : "Imóvel oculto do site");
   };
 
-  const Header = ({ i, badge }: { i: Imovel; badge?: React.ReactNode }) => {
+  const Header = ({ i, badge }: { i: Imovel; badge?: React.ReactNode | undefined }) => {
     const publicado = i.publicado ?? true;
     return (
       <div className="relative">

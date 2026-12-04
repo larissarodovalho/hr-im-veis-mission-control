@@ -134,7 +134,7 @@ export default function UsuariosAdminPage() {
       ({ data, error } = await invokeWith(token));
     }
     if (error) {
-      const response = (error as { context?: Response }).context;
+      const response = (error as { context?: Response | undefined }).context;
       const payload = response instanceof Response ? await response.clone().json().catch(() => null) : null;
       throw new Error(payload?.error ?? error.message);
     }
@@ -158,6 +158,7 @@ export default function UsuariosAdminPage() {
     } catch (err: any) {
       toast.error(err.message);
     } finally { setBusy(false); }
+    return undefined;
   }
 
   async function handleRoleChange(r: Row, role: UiRole) {
@@ -180,6 +181,7 @@ export default function UsuariosAdminPage() {
       fetchUsers();
     } catch (err: any) { toast.error(err.message); }
     finally { setBusy(false); }
+    return undefined;
   }
 
   async function handleStatusChange() {
@@ -206,6 +208,7 @@ export default function UsuariosAdminPage() {
       setResetTarget(null); setNewPass("");
     } catch (err: any) { toast.error(err.message); }
     finally { setBusy(false); }
+    return undefined;
   }
 
   function openEdit(r: Row) {
@@ -228,6 +231,7 @@ export default function UsuariosAdminPage() {
       fetchUsers();
     } catch (err: any) { toast.error(err.message); }
     finally { setBusy(false); }
+    return undefined;
   }
 
   return (
@@ -339,6 +343,7 @@ export default function UsuariosAdminPage() {
                         const { error } = await supabase.from("profiles").update({ nivel: v } as any).eq("user_id", r.user_id);
                         if (error) return toast.error(error.message);
                         setRows((rs) => rs.map((x) => x.user_id === r.user_id ? { ...x, nivel: v as any } : x));
+                        return undefined;
                       }}
                       disabled={busy}
                     >
@@ -414,6 +419,7 @@ export default function UsuariosAdminPage() {
                             const { error } = await supabase.from("profiles").update({ nivel: v } as any).eq("user_id", r.user_id);
                             if (error) return toast.error(error.message);
                             setRows((rs) => rs.map((x) => x.user_id === r.user_id ? { ...x, nivel: v as any } : x));
+                            return undefined;
                           }}
                           disabled={busy}
                         >

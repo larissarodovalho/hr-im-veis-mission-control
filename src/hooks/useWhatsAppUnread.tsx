@@ -42,7 +42,7 @@ export function useWhatsAppUnread() {
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "whatsapp_messages" },
         (payload) => {
-          const m = payload.new as { direction?: string; created_at?: string };
+          const m = payload.new as { direction?: string | undefined; created_at?: string | undefined };
           if (m?.direction !== "inbound") return;
           const since = getLastSeen();
           if (m.created_at && m.created_at > since) {

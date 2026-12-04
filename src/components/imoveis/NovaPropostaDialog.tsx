@@ -58,7 +58,7 @@ export default function NovaPropostaDialog({ open, onOpenChange, imovel, onCreat
         imovel_id: imovel.id,
         lead_id: leadId,
         corretor_id: imovel.corretor_id || user?.id,
-        created_by: user?.id,
+        created_by: user?.id ?? null,
         valor: valor ? Number(valor) : null,
         condicoes: condicoes || null,
         observacoes: observacoes || null,

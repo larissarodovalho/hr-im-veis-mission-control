@@ -5,9 +5,9 @@ const PUBLIC_MARK = "/storage/v1/object/public/";
 const RENDER_MARK = "/storage/v1/render/image/public/";
 
 export interface OpcoesImagem {
-  width?: number;
-  quality?: number;
-  resize?: "cover" | "contain" | "fill";
+  width?: number | undefined;
+  quality?: number | undefined;
+  resize?: "cover" | "contain" | "fill" | undefined;
 }
 
 /** Larguras padrão por contexto de uso. */
@@ -26,7 +26,7 @@ export function imagemOtimizada(
   // Já transformada: mantém como está.
   if (url.includes(RENDER_MARK)) return url;
 
-  const [base, query] = url.split("?");
+  const [base = url, query] = url.split("?");
   const alvo = base.replace(PUBLIC_MARK, RENDER_MARK);
   const params = new URLSearchParams(query || "");
   if (opts.width) params.set("width", String(opts.width));

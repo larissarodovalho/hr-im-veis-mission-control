@@ -27,7 +27,7 @@ function MetaBarra({ valor, meta, label }: { valor: number; meta: number; label:
   );
 }
 
-export default function CarteiraMinhaPosicao({ corretorId }: { corretorId?: string | null }) {
+export default function CarteiraMinhaPosicao({ corretorId }: { corretorId?: string | null | undefined }) {
   const { dados } = useMinhaPosicao(corretorId ?? null);
 
   if (!dados || dados.recebidas === 0) return null;

@@ -1,17 +1,17 @@
 import { AlertTriangle, Building2, GitMerge, User } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { DuplicateMatch, isStrongMatch } from "@/lib/duplicates";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
 interface Props {
   matches: DuplicateMatch[];
-  onIgnore?: () => void;
-  onCancel?: () => void;
-  cancelLabel?: string;
-  onMerge?: (match: DuplicateMatch) => void;
-  merging?: boolean;
-  showActions?: boolean;
+  onIgnore?: (() => void) | undefined;
+  onCancel?: (() => void) | undefined;
+  cancelLabel?: string | undefined;
+  onMerge?: ((match: DuplicateMatch) => void) | undefined;
+  merging?: boolean | undefined;
+  showActions?: boolean | undefined;
 }
 
 const categoriaBadge = (c?: string | null) =>

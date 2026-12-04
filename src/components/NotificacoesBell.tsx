@@ -1,6 +1,6 @@
 // Sino de notificações do CRM (Etapa 14): primeiro acesso, feedback, expiração e indisponibilidade.
 import { useCallback, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { Bell, CheckCheck, Settings2, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

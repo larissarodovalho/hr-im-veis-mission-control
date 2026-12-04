@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Briefcase } from "lucide-react";
 
 /** Selo "Carteira HR · <lote>" quando a conta pertence a um lote de carteira ativo. */
-export default function CarteiraLoteBadge({ contaId, className }: { contaId: string; className?: string }) {
+export default function CarteiraLoteBadge({ contaId, className }: { contaId: string; className?: string | undefined }) {
   const [lote, setLote] = useState<string | null>(null);
 
   useEffect(() => {

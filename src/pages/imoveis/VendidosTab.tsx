@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -122,6 +122,7 @@ export default function VendidosTab() {
     if (error) return toast.error(error.message);
     toast.success("Venda excluída");
     load();
+    return undefined;
   };
 
   const KPI = ({ title, value, sub, trend, color, children }: any) => (
@@ -211,7 +212,7 @@ export default function VendidosTab() {
           color="border-l-orange-500"
         >
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={sparkData(atual, "sum").map((d, i, arr) => ({ value: arr[i].value / Math.max(1, (atual.length / arr.length)) }))}>
+            <LineChart data={sparkData(atual, "sum").map((d, i, arr) => ({ value: d.value / Math.max(1, (atual.length / arr.length)) }))}>
               <Line type="monotone" dataKey="value" stroke="#f59e0b" strokeWidth={2} dot={false} />
             </LineChart>
           </ResponsiveContainer>

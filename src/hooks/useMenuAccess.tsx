@@ -120,7 +120,7 @@ export function useMenuAccess() {
       if (key === "leads" && !roles.some((role) => role === "admin" || role === "gestor" || role === "marketing" || role === "corretor")) {
         return false;
       }
-      if (key in overrides) return overrides[key];
+      const definido = overrides[key]; if (definido !== undefined) return definido;
       return defaultForRole(key, roles);
     },
     [overrides, roles]

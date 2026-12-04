@@ -18,15 +18,15 @@ import { useReportsPeriod } from "@/hooks/useReportsPeriod";
 import { pct, tempoMedioLabel, type LinksPerfKpis, type LinksPerfGrupo } from "@/lib/linksReport";
 
 type Payload = {
-  escopo?: "completo" | "proprios";
-  kpis?: LinksPerfKpis;
-  por_corretor?: LinksPerfGrupo[];
-  por_imovel?: LinksPerfGrupo[];
-  por_bairro?: LinksPerfGrupo[];
-  por_tipo_imovel?: LinksPerfGrupo[];
-  por_dispositivo?: LinksPerfGrupo[];
-  por_duracao?: LinksPerfGrupo[];
-  por_periodo?: LinksPerfGrupo[];
+  escopo?: "completo" | "proprios" | undefined;
+  kpis?: LinksPerfKpis | undefined;
+  por_corretor?: LinksPerfGrupo[] | undefined;
+  por_imovel?: LinksPerfGrupo[] | undefined;
+  por_bairro?: LinksPerfGrupo[] | undefined;
+  por_tipo_imovel?: LinksPerfGrupo[] | undefined;
+  por_dispositivo?: LinksPerfGrupo[] | undefined;
+  por_duracao?: LinksPerfGrupo[] | undefined;
+  por_periodo?: LinksPerfGrupo[] | undefined;
 };
 
 const COMPARACOES: { valor: keyof Payload; label: string }[] = [
@@ -87,7 +87,7 @@ export default function LinksImoveisReport() {
   const grupos = ((dados[comparacao] as LinksPerfGrupo[] | undefined) ?? []).map((g) => {
     if (comparacao !== "por_corretor") return g;
     const candidatos = corretores.filter((c) => c.id === g.chave || c.nome_original === g.chave);
-    return candidatos.length === 1 ? { ...g, chave: candidatos[0].nome } : g;
+    return candidatos.length === 1 ? { ...g, chave: candidatos[0]!.nome } : g;
   });
 
   const kpiCards = useMemo(() => {
@@ -136,6 +136,7 @@ export default function LinksImoveisReport() {
     a.download = `links-imoveis-${label}.csv`;
     a.click();
     URL.revokeObjectURL(url);
+    return undefined;
   };
 
   return (

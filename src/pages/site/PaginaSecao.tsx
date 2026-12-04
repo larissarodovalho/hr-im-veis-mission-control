@@ -2,7 +2,7 @@ import { useTituloPagina } from "@/hooks/useTituloPagina";
 
 interface Props {
   titulo: string;
-  subtitulo?: string;
+  subtitulo?: string | undefined;
 }
 
 /** Página-base de uma seção do site: título e subtítulo. O conteúdo entra nas próximas etapas. */

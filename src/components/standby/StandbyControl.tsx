@@ -13,7 +13,7 @@ import { format } from "date-fns";
 
 const PRAZOS = [7, 15, 30, 60];
 
-export function StandbyBadge({ ate, className = "" }: { ate?: string | null; className?: string }) {
+export function StandbyBadge({ ate, className = "" }: { ate?: string | null | undefined; className?: string | undefined }) {
   if (!ate) return null;
   const vencido = new Date(ate).getTime() < Date.now();
   return (
@@ -31,10 +31,10 @@ export function StandbyBadge({ ate, className = "" }: { ate?: string | null; cla
 interface Props {
   tipo: "conta" | "oportunidade";
   id: string;
-  contaId?: string | null;
-  responsavelId?: string | null;
-  standbyAte?: string | null;
-  onChange?: () => void;
+  contaId?: string | null | undefined;
+  responsavelId?: string | null | undefined;
+  standbyAte?: string | null | undefined;
+  onChange?: (() => void) | undefined;
 }
 
 export default function StandbyControl({ tipo, id, contaId, responsavelId, standbyAte, onChange }: Props) {
@@ -75,7 +75,7 @@ export default function StandbyControl({ tipo, id, contaId, responsavelId, stand
       prioridade: "Alta",
       status: "A fazer",
       responsavel_id: responsavelId || user?.id || null,
-      created_by: user?.id,
+      created_by: user?.id ?? null,
       origem: "standby",
       ...(tipo === "conta" ? { conta_id: id } : { oportunidade_id: id, conta_id: contaId ?? null }),
     } as any);
@@ -84,6 +84,7 @@ export default function StandbyControl({ tipo, id, contaId, responsavelId, stand
     else toast.success(`Em standby até ${format(ate, "dd/MM/yyyy")} — tarefa de retomada criada`);
     setOpen(false); setMotivo("");
     onChange?.();
+    return undefined;
   };
 
   const retomar = async () => {
@@ -93,6 +94,7 @@ export default function StandbyControl({ tipo, id, contaId, responsavelId, stand
       .eq(tipo === "conta" ? "conta_id" : "oportunidade_id", id).eq("origem", "standby").neq("status", "Concluída");
     toast.success("Standby encerrado");
     onChange?.();
+    return undefined;
   };
 
   return (

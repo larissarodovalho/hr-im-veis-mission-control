@@ -146,7 +146,7 @@ export default function FluxoPagamentoReport() {
     filtradas.forEach((l) => {
       if (y > 195) { doc.addPage(); y = 14; header(); }
       const e = linhaExport(l); const vals = [e.Tipo, e.Cliente, e.Imóvel, String(e.Parcela), e.Recebe, e.Vencimento, fmt(e.Valor), e.Status, e["Pago em"]];
-      let x = 10; vals.forEach((t, i) => { const w = cols[i][1]; doc.text(doc.splitTextToSize(String(t), w - 2)[0] ?? "", x, y); x += w; }); y += 5;
+      let x = 10; vals.forEach((t, i) => { const w = cols[i]?.[1] ?? 0; doc.text(doc.splitTextToSize(String(t), w - 2)[0] ?? "", x, y); x += w; }); y += 5;
     });
     doc.save(`fluxo-pagamento-${hoje}.pdf`);
   };

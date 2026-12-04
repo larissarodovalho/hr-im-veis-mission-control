@@ -14,8 +14,8 @@ type Kind = "reuniao" | "ligacao" | "visita" | "captacao";
 
 interface Props {
   contaId: string;
-  responsavelId?: string | null;
-  onCreated?: () => void;
+  responsavelId?: string | null | undefined;
+  onCreated?: (() => void) | undefined;
 }
 
 const nowLocal = () => {
@@ -152,6 +152,7 @@ export default function ContaAgendaQuickAdd({ contaId, responsavelId, onCreated 
 
     close();
     onCreated?.();
+    return undefined;
   };
 
   const title =

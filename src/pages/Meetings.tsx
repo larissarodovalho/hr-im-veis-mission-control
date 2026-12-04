@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
@@ -38,7 +38,7 @@ export default function Meetings() {
       return;
     }
 
-    const leadIds = [...new Set((meetings ?? []).map((m) => m.lead_id).filter(Boolean))];
+    const leadIds = [...new Set((meetings ?? []).map((m) => m.lead_id).filter((x): x is string => Boolean(x)))];
     const { data: meetingLeads } = leadIds.length
       ? await supabase.from("leads").select("id,nome,telefone,email").in("id", leadIds)
       : { data: [] };
@@ -75,7 +75,7 @@ export default function Meetings() {
       imovel_id: form.imovel_id === "none" ? null : form.imovel_id,
       agendada_para: new Date(form.agendada_para).toISOString(),
       local: form.local || null, link: form.link || null, notas: form.notas || null,
-      created_by: user?.id, corretor_id: user?.id,
+      created_by: user?.id ?? null, corretor_id: user?.id ?? null,
     }).select("id").single();
     if (error) return toast.error(error.message);
     supabase.functions.invoke("gcal-push", {
@@ -85,6 +85,7 @@ export default function Meetings() {
     setForm({ titulo: "", lead_id: "none", conta_id: "none", imovel_id: "none", agendada_para: "", local: "", link: "", notas: "" });
     setOpen(false);
     load();
+    return undefined;
   };
 
   const openEdit = (m: any) => {
@@ -127,6 +128,7 @@ export default function Meetings() {
     toast.success("Reunião atualizada");
     setEditing(null);
     load();
+    return undefined;
   };
 
   const quickStatus = async (m: any, status: string) => {
@@ -134,6 +136,7 @@ export default function Meetings() {
     if (error) return toast.error(error.message);
     toast.success(`Status: ${status}`);
     load();
+    return undefined;
   };
 
   const remove = async () => {
@@ -144,6 +147,7 @@ export default function Meetings() {
     toast.success("Reunião excluída");
     setEditing(null);
     load();
+    return undefined;
   };
 
   return (

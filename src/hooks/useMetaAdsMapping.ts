@@ -10,7 +10,7 @@ export interface MetaAdMapping {
   nome_anuncio: string | null;
   ativo: boolean;
   created_at: string;
-  imovel?: { codigo: string | null; titulo: string; valor: number | null; fotos: string[] | null } | null;
+  imovel?: { codigo: string | null; titulo: string; valor: number | null; fotos: string[] | null } | null | undefined;
 }
 
 export interface MetaAdReferral {

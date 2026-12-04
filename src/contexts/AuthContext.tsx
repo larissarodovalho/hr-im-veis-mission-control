@@ -35,7 +35,7 @@ interface AuthContextType {
 
 // Reaproveita o mesmo contexto entre recargas a quente para não "perder" o login
 // das telas já montadas (erro "useAuth must be used within AuthProvider").
-const g = globalThis as unknown as { __hrAuthContext?: React.Context<AuthContextType | undefined> };
+const g = globalThis as unknown as { __hrAuthContext?: React.Context<AuthContextType | undefined> | undefined };
 const AuthContext = g.__hrAuthContext ?? (g.__hrAuthContext = createContext<AuthContextType | undefined>(undefined));
 
 export function AuthProvider({ children }: { children: ReactNode }) {

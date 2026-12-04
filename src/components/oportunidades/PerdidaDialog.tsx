@@ -97,12 +97,12 @@ export default function PerdidaDialog({
           prioridade: "Média",
           status: "A fazer",
           responsavel_id: oportunidade.corretor_id ?? user?.id,
-          created_by: user?.id,
+          created_by: user?.id ?? null,
         } as any);
         await supabase.from("interacoes").insert({
           conta_id: contaId, tipo: "nota",
           descricao: `Tarefa de retorno criada para ${format(new Date(prazoIso), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })} após perda da oportunidade.`,
-          created_by: user?.id,
+          created_by: user?.id ?? null,
         } as any);
       }
 
@@ -110,7 +110,7 @@ export default function PerdidaDialog({
       await supabase.from("interacoes").insert({
         conta_id: contaId, oportunidade_id: oportunidade.id, tipo: "nota",
         descricao: `Oportunidade marcada como PERDIDA. Motivo: ${form.motivo}.${form.obs?.trim() ? ` Obs: ${form.obs.trim()}.` : ""} Destino da conta: ${destinoLabel}.`,
-        created_by: user?.id,
+        created_by: user?.id ?? null,
       } as any);
     }
 
@@ -118,6 +118,7 @@ export default function PerdidaDialog({
     toast.success("Oportunidade encerrada como perdida");
     onOpenChange(false);
     onSaved();
+    return undefined;
   };
 
   if (!oportunidade) return null;

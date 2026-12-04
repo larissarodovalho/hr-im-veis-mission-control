@@ -15,7 +15,7 @@ import Papa from "papaparse";
 import * as XLSX from "xlsx";
 import { toast } from "sonner";
 import { formatBRL } from "@/lib/format";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useReportsPeriod } from "@/hooks/useReportsPeriod";
 import { listarResponsaveisFechamentos } from "@/lib/fechamentosResponsaveis";
 import { diaVenda, filtrarVendasFechadas, participaDoNegocio, type VendaFechada, type Participacao } from "@/lib/negociosFechados";
@@ -28,13 +28,13 @@ type Row = {
   imovel_id: string | null;
   observacoes: string | null;
   created_by: string | null;
-  conta_nome?: string | null;
-  conta_responsavel_id?: string | null;
-  imovel_codigo?: string | null;
-  imovel_titulo?: string | null;
-  responsavel_nome?: string | null;
-  captador_id?: string | null;
-  captador_nome?: string | null;
+  conta_nome?: string | null | undefined;
+  conta_responsavel_id?: string | null | undefined;
+  imovel_codigo?: string | null | undefined;
+  imovel_titulo?: string | null | undefined;
+  responsavel_nome?: string | null | undefined;
+  captador_id?: string | null | undefined;
+  captador_nome?: string | null | undefined;
 };
 
 export default function FechamentosReport() {

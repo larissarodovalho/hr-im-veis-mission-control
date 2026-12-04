@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
@@ -85,12 +85,13 @@ export default function Calls() {
       data: new Date(form.data).toISOString(),
       duracao_seg: Number(form.duracao_seg) || 0,
       resultado: form.resultado, notas: form.notas || null,
-      created_by: user?.id, corretor_id: user?.id,
+      created_by: user?.id ?? null, corretor_id: user?.id ?? null,
     });
     if (error) return toast.error(error.message);
     toast.success("Ligação registrada");
     setForm({ lead_id: "none", conta_id: "none", data: "", duracao_seg: 0, resultado: "atendeu", notas: "" });
     setOpen(false); load();
+    return undefined;
   };
 
   const openEdit = (c: any) => {
@@ -132,6 +133,7 @@ export default function Calls() {
     toast.success("Ligação atualizada");
     setEditing(null);
     load();
+    return undefined;
   };
 
   const quickResult = async (c: any, resultado: string) => {
@@ -140,6 +142,7 @@ export default function Calls() {
     if (error) return toast.error(error.message);
     toast.success(`Resultado: ${resultado}`);
     load();
+    return undefined;
   };
 
   const remove = async () => {
@@ -151,6 +154,7 @@ export default function Calls() {
     toast.success("Ligação excluída");
     setEditing(null);
     load();
+    return undefined;
   };
 
   return (

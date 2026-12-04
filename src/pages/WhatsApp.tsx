@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
@@ -30,7 +30,7 @@ function colorFromName(name: string): string {
   const s = (name || "").trim();
   let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  return AVATAR_PALETTE[h % AVATAR_PALETTE.length];
+  return AVATAR_PALETTE[h % AVATAR_PALETTE.length] ?? "";
 }
 
 type Conv = {
@@ -40,7 +40,7 @@ type Conv = {
   ai_enabled: boolean;
   last_message_at: string | null;
   lead_id: string | null;
-  lead_nome?: string | null;
+  lead_nome?: string | null | undefined;
 };
 type Msg = {
   id: string;
@@ -223,6 +223,7 @@ export default function WhatsApp() {
     setConvs((items) => items.map((i) => i.id === active.id ? { ...i, phone } : i));
     setEditConv(null);
     toast.success("Conversa atualizada");
+    return undefined;
   };
 
   const deleteConv = async () => {
@@ -237,6 +238,7 @@ export default function WhatsApp() {
     setConvs((items) => items.filter((i) => i.id !== id));
     if (searchParams.get("conv")) setSearchParams({});
     toast.success("Conversa excluída");
+    return undefined;
   };
 
   const activeLeadName = active?.lead_nome?.trim() || active?.contact_name?.trim();

@@ -12,10 +12,10 @@ interface Props {
   onCorretorChange: (v: string) => void;
   proprietarioId: string;
   onProprietarioChange: (v: string) => void;
-  captadorId?: string;
-  onCaptadorChange?: (v: string) => void;
-  parceiroId?: string;
-  onParceiroChange?: (v: string) => void;
+  captadorId?: string | undefined;
+  onCaptadorChange?: ((v: string) => void) | undefined;
+  parceiroId?: string | undefined;
+  onParceiroChange?: ((v: string) => void) | undefined;
 }
 
 export default function ResponsavelProprietarioSection({
@@ -24,7 +24,7 @@ export default function ResponsavelProprietarioSection({
   parceiroId = "", onParceiroChange,
 }: Props) {
   const [corretores, setCorretores] = useState<{ user_id: string; nome: string }[]>([]);
-  const [contas, setContas] = useState<{ id: string; nome: string; documento?: string | null; telefone?: string | null }[]>([]);
+  const [contas, setContas] = useState<{ id: string; nome: string; documento?: string | null | undefined; telefone?: string | null | undefined }[]>([]);
   const [parceiros, setParceiros] = useState<{ id: string; nome: string }[]>([]);
   const [openNovaConta, setOpenNovaConta] = useState(false);
 

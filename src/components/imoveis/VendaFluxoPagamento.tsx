@@ -13,7 +13,7 @@ import { dividirValor, gerarVencimentos, isAtrasada, statusGeralComissao } from 
 
 type Fluxo = "imovel" | "comissao";
 type Row = {
-  id?: string; fluxo: Fluxo; beneficiario: string | null; numero: number; vencimento: string;
+  id?: string | undefined; fluxo: Fluxo; beneficiario: string | null; numero: number; vencimento: string;
   valor: number; forma: string | null; status: string; pago_em: string | null; observacao: string | null;
 };
 
@@ -40,7 +40,7 @@ function MoneyInput({ value, onChange }: { value: number; onChange: (n: number) 
 }
 
 export default function VendaFluxoPagamento({ vendaId, valorVenda, valorComissao, onStatusChange }: {
-  vendaId: string; valorVenda: number; valorComissao: number; onStatusChange?: (s: string) => void;
+  vendaId: string; valorVenda: number; valorComissao: number; onStatusChange?: ((s: string) => void) | undefined;
 }) {
   const [rows, setRows] = useState<Row[]>([]);
   const [removidos, setRemovidos] = useState<string[]>([]);
@@ -55,7 +55,7 @@ export default function VendaFluxoPagamento({ vendaId, valorVenda, valorComissao
 
   const hoje = todayCRM();
   const upd = (i: number, patch: Partial<Row>) => setRows((r) => r.map((x, j) => (j === i ? { ...x, ...patch } : x)));
-  const del = (i: number) => setRows((r) => { const x = r[i]; if (x.id) setRemovidos((d) => [...d, x.id!]); return r.filter((_, j) => j !== i); });
+  const del = (i: number) => setRows((r) => { const id = r[i]?.id; if (id) setRemovidos((d) => [...d, id]); return r.filter((_, j) => j !== i); });
   const add = (fluxo: Fluxo) => setRows((r) => [...r, {
     fluxo, beneficiario: fluxo === "comissao" ? "hr" : null, numero: r.filter((x) => x.fluxo === fluxo).length + 1,
     vencimento: hoje, valor: 0, forma: null, status: "pendente", pago_em: null, observacao: null,
@@ -70,10 +70,11 @@ export default function VendaFluxoPagamento({ vendaId, valorVenda, valorComissao
       antigos.forEach((x) => x.id && setRemovidos((d) => [...d, x.id!]));
       const resto = r.filter((x) => !antigos.includes(x));
       return [...resto, ...valores.map((v, i) => ({
-        fluxo, beneficiario: benef, numero: i + 1, vencimento: datas[i], valor: v, forma: null,
+        fluxo, beneficiario: benef, numero: i + 1, vencimento: datas[i] ?? inicio, valor: v, forma: null,
         status: "pendente", pago_em: null, observacao: null,
       }))];
     });
+    return undefined;
   };
 
   const salvar = async () => {

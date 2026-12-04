@@ -8,7 +8,7 @@ import { Target, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { formatBRL } from "@/lib/format";
 
-type Linha = { key: string; tipo: "corretor" | "vaga" | "hrx"; id?: string; novo?: boolean; label: string; peso: number; valor: number };
+type Linha = { key: string; tipo: "corretor" | "vaga" | "hrx"; id?: string | undefined; novo?: boolean | undefined; label: string; peso: number; valor: number };
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
 const fmt = (n: number, dec = 2) => n.toLocaleString("pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -18,7 +18,7 @@ const parseBR = (s: string) => {
   return Number.isFinite(n) ? n : 0;
 };
 
-function NumInput({ value, onChange, dec = 2, className = "" }: { value: number; onChange: (n: number) => void; dec?: number; className?: string }) {
+function NumInput({ value, onChange, dec = 2, className = "" }: { value: number; onChange: (n: number) => void; dec?: number | undefined; className?: string | undefined }) {
   const [txt, setTxt] = useState<string | null>(null);
   return (
     <Input
@@ -99,7 +99,7 @@ export default function MetasVgvDialog({ corretores, anoInicial }: { corretores:
     setSalvando(true);
     const { data: u } = await supabase.auth.getUser();
     const uid = u.user?.id;
-    const pessoais = linhas.filter((l) => l.tipo === "corretor").map((l) => ({ corretor_id: l.id!, ano, meta_vgv: l.valor, peso: l.peso, created_by: uid }));
+    const pessoais = linhas.filter((l) => l.tipo === "corretor").map((l) => ({ corretor_id: l.id!, ano, meta_vgv: l.valor, peso: l.peso, created_by: uid ?? null }));
     const hrx = linhas.find((l) => l.tipo === "hrx")!;
     const vagasExist = linhas.filter((l) => l.tipo === "vaga" && !l.novo);
     const vagasNovas = linhas.filter((l) => l.tipo === "vaga" && l.novo).map((v) => ({ ano, rotulo: v.label, peso: v.peso, meta_vgv: v.valor }));
@@ -111,7 +111,7 @@ export default function MetasVgvDialog({ corretores, anoInicial }: { corretores:
       remCorr.length ? supabase.from("metas_vgv").delete().eq("ano", ano).in("corretor_id", remCorr) : Promise.resolve(ok),
       remVagas.length ? supabase.from("metas_vgv_vagas").delete().in("id", remVagas) : Promise.resolve(ok),
       vagasNovas.length ? supabase.from("metas_vgv_vagas").insert(vagasNovas) : Promise.resolve(ok),
-      supabase.from("metas_institucionais").upsert({ entidade: "hrx_producoes", ano, meta_vgv: hrx.valor, peso: hrx.peso, created_by: uid }, { onConflict: "entidade,ano" }),
+      supabase.from("metas_institucionais").upsert({ entidade: "hrx_producoes", ano, meta_vgv: hrx.valor, peso: hrx.peso, created_by: uid ?? null }, { onConflict: "entidade,ano" }),
       supabase.from("metas_vgv_ano").upsert({ ano, meta_total: total }, { onConflict: "ano" }),
       ...vagasExist.map((v) => supabase.from("metas_vgv_vagas").update({ rotulo: v.label, peso: v.peso, meta_vgv: v.valor }).eq("id", v.id!)),
     ]);
@@ -119,6 +119,7 @@ export default function MetasVgvDialog({ corretores, anoInicial }: { corretores:
     setSalvando(false);
     if (error) return toast.error("Erro ao salvar metas: " + error.message);
     toast.success("Metas salvas"); setOpen(false);
+    return undefined;
   };
 
   const anos = [anoInicial - 1, anoInicial, anoInicial + 1];

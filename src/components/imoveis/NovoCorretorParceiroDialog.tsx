@@ -68,6 +68,7 @@ export default function NovoCorretorParceiroDialog({
     setVincSel("none");
     toast.success("Conta vinculada");
     loadContas();
+    return undefined;
   };
 
   const desvincular = async (contaId: string) => {
@@ -75,6 +76,7 @@ export default function NovoCorretorParceiroDialog({
     if (error) return toast.error(error.message);
     toast.success("Vínculo removido");
     loadContas();
+    return undefined;
   };
 
   const handleSave = async () => {
@@ -100,6 +102,7 @@ export default function NovoCorretorParceiroDialog({
     toast.success(initial?.id ? "Parceiro atualizado" : "Parceiro cadastrado");
     onOpenChange(false);
     onSaved();
+    return undefined;
   };
 
   return (

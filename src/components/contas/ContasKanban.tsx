@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import {
   DndContext,
@@ -45,13 +45,13 @@ type Account = {
   interesse: string | null;
   etapa_funil: string | null;
   responsavel_id: string | null;
-  created_by?: string | null;
-  temperatura?: string | null;
-  categoria?: string | null;
-  tags?: string[] | null;
-  origem?: string | null;
-  qualificacao_status?: string | null;
-  proxima_acao_em?: string | null;
+  created_by?: string | null | undefined;
+  temperatura?: string | null | undefined;
+  categoria?: string | null | undefined;
+  tags?: string[] | null | undefined;
+  origem?: string | null | undefined;
+  qualificacao_status?: string | null | undefined;
+  proxima_acao_em?: string | null | undefined;
 };
 
 type Property = { conta_id: string; valor_negocio: number | null };
@@ -70,16 +70,16 @@ interface Props {
   accounts: Account[];
   propsByAccount: Record<string, Property[]>;
   onMoveStage: (contaId: string, etapa: EtapaFunil) => void;
-  onChangeOwner?: (contaId: string, userId: string | null) => void;
-  onChangeTemperatura?: (contaId: string, temp: string | null) => void;
-  onChangeCategoria?: (contaId: string) => void;
-  onQualificar?: (contaId: string) => void;
-  opAtivaPorConta?: Record<string, OpAtivaResumo>;
-  lista?: "carteira" | "marketing";
-  lastContactMap?: Record<string, string>;
-  nextTaskMap?: Record<string, NextTaskResumo>;
-  ownerMap?: Record<string, string>;
-  owners?: { id: string; nome: string }[];
+  onChangeOwner?: ((contaId: string, userId: string | null) => void) | undefined;
+  onChangeTemperatura?: ((contaId: string, temp: string | null) => void) | undefined;
+  onChangeCategoria?: ((contaId: string) => void) | undefined;
+  onQualificar?: ((contaId: string) => void) | undefined;
+  opAtivaPorConta?: Record<string, OpAtivaResumo> | undefined;
+  lista?: "carteira" | "marketing" | undefined;
+  lastContactMap?: Record<string, string> | undefined;
+  nextTaskMap?: Record<string, NextTaskResumo> | undefined;
+  ownerMap?: Record<string, string> | undefined;
+  owners?: { id: string; nome: string }[] | undefined;
 }
 
 import { formatBRL } from "@/lib/format";
@@ -108,7 +108,7 @@ function ownerColor(id?: string | null) {
 function shortName(name: string) {
   const parts = name.trim().split(/\s+/);
   if (parts.length === 1) return parts[0];
-  return `${parts[0]} ${parts[parts.length - 1][0]}.`;
+  return `${parts[0]} ${parts[parts.length - 1]?.[0] ?? ""}.`;
 }
 
 function ContaCard({
@@ -131,20 +131,20 @@ function ContaCard({
 }: {
   a: Account;
   total: number;
-  responsavelNome?: string | null;
-  criadorNome?: string | null;
-  owners?: { id: string; nome: string }[];
+  responsavelNome?: string | null | undefined;
+  criadorNome?: string | null | undefined;
+  owners?: { id: string; nome: string }[] | undefined;
   onMoveStage: (id: string, etapa: EtapaFunil) => void;
-  onChangeOwner?: (id: string, userId: string | null) => void;
-  onChangeTemperatura?: (id: string, temp: string | null) => void;
-  onChangeCategoria?: (id: string) => void;
-  onQualificar?: (id: string) => void;
-  opAtiva?: OpAtivaResumo;
-  ownerMap?: Record<string, string>;
-  lista?: "carteira" | "marketing";
-  lastContact?: string | null;
-  nextTask?: NextTaskResumo | null;
-  loteNome?: string;
+  onChangeOwner?: ((id: string, userId: string | null) => void) | undefined;
+  onChangeTemperatura?: ((id: string, temp: string | null) => void) | undefined;
+  onChangeCategoria?: ((id: string) => void) | undefined;
+  onQualificar?: ((id: string) => void) | undefined;
+  opAtiva?: OpAtivaResumo | undefined;
+  ownerMap?: Record<string, string> | undefined;
+  lista?: "carteira" | "marketing" | undefined;
+  lastContact?: string | null | undefined;
+  nextTask?: NextTaskResumo | null | undefined;
+  loteNome?: string | undefined;
 }) {
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id: a.id });
   const style: React.CSSProperties = {
@@ -396,7 +396,7 @@ function ContaCard({
               <p className="text-[10px] text-muted-foreground">
                 {estagioLabel(opAtiva.estagio)}
                 {opAtiva.valor_alvo ? ` · ${fmt(opAtiva.valor_alvo)}` : ""}
-                {opAtiva.corretor_id && ownerMap?.[opAtiva.corretor_id] ? ` · ${shortName(ownerMap[opAtiva.corretor_id])}` : ""}
+                {opAtiva.corretor_id && ownerMap?.[opAtiva.corretor_id] ? ` · ${shortName(ownerMap[opAtiva.corretor_id] ?? "")}` : ""}
               </p>
             </>
           ) : qInfo ? (

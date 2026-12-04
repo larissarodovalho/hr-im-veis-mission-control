@@ -1,6 +1,6 @@
 import { consultarPerfisRelatorios } from "@/lib/consultarPerfisRelatorios";
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -63,12 +63,12 @@ const QUALIFICACAO_ORDER: QualificacaoStatus[] = [
 ];
 
 interface FunilProps {
-  lista?: Lista;
-  onListaChange?: (l: Lista) => void;
-  corretor?: string;
-  onCorretorChange?: (c: string) => void;
-  corretoresPermitidos?: string[];
-  refreshKey?: number;
+  lista?: Lista | undefined;
+  onListaChange?: ((l: Lista) => void) | undefined;
+  corretor?: string | undefined;
+  onCorretorChange?: ((c: string) => void) | undefined;
+  corretoresPermitidos?: string[] | undefined;
+  refreshKey?: number | undefined;
 }
 
 export default function FunilContasReport(props: FunilProps = {}) {
@@ -177,7 +177,7 @@ export default function FunilContasReport(props: FunilProps = {}) {
     const indices = FLUXO.map((id) => byEtapa[id] ?? 0);
     const accum: number[] = new Array(FLUXO.length).fill(0);
     for (let i = FLUXO.length - 1; i >= 0; i--) {
-      accum[i] = indices[i] + (accum[i + 1] ?? 0);
+      accum[i] = (indices[i] ?? 0) + (accum[i + 1] ?? 0);
     }
     return FLUXO.map((id, i) => ({
       id,
@@ -185,16 +185,16 @@ export default function FunilContasReport(props: FunilProps = {}) {
       quantidade: byEtapa[id] ?? 0,
       acumulado: accum[i],
       conversaoProxima:
-        i < FLUXO.length - 1 && accum[i] > 0 ? (accum[i + 1] / accum[i]) * 100 : null,
+        i < FLUXO.length - 1 && (accum[i] ?? 0) > 0 ? ((accum[i + 1] ?? 0) / (accum[i] ?? 1)) * 100 : null,
       color: COLORS[id],
     }));
   }, [byEtapa]);
 
   const pieData = [
     { name: "Em andamento", value: ativos, color: "hsl(217 91% 60%)" },
-    { name: "Sem retorno", value: semRetorno, color: COLORS.sem_retorno },
-    { name: "Contato estabelecido", value: estabelecidos, color: COLORS.contato_estabelecido },
-    { name: "Contato cancelado", value: cancelados, color: COLORS.contato_cancelado },
+    { name: "Sem retorno", value: semRetorno, color: COLORS["sem_retorno"] },
+    { name: "Contato estabelecido", value: estabelecidos, color: COLORS["contato_estabelecido"] },
+    { name: "Contato cancelado", value: cancelados, color: COLORS["contato_cancelado"] },
   ].filter((d) => d.value > 0);
 
   // Qualificação das contas em Contato estabelecido (ponte Contas → Oportunidades)
@@ -391,7 +391,7 @@ export default function FunilContasReport(props: FunilProps = {}) {
               ))}
               <tr className="border-b">
                 <td className="py-2">
-                  <Badge variant="outline" style={{ borderColor: COLORS.sem_retorno, color: COLORS.sem_retorno }}>
+                  <Badge variant="outline" style={{ borderColor: COLORS["sem_retorno"], color: COLORS["sem_retorno"] }}>
                     Sem retorno
                   </Badge>
                 </td>
@@ -403,7 +403,7 @@ export default function FunilContasReport(props: FunilProps = {}) {
               </tr>
               <tr>
                 <td className="py-2">
-                  <Badge variant="outline" style={{ borderColor: COLORS.contato_cancelado, color: COLORS.contato_cancelado }}>
+                  <Badge variant="outline" style={{ borderColor: COLORS["contato_cancelado"], color: COLORS["contato_cancelado"] }}>
                     Contato cancelado
                   </Badge>
                 </td>
@@ -432,9 +432,9 @@ export default function FunilContasReport(props: FunilProps = {}) {
               Status de qualificação das {qualificacaoData.total} contas em Contato estabelecido.
             </p>
           </div>
-          {qualificacaoData.itens[0].qtd > 0 && (
+          {(qualificacaoData.itens[0]?.qtd ?? 0) > 0 && (
             <Badge variant="outline" className={QUALIFICACAO_BADGE.pendente}>
-              {qualificacaoData.itens[0].qtd} aguardando qualificação
+              {qualificacaoData.itens[0]?.qtd} aguardando qualificação
             </Badge>
           )}
         </div>
@@ -489,9 +489,9 @@ function Kpi({
 }: {
   label: string;
   value: number | string;
-  tone?: "success" | "primary" | "danger";
-  link?: string;
-  hint?: string;
+  tone?: "success" | "primary" | "danger" | undefined;
+  link?: string | undefined;
+  hint?: string | undefined;
 }) {
   const color =
     tone === "success" ? "text-success" : tone === "primary" ? "text-primary" : tone === "danger" ? "text-danger" : "text-foreground";
@@ -510,7 +510,7 @@ function Kpi({
                     e.preventDefault();
                     e.stopPropagation();
                   }}
-                  className="inline-flex items-center text-muted-foreground/70 hover:text-foreground focus:outline-none"
+                  className="inline-flex items-center text-muted-foreground/70 hover:text-foreground focus:outline-hidden"
                 >
                   <Info className="h-3.5 w-3.5" />
                 </button>

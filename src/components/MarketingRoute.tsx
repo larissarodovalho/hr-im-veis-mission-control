@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate } from "@/lib/router-compat";
 import { useAuth } from "@/contexts/AuthContext";
 import { useMenuAccess, MenuKey } from "@/hooks/useMenuAccess";
 
@@ -13,7 +13,7 @@ export default function MarketingRoute({
   menuKey,
 }: {
   children: ReactNode;
-  menuKey?: MenuKey;
+  menuKey?: MenuKey | undefined;
 }) {
   const { isMarketingOnly, isSecretariaOnly, loading } = useAuth();
   const { canAccess, loading: menuLoading } = useMenuAccess();

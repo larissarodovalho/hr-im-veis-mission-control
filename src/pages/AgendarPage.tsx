@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Calendar } from "@/components/ui/calendar";
 import { ptBR } from "date-fns/locale";
@@ -11,15 +11,15 @@ import hrLogo from "@/assets/logo-hr-branco.png";
 type Kind = "videochamada" | "presencial" | "ligacao" | "whatsapp";
 
 interface InfoResponse {
-  nome?: string;
-  kind?: Kind;
-  duracao_min?: number;
-  slots?: string[];
-  used?: boolean;
-  expired?: boolean;
-  error?: string;
-  reuniao_id?: string;
-  datetime_iso?: string | null;
+  nome?: string | undefined;
+  kind?: Kind | undefined;
+  duracao_min?: number | undefined;
+  slots?: string[] | undefined;
+  used?: boolean | undefined;
+  expired?: boolean | undefined;
+  error?: string | undefined;
+  reuniao_id?: string | undefined;
+  datetime_iso?: string | null | undefined;
 }
 
 const kindMeta: Record<Kind, { label: string; icon: typeof Phone }> = {
@@ -64,10 +64,10 @@ export default function AgendarPage() {
     try {
       const qs = new URLSearchParams({ token, _t: String(Date.now()) });
       if (kindOverride) qs.set("kind", kindOverride);
-      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/booking-info?${qs.toString()}`;
+      const url = `${import.meta.env["VITE_SUPABASE_URL"]}/functions/v1/booking-info?${qs.toString()}`;
       const res = await fetch(url, {
         headers: {
-          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          apikey: import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"],
         },
         cache: "no-store",
         signal: controller.signal,
@@ -126,7 +126,7 @@ export default function AgendarPage() {
 
   useEffect(() => {
     if (!selectedDay && availableDays.length > 0) {
-      const [y, m, d] = availableDays[0].split("-").map(Number);
+      const [y = 0, m = 1, d = 1] = (availableDays[0] ?? "").split("-").map(Number);
       setSelectedDay(new Date(y, m - 1, d));
     }
   }, [availableDays, selectedDay]);
@@ -140,12 +140,12 @@ export default function AgendarPage() {
     if (!token || !selectedSlot) return;
     setConfirming(true);
     try {
-      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/booking-confirm`;
+      const url = `${import.meta.env["VITE_SUPABASE_URL"]}/functions/v1/booking-confirm`;
       const res = await fetch(url, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          apikey: import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"],
         },
         body: JSON.stringify({ token, datetime_iso: selectedSlot, kind: selectedKind || info?.kind }),
       });
@@ -155,8 +155,8 @@ export default function AgendarPage() {
           toast.error("Esse horário acabou de ser ocupado. Escolha outro.");
           setInfo(null);
           setLoading(true);
-          const r = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/booking-info?token=${encodeURIComponent(token)}`, {
-            headers: { apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY },
+          const r = await fetch(`${import.meta.env["VITE_SUPABASE_URL"]}/functions/v1/booking-info?token=${encodeURIComponent(token)}`, {
+            headers: { apikey: import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"] },
           });
           setInfo(await r.json());
           setSelectedSlot(null);

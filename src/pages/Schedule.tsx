@@ -16,31 +16,31 @@ import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
 import { Calendar as CalendarIcon, Phone, Video, MapPin, MessageCircle, Plus, Ban, Sparkles, Trash2, Pencil, Save, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { SearchableSelect } from "@/components/SearchableSelect";
 
 type Compromisso = {
   id: string;
   date: Date;
-  end?: Date;
+  end?: Date | undefined;
   tipo: "ligacao" | "presencial" | "videochamada" | "mensagem";
   titulo: string;
   status: string;
-  local?: string | null;
-  link?: string | null;
-  notas?: string | null;
-  lead_id?: string | null;
-  lead_nome?: string | null;
-  lead_telefone?: string | null;
-  lead_email?: string | null;
-  conta_id?: string | null;
-  conta_nome?: string | null;
-  origem?: "captacao";
-  criado_por_ia?: boolean;
-  criado_por_id?: string | null;
-  criado_por_nome?: string | null;
-  recorrencia_id?: string | null;
-  recorrencia_regra?: string | null;
+  local?: string | null | undefined;
+  link?: string | null | undefined;
+  notas?: string | null | undefined;
+  lead_id?: string | null | undefined;
+  lead_nome?: string | null | undefined;
+  lead_telefone?: string | null | undefined;
+  lead_email?: string | null | undefined;
+  conta_id?: string | null | undefined;
+  conta_nome?: string | null | undefined;
+  origem?: "captacao" | undefined;
+  criado_por_ia?: boolean | undefined;
+  criado_por_id?: string | null | undefined;
+  criado_por_nome?: string | null | undefined;
+  recorrencia_id?: string | null | undefined;
+  recorrencia_regra?: string | null | undefined;
 };
 
 
@@ -444,7 +444,7 @@ export default function Schedule() {
     };
   }, [reunioes, bloqueios, selected]);
 
-  const checkConflito = (start: Date, end: Date): { conflito: boolean; razao?: string } => {
+  const checkConflito = (start: Date, end: Date): { conflito: boolean; razao?: string | undefined } => {
     for (const b of bloqueios) {
       if (start < b.fim && end > b.inicio) {
         return { conflito: true, razao: `Bloqueio: ${b.motivo || "horário indisponível"}` };
@@ -499,8 +499,8 @@ export default function Schedule() {
       local: novo.tipo === "presencial" ? novo.local || null : null,
       link: novo.tipo === "videochamada" ? novo.link || null : null,
       notas: novo.notas || null,
-      created_by: user?.id,
-      corretor_id: user?.id,
+      created_by: user?.id ?? null,
+      corretor_id: user?.id ?? null,
       status: "agendada",
       recorrencia_id: recorrenciaId,
       recorrencia_regra: novo.recorrencia !== "nenhuma" ? novo.recorrencia : null,
@@ -526,6 +526,7 @@ export default function Schedule() {
     setNovo({ tipo: "presencial", titulo: "", agendada_para: "", duracao_min: 60, lead_id: "none", conta_id: "none", imovel_id: "none", local: "", link: "", notas: "", recorrencia: "nenhuma", recorrencia_ate: "" });
     setOpenNovo(false);
     load();
+    return undefined;
   };
 
 
@@ -541,13 +542,14 @@ export default function Schedule() {
       fim: fim.toISOString(),
       motivo: bloq.motivo || null,
       dia_inteiro: bloq.dia_inteiro,
-      created_by: user?.id,
+      created_by: user?.id ?? null,
     });
     if (error) return toast.error(error.message);
     toast.success("Bloqueio criado");
     setBloq({ inicio: "", fim: "", motivo: "", dia_inteiro: false });
     setOpenBloqueio(false);
     load();
+    return undefined;
   };
 
   const removerBloqueio = async (id: string) => {
@@ -555,6 +557,7 @@ export default function Schedule() {
     if (error) return toast.error(error.message);
     toast.success("Bloqueio removido");
     load();
+    return undefined;
   };
 
   const parseId = (id: string): { table: "reunioes" | "ligacoes" | "visitas" | "captacoes_imovel" | "tarefas"; realId: string; entity: "reuniao" | "ligacao" | "visita" | "captacao" | "tarefa" } => {
@@ -645,6 +648,7 @@ export default function Schedule() {
     }).catch(() => {});
     setEditing(null);
     load();
+    return undefined;
   };
 
   const marcarConcluido = async (c: Compromisso) => {
@@ -659,6 +663,7 @@ export default function Schedule() {
     toast.success("Marcado como concluído");
     supabase.functions.invoke("gcal-push", { body: { entity_type: entity, entity_id: realId, action: "update" } }).catch(() => {});
     load();
+    return undefined;
   };
 
   const excluirCompromisso = async () => {
@@ -679,6 +684,7 @@ export default function Schedule() {
     }).catch(() => {});
     setEditing(null);
     load();
+    return undefined;
   };
 
   const excluirSerie = async () => {
@@ -691,6 +697,7 @@ export default function Schedule() {
     toast.success("Série excluída");
     setEditing(null);
     load();
+    return undefined;
   };
 
 

@@ -19,8 +19,8 @@ interface Props {
   itemId: string;
   titulo: string;
   telefone: string | null;
-  codigoReferencia?: string;
-  bloqueado?: boolean;
+  codigoReferencia?: string | undefined;
+  bloqueado?: boolean | undefined;
 }
 
 export default function AcoesClienteLink({

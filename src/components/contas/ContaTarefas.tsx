@@ -25,7 +25,7 @@ type Tarefa = {
   created_by: string | null;
   conta_id: string | null;
   lead_id: string | null;
-  oportunidade_id?: string | null;
+  oportunidade_id?: string | null | undefined;
 };
 
 const PRIO_COLOR: Record<string, string> = {
@@ -47,9 +47,9 @@ const pushAgenda = (id: string, action: "create" | "update" | "delete") =>
   supabase.functions.invoke("gcal-push", { body: { entity_type: "tarefa", entity_id: id, action } }).catch(() => {});
 
 interface Props {
-  contaId?: string;
-  leadId?: string;
-  responsavelId?: string | null;
+  contaId?: string | undefined;
+  leadId?: string | undefined;
+  responsavelId?: string | null | undefined;
 }
 
 export default function ContaTarefas({ contaId, leadId, responsavelId }: Props) {
@@ -136,6 +136,7 @@ export default function ContaTarefas({ contaId, leadId, responsavelId }: Props) 
     setOpen(false);
     setEditingId(null);
     load();
+    return undefined;
   };
 
   const toggle = async (t: Tarefa) => {
@@ -143,6 +144,7 @@ export default function ContaTarefas({ contaId, leadId, responsavelId }: Props) 
     const { error } = await supabase.from("tarefas").update({ status: novo }).eq("id", t.id);
     if (error) return toast.error(error.message);
     if (t.prazo) pushAgenda(t.id, "update");
+    return undefined;
   };
 
   const excluir = async (id: string) => {
@@ -150,6 +152,7 @@ export default function ContaTarefas({ contaId, leadId, responsavelId }: Props) 
     const { error } = await supabase.from("tarefas").delete().eq("id", id);
     if (error) return toast.error(error.message);
     pushAgenda(id, "delete");
+    return undefined;
   };
 
   const pendentes = items.filter((t) => t.status !== "Concluída");
@@ -164,7 +167,7 @@ export default function ContaTarefas({ contaId, leadId, responsavelId }: Props) 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span className={`font-medium ${t.status === "Concluída" ? "line-through text-muted-foreground" : ""}`}>{t.titulo}</span>
-            <Badge variant="outline" className={PRIO_COLOR[t.prioridade] ?? PRIO_COLOR.Média}>{t.prioridade}</Badge>
+            <Badge variant="outline" className={PRIO_COLOR[t.prioridade] ?? PRIO_COLOR["Média"]}>{t.prioridade}</Badge>
             {t.oportunidade_id && t.conta_id && <Badge variant="outline" className="text-[10px]">Sincronizada com a oportunidade</Badge>}
             {atrasada && <Badge variant="outline" className="bg-rose-500/15 text-rose-700 border-rose-500/30"><AlertCircle className="h-3 w-3 mr-1" />Atrasada</Badge>}
           </div>

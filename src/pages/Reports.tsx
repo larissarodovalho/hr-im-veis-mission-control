@@ -147,7 +147,7 @@ function ReportsInner() {
     const out: Record<string, MetaVgvCorretor> = {};
     const hrx: MetaInstitucionalVgv = { ano, meta: Number(institucional?.meta_vgv) || 0, mensal: Array(12).fill(0), vendas: 0 };
     stats.forEach((s) => { out[s.user_id] = { ano, meta: 0, mensal: Array(12).fill(0), vendas: 0 }; });
-    (metas ?? []).forEach((m: any) => { if (out[m.corretor_id]) out[m.corretor_id].meta = Number(m.meta_vgv) || 0; });
+    (metas ?? []).forEach((m: any) => { const alvo = out[m.corretor_id]; if (alvo) alvo.meta = Number(m.meta_vgv) || 0; });
     (vendas ?? []).forEach((v: any) => {
       if (!v.data_venda) return;
       const dia = String(v.data_venda).length <= 10 ? String(v.data_venda) : dayKeyCRM(v.data_venda);
@@ -155,8 +155,8 @@ function ReportsInner() {
       const mesVenda = Number(dia.slice(5, 7)) - 1;
       const valor = Number(v.valor_venda) || 0;
       const o = out[v.corretor_vendedor_id];
-      if (o) { o.mensal[mesVenda] += valor; o.vendas += 1; }
-      if (v.origem_negocio === "base_hrx") { hrx.mensal[mesVenda] += valor; hrx.vendas += 1; }
+      if (o) { o.mensal[mesVenda] = (o.mensal[mesVenda] ?? 0) + valor; o.vendas += 1; }
+      if (v.origem_negocio === "base_hrx") { hrx.mensal[mesVenda] = (hrx.mensal[mesVenda] ?? 0) + valor; hrx.vendas += 1; }
     });
     return { metasVgv: out, metaHrx: hrx };
   };
@@ -164,7 +164,7 @@ function ReportsInner() {
   const [metasTela, setMetasTela] = useState<{ metasVgv: Record<string, MetaVgvCorretor>; metaHrx: MetaInstitucionalVgv } | null>(null);
   useEffect(() => { if (stats.length) carregarMetasVgv().then(setMetasTela); /* eslint-disable-next-line */ }, [stats, ano, refreshKey]);
 
-  const CelulasMeta = ({ meta, mensal, vendas = 0 }: { meta: number; mensal: number[]; vendas?: number }) => {
+  const CelulasMeta = ({ meta, mensal, vendas = 0 }: { meta: number; mensal: number[]; vendas?: number | undefined }) => {
     const real = mensal.reduce((a, b) => a + b, 0);
     const pct = meta > 0 ? (real / meta) * 100 : null;
     return (<>
@@ -192,6 +192,7 @@ function ReportsInner() {
     }
     catch (e: any) { toast.error("Erro ao gerar PDF: " + (e?.message ?? e)); }
     finally { setGerandoPdf(false); }
+    return undefined;
   };
 
   if (roleLoading) return <div className="p-4 md:p-8 text-muted-foreground">Carregando…</div>;
@@ -206,6 +207,7 @@ function ReportsInner() {
     const a = document.createElement("a"); a.href = url; a.download = `leads-${label}.csv`; a.click();
     URL.revokeObjectURL(url);
     toast.success(`${data?.length ?? 0} leads exportados`);
+    return undefined;
   };
 
   return (

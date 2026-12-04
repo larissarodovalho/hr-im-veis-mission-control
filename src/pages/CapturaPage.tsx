@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-type Msg = { role: "user" | "assistant"; content: string; bookingUrl?: string | null };
+type Msg = { role: "user" | "assistant"; content: string; bookingUrl?: string | null | undefined };
 
 const HELLO = "Olá! Sou a Helena, assistente da HR Imóveis. Para começar, me diz seu nome completo?";
 
@@ -24,12 +24,12 @@ export default function CapturaPage() {
     setMessages((m) => [...m, { role: "user", content: text }]);
     setInput("");
     try {
-      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/public-chat`;
+      const url = `${import.meta.env["VITE_SUPABASE_URL"]}/functions/v1/public-chat`;
       const res = await fetch(url, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          apikey: import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"],
         },
         body: JSON.stringify({ session_id: sessionId, message: text }),
       });

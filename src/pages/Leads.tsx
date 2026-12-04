@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { STAGES, SOURCES, INTERESTS, TEMPERATURES, daysSince, slaColor, slaLabel, initials, ageInDays, ageLabel, ageColor, idleDays, idleLabel, idleColor, Stage, Temperature, TIPO_ACOMPANHAMENTO, TipoAcompanhamento, stageLabel, TENTATIVA_TIPOS, TENTATIVA_SEQ, TENTATIVA_EMOJI, prazoCountdown, tentativaPrazo, prazoDataLabel, tentativaPontualidade, TENTATIVA_TONE_CLASS, ETAPAS_FLUXO_ATENDIMENTO, classificaFluxoAtendimento, FLUXO_ATENDIMENTO_CLASSE_INFO, FluxoAtendimentoClasse } from "@/lib/leads";
 import { Plus, Search, KanbanSquare, List as ListIcon, Headphones, Trash2, Building2, Flame, AlertTriangle, Sparkles, ClipboardCheck, Loader2, User as UserIcon, PencilLine, CalendarClock, Check } from "lucide-react";
 import { DndContext, DragEndEvent, useDraggable, useDroppable, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
@@ -18,7 +18,7 @@ import { toast } from "sonner";
 import { useRole } from "@/hooks/useRole";
 import { useAuth } from "@/contexts/AuthContext";
 import { findDuplicates, DuplicateMatch } from "@/lib/duplicates";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { nextTaskCountdown, NextTaskResumo } from "@/lib/tarefas";
 import { fmtDateTime } from "@/lib/datetime";
@@ -31,7 +31,7 @@ type Lead = {
   tipo_acompanhamento: TipoAcompanhamento | null;
 };
 
-const isUrgent = (l: { tags?: string[] | null; etapa_funil: Stage }) =>
+const isUrgent = (l: { tags?: string[] | null | undefined; etapa_funil: Stage }) =>
   (Array.isArray(l.tags) && l.tags.includes("urgente")) || (l.etapa_funil as string) === "Contato Imediato";
 
 
@@ -62,6 +62,7 @@ export default function Leads() {
     if (error) return toast.error(error.message);
     toast.success(`Lead "${name}" excluído`);
     setLeads(prev => prev.filter(l => l.id !== id));
+    return undefined;
   };
 
   const fetchNextTasks = async () => {
@@ -335,7 +336,7 @@ export default function Leads() {
 function Column({ stage, label, color, leads, canDelete, onDelete, convertedIds, userId, onChanged, brokers, tentativasMap, nextTaskMap }: any) {
   const { setNodeRef, isOver } = useDroppable({ id: stage });
   return (
-    <div ref={setNodeRef} className={"min-w-[280px] w-72 flex-shrink-0 rounded-xl bg-muted/40 p-3 transition flex flex-col h-[calc(100vh-220px)] " + (isOver ? "ring-2 ring-primary/40" : "")}>
+    <div ref={setNodeRef} className={"min-w-[280px] w-72 shrink-0 rounded-xl bg-muted/40 p-3 transition flex flex-col h-[calc(100vh-220px)] " + (isOver ? "ring-2 ring-primary/40" : "")}>
       <div className="flex items-center justify-between mb-3 px-1">
         <div className="flex items-center gap-2"><span className={"h-2 w-2 rounded-full " + color} /><span className="font-medium text-sm">{label}</span></div>
         <span className="text-xs text-muted-foreground">{leads.length}</span>
@@ -345,7 +346,7 @@ function Column({ stage, label, color, leads, canDelete, onDelete, convertedIds,
   );
 }
 
-function NextTaskBadge({ task }: { task?: NextTaskResumo | null }) {
+function NextTaskBadge({ task }: { task?: NextTaskResumo | null | undefined }) {
   if (!task) return null;
   const cd = nextTaskCountdown(task.prazo);
   if (!cd) return null;
@@ -376,7 +377,7 @@ function NextTaskBadge({ task }: { task?: NextTaskResumo | null }) {
 function shortName(name: string) {
   const parts = name.trim().split(/\s+/);
   if (parts.length === 1) return parts[0];
-  return `${parts[0]} ${parts[parts.length - 1][0]}.`;
+  return `${parts[0]} ${parts[parts.length - 1]?.[0] ?? ""}.`;
 }
 
 /** Cronograma das 3 tentativas de contato (msg imediata, áudio +24h, ligação +48h) como mini-tags. */
@@ -499,7 +500,7 @@ function AtendimentoPanel({ leads, convertedIds, tentativasMap, brokers, search,
   );
 }
 
-function LeadCard({ lead, canDelete, onDelete, converted, userId, onChanged, brokers, tentativas, nextTask }: { lead: Lead; canDelete: boolean; onDelete: (id: string, name: string) => void; converted: boolean; userId?: string; onChanged: () => void; brokers: Record<string, string>; tentativas?: TentativaReg[]; nextTask?: NextTaskResumo | null }) {
+function LeadCard({ lead, canDelete, onDelete, converted, userId, onChanged, brokers, tentativas, nextTask }: { lead: Lead; canDelete: boolean; onDelete: (id: string, name: string) => void; converted: boolean; userId?: string | undefined; onChanged: () => void; brokers: Record<string, string>; tentativas?: TentativaReg[] | undefined; nextTask?: NextTaskResumo | null | undefined }) {
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id: lead.id });
   const style = transform ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)` } : undefined;
   const age = ageInDays(lead.created_at);
@@ -514,7 +515,7 @@ function LeadCard({ lead, canDelete, onDelete, converted, userId, onChanged, bro
         </div>
       )}
       <div className="flex items-start gap-2">
-        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-primary text-primary-foreground text-xs font-semibold flex-shrink-0">{initials(lead.nome)}</div>
+        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-primary text-primary-foreground text-xs font-semibold shrink-0">{initials(lead.nome)}</div>
         <div className="min-w-0 flex-1">
           <Link to={`/crm/leads/${lead.id}`} className="font-medium text-sm hover:underline block truncate" onPointerDown={e => e.stopPropagation()}>{lead.nome}</Link>
           {lead.regiao && <div className="text-xs text-muted-foreground truncate">{lead.regiao}</div>}
@@ -563,7 +564,7 @@ function LeadCard({ lead, canDelete, onDelete, converted, userId, onChanged, bro
   );
 }
 
-function FollowUpCell({ lead, onChanged, userId, compact }: { lead: Lead; onChanged: () => void; userId?: string; compact?: boolean }) {
+function FollowUpCell({ lead, onChanged, userId, compact }: { lead: Lead; onChanged: () => void; userId?: string | undefined; compact?: boolean | undefined }) {
   const [loadingIa, setLoadingIa] = useState(false);
   const [openManual, setOpenManual] = useState(false);
   const [nota, setNota] = useState("");
@@ -608,6 +609,7 @@ function FollowUpCell({ lead, onChanged, userId, compact }: { lead: Lead; onChan
     } finally {
       setSavingManual(false);
     }
+    return undefined;
   };
 
   return (
@@ -658,7 +660,7 @@ function FollowUpCell({ lead, onChanged, userId, compact }: { lead: Lead; onChan
   );
 }
 
-function DeleteLeadButton({ name, onConfirm, compact }: { name: string; onConfirm: () => void; compact?: boolean }) {
+function DeleteLeadButton({ name, onConfirm, compact }: { name: string; onConfirm: () => void; compact?: boolean | undefined }) {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
@@ -721,6 +723,7 @@ function NewLeadDialog({ open, onOpenChange, onCreated, userId }: any) {
     } finally {
       setSaving(false);
     }
+    return undefined;
   };
 
   const updateExisting = async (dup: DuplicateMatch) => {
@@ -739,6 +742,7 @@ function NewLeadDialog({ open, onOpenChange, onCreated, userId }: any) {
     onOpenChange(false);
     reset();
     onCreated();
+    return undefined;
   };
 
   const createAnyway = async () => {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "@/lib/router-compat";
 import {
   LayoutDashboard,
   Users as UsersIcon,
@@ -33,7 +33,7 @@ import NotificacoesBell from "@/components/NotificacoesBell";
 import logoWhite from "@/assets/brand/hr-imoveis-logo-white.png";
 import logoBlack from "@/assets/brand/hr-imoveis-logo.png";
 
-type NavItem = { to: string; icon: any; label: string; end?: boolean; key: MenuKey };
+type NavItem = { to: string; icon: any; label: string; end?: boolean | undefined; key: MenuKey };
 const baseNav: NavItem[] = [
   { to: "/crm", icon: LayoutDashboard, label: "Dashboard", end: true, key: "dashboard" },
   { to: "/crm/leads", icon: UsersIcon, label: "Leads", key: "leads" },
@@ -88,7 +88,7 @@ export default function AppLayout() {
     return canAccess(item.key);
   });
 
-  const SidebarContent = ({ onNavigate }: { onNavigate?: () => void }) => (
+  const SidebarContent = ({ onNavigate }: { onNavigate?: (() => void) | undefined }) => (
     <>
       <div className="flex items-center justify-center px-5 py-6 border-b border-sidebar-border bg-sidebar">
         <img src={logoWhite} alt="HR Imóveis" className="h-20 w-auto object-contain" />
@@ -98,7 +98,7 @@ export default function AppLayout() {
           <NavLink
             key={to}
             to={to}
-            end={end}
+            {...(end !== undefined ? { end } : {})}
             onClick={onNavigate}
             className={({ isActive }) =>
               cn(

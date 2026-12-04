@@ -118,7 +118,7 @@ export default function GanhaDialog({
       data_fechamento: form.data_fechamento,
       valor: Number(form.valor_final),
       observacoes: obsParts.join(" "),
-      created_by: user?.id,
+      created_by: user?.id ?? null,
     } as any);
 
     // Disponibilidade do imóvel: somente com confirmação explícita
@@ -129,13 +129,14 @@ export default function GanhaDialog({
     await supabase.from("interacoes").insert({
       conta_id: contaId, oportunidade_id: oportunidade.id, tipo: "nota",
       descricao: `Oportunidade marcada como GANHA. Valor final: ${formatBRL(Number(form.valor_final))}. Fechamento registrado na conta.${form.marcarVendido ? " Imóvel marcado como Vendido." : ""}`,
-      created_by: user?.id,
+      created_by: user?.id ?? null,
     } as any);
 
     setSaving(false);
     toast.success("Oportunidade ganha — fechamento registrado");
     onOpenChange(false);
     onSaved();
+    return undefined;
   };
 
   if (!oportunidade) return null;

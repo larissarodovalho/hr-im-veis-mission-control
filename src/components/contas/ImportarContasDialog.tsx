@@ -12,10 +12,10 @@ interface Props {
   open: boolean;
   onOpenChange: (v: boolean) => void;
   onImported: () => void;
-  defaultTags?: string[];
+  defaultTags?: string[] | undefined;
 }
 
-const FIELDS: { key: string; label: string; required?: boolean }[] = [
+const FIELDS: { key: string; label: string; required?: boolean | undefined }[] = [
   { key: "nome", label: "Nome", required: true },
   { key: "tipo", label: "Tipo (PF/PJ)" },
   { key: "documento", label: "CPF/CNPJ" },
@@ -67,13 +67,13 @@ export default function ImportarContasDialog({ open, onOpenChange, onImported, d
     try {
       const buf = await file.arrayBuffer();
       const wb = XLSX.read(buf, { type: "array" });
-      const sheet = wb.Sheets[wb.SheetNames[0]];
-      const json = XLSX.utils.sheet_to_json<Record<string, any>>(sheet, { defval: "" });
-      if (!json.length) {
+      const sheet = wb.Sheets[wb.SheetNames[0] ?? ""];
+      if (!sheet) { toast.error("Arquivo vazio"); return; } const json = XLSX.utils.sheet_to_json<Record<string, any>>(sheet, { defval: "" });
+      const primeira = json[0]; if (!primeira) {
         toast.error("Arquivo vazio");
         return;
       }
-      const hs = Object.keys(json[0]);
+      const hs = Object.keys(primeira);
       setHeaders(hs);
       setRows(json);
       setMapping(guessMapping(hs));
@@ -95,7 +95,7 @@ export default function ImportarContasDialog({ open, onOpenChange, onImported, d
   };
 
   const importNow = async () => {
-    if (!mapping.nome) return toast.error("Mapeie ao menos a coluna Nome");
+    if (!mapping["nome"]) return toast.error("Mapeie ao menos a coluna Nome");
     setImporting(true);
     const { data: auth } = await supabase.auth.getUser();
     const userId = auth.user?.id;
@@ -202,6 +202,7 @@ export default function ImportarContasDialog({ open, onOpenChange, onImported, d
     reset();
     onOpenChange(false);
     onImported();
+    return undefined;
   };
 
   return (
@@ -281,7 +282,7 @@ export default function ImportarContasDialog({ open, onOpenChange, onImported, d
               </div>
             </div>
 
-            {mapping.nome && (
+            {mapping["nome"] && (
               <div className="border border-border rounded-md overflow-hidden">
                 <p className="text-xs font-medium px-3 py-2 bg-muted/50">Pré-visualização (3 primeiras)</p>
                 <div className="overflow-x-auto">
@@ -298,7 +299,7 @@ export default function ImportarContasDialog({ open, onOpenChange, onImported, d
                         <tr key={i} className="border-t">
                           {FIELDS.filter((f) => mapping[f.key]).map((f) => (
                             <td key={f.key} className="p-2 text-muted-foreground">
-                              {String(r[mapping[f.key]] ?? "—")}
+                              {String(r[mapping[f.key] ?? ""] ?? "—")}
                             </td>
                           ))}
                         </tr>
@@ -316,7 +317,7 @@ export default function ImportarContasDialog({ open, onOpenChange, onImported, d
             Cancelar
           </Button>
           {!!rows.length && (
-            <Button onClick={importNow} disabled={importing || !mapping.nome}>
+            <Button onClick={importNow} disabled={importing || !mapping["nome"]}>
               {importing ? (
                 <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Importando…</>
               ) : (

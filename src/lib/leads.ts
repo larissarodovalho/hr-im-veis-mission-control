@@ -90,7 +90,7 @@ export const TENTATIVA_EMOJI: Record<string, string> = {
   ligacao: '📞',
 };
 
-type LeadPrazoRef = { data_entrada?: string | null; created_at?: string | null };
+type LeadPrazoRef = { data_entrada?: string | null | undefined; created_at?: string | null | undefined };
 
 function tentativaBaseMs(lead: LeadPrazoRef): number | null {
   const base = lead.data_entrada ?? lead.created_at;
@@ -104,7 +104,7 @@ export function tentativaPrazo(lead: LeadPrazoRef, idx: number): Date | null {
   const base = tentativaBaseMs(lead);
   if (base === null) return null;
   const item = TENTATIVA_SEQ[Math.min(idx, TENTATIVA_SEQ.length - 1)];
-  return new Date(base + item.prazoHoras * 3600000);
+  return new Date(base + (item?.prazoHoras ?? 0) * 3600000);
 }
 
 export function tentativaStatus(lead: LeadPrazoRef, tentativasFeitas: number, idx: number): TentativaStatus {

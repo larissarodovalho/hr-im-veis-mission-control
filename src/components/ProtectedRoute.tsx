@@ -1,8 +1,8 @@
-import { Navigate } from "react-router-dom";
+import { Navigate } from "@/lib/router-compat";
 import { useAuth } from "@/contexts/AuthContext";
 import { hasActiveProfile } from "@/lib/userStatus";
 
-export default function ProtectedRoute({ children }: { children: JSX.Element }) {
+export default function ProtectedRoute({ children }: { children: import("react").JSX.Element }) {
   const { user, profile, loading } = useAuth();
   if (loading)
     return (

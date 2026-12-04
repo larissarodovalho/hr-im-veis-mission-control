@@ -1,20 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import * as pdfjs from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { supabase } from "@/integrations/supabase/client";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Download, Loader2 } from "lucide-react";
 
-pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
-
 interface Props {
   open: boolean;
   onOpenChange: (v: boolean) => void;
   bucket: string;
   path: string | null;
-  title?: string;
-  fileName?: string;
+  title?: string | undefined;
+  fileName?: string | undefined;
 }
 
 /** Mostra o PDF dentro do CRM (canvas), sem abrir nova aba — evita bloqueio de extensões. */
@@ -34,6 +31,9 @@ export function PdfViewerDialog({ open, onOpenChange, bucket, path, title = "Doc
       if (error || !data) { setStatus("erro"); return; }
       setBlob(data);
       try {
+        // Carregado só no navegador, na hora de abrir: a biblioteca não funciona no servidor.
+        const pdfjs = await import("pdfjs-dist");
+        pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
         const doc = await pdfjs.getDocument({ data: new Uint8Array(await data.arrayBuffer()) }).promise;
         const el = containerRef.current;
         if (!el || cancel) return;

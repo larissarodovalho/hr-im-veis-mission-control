@@ -13,7 +13,7 @@ import { SearchableSelect } from "@/components/SearchableSelect";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import {
@@ -77,7 +77,7 @@ export default function OportunidadeDetailDialog({
   const [buscandoContas, setBuscandoContas] = useState(false);
   const buscarContas = async (q: string) => {
     setBuscandoContas(true);
-    const { data } = await supabase.rpc("search_contas_min", { _q: q || null, _limit: 30 });
+    const { data } = await supabase.rpc("search_contas_min", { ...(q ? { _q: q } : {}), _limit: 30 });
     setContasMin(((data ?? []) as any[]).map((r) => ({ id: r.id, nome: r.nome || "Sem nome" })));
     setBuscandoContas(false);
   };
@@ -142,7 +142,7 @@ export default function OportunidadeDetailDialog({
 
   const registrar = async (descricao: string) => {
     await supabase.from("interacoes").insert({
-      conta_id: op?.conta_id ?? null, oportunidade_id: op?.id, tipo: "nota", descricao, created_by: user?.id,
+      conta_id: op?.conta_id ?? null, oportunidade_id: op?.id, tipo: "nota", descricao, created_by: user?.id ?? null,
     } as any);
   };
 
@@ -172,6 +172,7 @@ export default function OportunidadeDetailDialog({
     toast.success("Diagnóstico salvo");
     reload(op.id);
     onSaved();
+    return undefined;
   };
 
   const concluirDiagnostico = async () => {
@@ -189,6 +190,7 @@ export default function OportunidadeDetailDialog({
     toast.success("Diagnóstico concluído — etapa Buscando imóvel");
     reload(op.id);
     onSaved();
+    return undefined;
   };
 
   const moverEstagio = async (novo: string) => {
@@ -200,6 +202,7 @@ export default function OportunidadeDetailDialog({
     toast.success(`Movida para ${estagioLabel(novo)}`);
     reload(op.id);
     onSaved();
+    return undefined;
   };
 
   const vincularConta = async () => {
@@ -211,7 +214,7 @@ export default function OportunidadeDetailDialog({
       cliente_tipo: "conta",
       cliente_id: c.id,
       lead_id_origem: op.lead_id_origem ?? c.lead_id_origem ?? null,
-      categoria_origem: ["carteira", "marketing"].includes(c.categoria) ? c.categoria : null,
+      categoria_origem: ["carteira", "marketing"].includes(c.categoria ?? "") ? c.categoria : null,
       origem: op.origem ?? c.origem ?? null,
     } as any).eq("id", op.id);
     if (error) return toast.error(error.message);
@@ -219,12 +222,13 @@ export default function OportunidadeDetailDialog({
     toast.success("Conta vinculada");
     reload(op.id);
     onSaved();
+    return undefined;
   };
 
   // ---------- Imóveis ----------
   const addImovel = async (imovel_id: string) => {
     if (imovel_id === "none" || vinculos.find((v) => v.imovel_id === imovel_id)) return;
-    await supabase.from("oportunidade_imoveis").insert({ oportunidade_id: op.id, imovel_id, created_by: user?.id } as any);
+    await supabase.from("oportunidade_imoveis").insert({ oportunidade_id: op.id, imovel_id, created_by: user?.id ?? null } as any);
     const nome = imoveis.find((i) => i.id === imovel_id)?.nome ?? "Imóvel";
     await registrar(`Imóvel vinculado: ${nome}.`);
     setNovoImovel("none");
@@ -253,6 +257,7 @@ export default function OportunidadeDetailDialog({
     await registrar(`Imóvel rejeitado pelo cliente: ${nome}. Motivo: ${motivoRejeicao.trim()}.`);
     setRejeitandoId(null); setMotivoRejeicao("");
     reload(op.id);
+    return undefined;
   };
 
   // ---------- Visitas ----------
@@ -268,7 +273,7 @@ export default function OportunidadeDetailDialog({
       local: visitaForm.local || null,
       observacao: visitaForm.observacao || null,
       status: "agendada",
-      created_by: user?.id,
+      created_by: user?.id ?? null,
     } as any);
     setSaving(false);
     if (error) return toast.error(error.message);
@@ -277,6 +282,7 @@ export default function OportunidadeDetailDialog({
     toast.success("Visita agendada");
     if (!isEstagioFinal(op.estagio) && op.estagio !== "visita") moverEstagio("visita");
     else reload(op.id);
+    return undefined;
   };
   const updateVisita = async (id: string, patch: any, log?: string) => {
     await supabase.from("oportunidade_visitas").update(patch).eq("id", id);
@@ -295,6 +301,7 @@ export default function OportunidadeDetailDialog({
     setResultadoForm((prev) => { const n = { ...prev }; delete n[v.id]; return n; });
     toast.success("Resultado da visita salvo");
     reload(op.id);
+    return undefined;
   };
 
   // ---------- Propostas ----------
@@ -319,7 +326,7 @@ export default function OportunidadeDetailDialog({
       valor_estimado_permuta: propostaForm.possui_permuta && propostaForm.valor_estimado_permuta ? Number(propostaForm.valor_estimado_permuta) : null,
       observacoes: propostaForm.observacoes || null,
       status: "em_preparacao",
-      created_by: user?.id,
+      created_by: user?.id ?? null,
     } as any);
     setSaving(false);
     if (error) return toast.error(error.message);
@@ -328,6 +335,7 @@ export default function OportunidadeDetailDialog({
     toast.success("Proposta registrada");
     if (op.estagio !== "proposta" && !finalizada) moverEstagio("proposta");
     else reload(op.id);
+    return undefined;
   };
   const updatePropostaStatus = async (p: any, status: string) => {
     await supabase.from("oportunidade_propostas").update({ status } as any).eq("id", p.id);
@@ -348,12 +356,13 @@ export default function OportunidadeDetailDialog({
       prioridade: tarefaForm.prioridade || "Média",
       status: "A fazer",
       responsavel_id: tarefaForm.responsavel_id === "none" ? op.corretor_id ?? user?.id : tarefaForm.responsavel_id,
-      created_by: user?.id,
+      created_by: user?.id ?? null,
     } as any);
     if (error) return toast.error(error.message);
     setTarefaForm(null);
     toast.success("Tarefa criada");
     reload(op.id);
+    return undefined;
   };
   const concluirTarefa = async (id: string) => {
     await supabase.from("tarefas").update({ status: "Concluída" } as any).eq("id", id);
@@ -368,6 +377,7 @@ export default function OportunidadeDetailDialog({
     toast.success("Oportunidade excluída");
     onOpenChange(false);
     onSaved();
+    return undefined;
   };
 
   if (!open || !op) return null;

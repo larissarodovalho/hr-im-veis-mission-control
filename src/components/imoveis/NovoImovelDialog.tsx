@@ -215,8 +215,8 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
         formas_pagamento: formasPag,
         pagamento_anual_anos: formasPag.includes("anual") ? anosAnual : null,
         fotos: urls,
-        created_by: userId,
-        corretor_id: corretorId || userId,
+        created_by: userId ?? null,
+        corretor_id: corretorId || userId || null,
         proprietario_id: proprietarioId || null,
         corretor_captador_id: captadorId || null,
         corretor_parceiro_id: parceiroId || null,
@@ -233,6 +233,7 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
     } finally {
       setSaving(false);
     }
+    return undefined;
   };
 
   return (

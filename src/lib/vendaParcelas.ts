@@ -21,7 +21,7 @@ export function dividirValor(total: number, n: number): number[] {
 
 /** Datas de vencimento a partir de uma data inicial (YYYY-MM-DD), a cada `meses`. */
 export function gerarVencimentos(inicio: string, n: number, meses: number): string[] {
-  const [y, m, d] = inicio.split("-").map(Number);
+  const [y = 0, m = 1, d = 1] = inicio.split("-").map(Number);
   return Array.from({ length: n }, (_, i) => {
     const total = m - 1 + i * meses;
     const yy = y + Math.floor(total / 12);

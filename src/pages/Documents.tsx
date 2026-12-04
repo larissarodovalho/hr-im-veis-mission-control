@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,7 @@ export default function Documents() {
     if (error) return toast.error(error.message);
     toast.success("Documento excluído");
     load();
+    return undefined;
   };
 
   const load = async () => {

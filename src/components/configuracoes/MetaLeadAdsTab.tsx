@@ -24,7 +24,7 @@ import { STAGES } from "@/lib/leads";
 import { useMetaLeadForms, MetaLeadForm, MetaLeadFormInput } from "@/hooks/useMetaLeadForms";
 import { useEffect } from "react";
 
-const WEBHOOK_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/meta-leadgen-webhook`;
+const WEBHOOK_URL = `${import.meta.env["VITE_SUPABASE_URL"]}/functions/v1/meta-leadgen-webhook`;
 
 type Corretor = { user_id: string; nome: string | null };
 

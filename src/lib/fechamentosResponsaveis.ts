@@ -1,6 +1,6 @@
 type Perfil = { user_id: string; nome: string; ativo: boolean };
 type Cargo = { user_id: string; role: string };
-type Fechamento = { conta_responsavel_id?: string | null; responsavel_nome?: string | null };
+type Fechamento = { conta_responsavel_id?: string | null | undefined; responsavel_nome?: string | null | undefined };
 
 export function listarResponsaveisFechamentos(perfis: Perfil[], cargos: Cargo[], fechamentos: Fechamento[]) {
   const corretores = new Set(cargos.filter((c) => c.role === "corretor").map((c) => c.user_id));

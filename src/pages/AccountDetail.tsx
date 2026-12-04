@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -132,8 +132,8 @@ export default function AccountDetail() {
     const patch: Record<string, any> = { categoria: nova };
     const tags = new Set(((acc.tags ?? []) as string[]).filter((t) => !["carteira", "marketing"].includes(t.toLowerCase())));
     tags.add(nova);
-    patch.tags = Array.from(tags);
-    if (reiniciar) patch.etapa_funil = "a_contatar";
+    patch["tags"] = Array.from(tags);
+    if (reiniciar) patch["etapa_funil"] = "a_contatar";
     const { error } = await supabase.from("contas").update(patch as any).eq("id", acc.id);
     if (error) { toast.error(error.message); return; }
     const { data: { user } } = await supabase.auth.getUser();
@@ -175,6 +175,7 @@ export default function AccountDetail() {
     toast.success("Conta atualizada");
     setEditing(null);
     load();
+    return undefined;
   };
 
   const saveProp = async () => {
@@ -202,6 +203,7 @@ export default function AccountDetail() {
     toast.success("Propriedade salva");
     setPropEditing(null);
     load();
+    return undefined;
   };
 
   const deleteProp = async (pid: string) => {
@@ -210,6 +212,7 @@ export default function AccountDetail() {
     if (error) return toast.error(error.message);
     toast.success("Excluída");
     load();
+    return undefined;
   };
 
   const statusBadge = acc.status === "ativo"

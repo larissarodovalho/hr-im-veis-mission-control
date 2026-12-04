@@ -10,7 +10,7 @@ import {
   RefreshCw, Trash2, ListTree, ExternalLink, Smartphone, Repeat,
 } from "lucide-react";
 import { toast } from "sonner";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { fmtDateTime } from "@/lib/datetime";
 import { useAuth } from "@/contexts/AuthContext";
 import LinkMetricasDialog from "@/components/imoveis/LinkMetricasDialog";
@@ -245,6 +245,7 @@ export default function LinksCompartilhadosTab() {
     if (!ok) return toast.error("Não foi possível copiar o link");
     registrarEventoInterno(l.id, "copia_link_interno");
     toast.success("Link copiado");
+    return undefined;
   };
 
   const revogar = async (l: LinkCompartilhado) => {

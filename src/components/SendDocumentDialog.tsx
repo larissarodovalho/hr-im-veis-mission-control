@@ -14,12 +14,12 @@ type Signer = { name: string; email: string; cpf: string; role: string };
 interface Props {
   open: boolean;
   onOpenChange: (v: boolean) => void;
-  leadId?: string | null;
-  contaId?: string | null;
-  defaultSigner?: { name?: string; email?: string; cpf?: string };
-  defaultName?: string;
-  defaultFile?: { blob: Blob; filename: string } | null;
-  onCreated?: () => void;
+  leadId?: string | null | undefined;
+  contaId?: string | null | undefined;
+  defaultSigner?: { name?: string | undefined; email?: string | undefined; cpf?: string | undefined } | undefined;
+  defaultName?: string | undefined;
+  defaultFile?: { blob: Blob; filename: string } | null | undefined;
+  onCreated?: (() => void) | undefined;
 }
 
 export default function SendDocumentDialog({ open, onOpenChange, leadId, contaId, defaultSigner, defaultName, defaultFile, onCreated }: Props) {
@@ -98,6 +98,7 @@ export default function SendDocumentDialog({ open, onOpenChange, leadId, contaId
     } finally {
       setLoading(false);
     }
+    return undefined;
   };
 
   return (

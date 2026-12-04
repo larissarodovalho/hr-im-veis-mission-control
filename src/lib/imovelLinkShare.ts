@@ -35,11 +35,11 @@ export async function registrarEventoInterno(
 
 /** Mensagem padrão: sem nome, telefone, CPF ou ID do cliente. */
 export function mensagemWhatsapp(opts: {
-  codigo?: string | null;
+  codigo?: string | null | undefined;
   titulo: string;
   url: string;
   codigoReferencia: string;
-  quantidade?: number;
+  quantidade?: number | undefined;
 }) {
   const identificacao =
     opts.quantidade && opts.quantidade > 1

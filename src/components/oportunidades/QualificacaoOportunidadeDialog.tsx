@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -49,7 +49,7 @@ export default function QualificacaoOportunidadeDialog({
   open: boolean;
   onOpenChange: (v: boolean) => void;
   conta: any | null;
-  onDone?: (resultado: "criada" | "futura" | "nao_qualificado", oportunidadeId?: string) => void;
+  onDone?: ((resultado: "criada" | "futura" | "nao_qualificado", oportunidadeId?: string) => void) | undefined;
 }) {
   const { user } = useAuth();
   const [chave, setChave] = useState("");
@@ -184,6 +184,7 @@ export default function QualificacaoOportunidadeDialog({
     }
     onDone?.("criada", opId);
     onOpenChange(false);
+    return undefined;
   };
 
   const salvarFutura = async () => {
@@ -211,19 +212,20 @@ export default function QualificacaoOportunidadeDialog({
       status: "A fazer",
       prioridade: "Média",
       prazo: proxIso,
-      created_by: user?.id,
+      created_by: user?.id ?? null,
     } as any);
     await supabase.from("interacoes").insert({
       conta_id: conta.id,
       tipo: "nota",
       descricao: `Qualificação: oportunidade futura. Próxima ação em ${format(new Date(proxIso), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}.`,
       resultado: "qualificacao_futura",
-      created_by: user?.id,
+      created_by: user?.id ?? null,
     } as any);
     setSaving(false);
     toast.success("Conta marcada como oportunidade futura");
     onDone?.("futura");
     onOpenChange(false);
+    return undefined;
   };
 
   const salvarNaoQualificado = async () => {
@@ -253,12 +255,13 @@ export default function QualificacaoOportunidadeDialog({
       tipo: "nota",
       descricao: `Qualificação: não qualificado → Contato cancelado. Motivo: ${motivoFinal}.${nq.obs.trim() ? ` ${nq.obs.trim()}` : ""}`,
       resultado: "qualificacao_nao_qualificado",
-      created_by: user?.id,
+      created_by: user?.id ?? null,
     } as any);
     setSaving(false);
     toast.success("Conta movida para Contato cancelado");
     onDone?.("nao_qualificado");
     onOpenChange(false);
+    return undefined;
   };
 
   const submit = () => {

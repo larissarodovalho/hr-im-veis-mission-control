@@ -66,14 +66,14 @@ export default function ContaFluxoAtendimento({ conta, corretores, onChanged }: 
     const patch: Record<string, any> = { etapa_funil: nova, ...extra };
     // Saindo do cancelamento: limpa os campos de cancelamento
     if (etapa === "contato_cancelado" && nova !== "contato_cancelado") {
-      patch.motivo_cancelamento = null;
-      patch.cancelado_em = null;
-      patch.cancelado_por = null;
+      patch["motivo_cancelamento"] = null;
+      patch["cancelado_em"] = null;
+      patch["cancelado_por"] = null;
     }
     // Entrando em Contato estabelecido: inicia a qualificação (pendente),
     // exceto se já houver oportunidade ativa vinculada
     if (nova === "contato_estabelecido" && conta.qualificacao_status !== "oportunidade_ativa") {
-      patch.qualificacao_status = "pendente";
+      patch["qualificacao_status"] = "pendente";
     }
     const { error } = await supabase.from("contas").update(patch as any).eq("id", conta.id);
     setSaving(false);
@@ -82,6 +82,7 @@ export default function ContaFluxoAtendimento({ conta, corretores, onChanged }: 
     onChanged();
     // Fluxo integrado: ao chegar em Contato estabelecido, abrir a qualificação
     if (nova === "contato_estabelecido") setQualifOpen(true);
+    return undefined;
   };
 
   const confirmarCancelamento = async ({ motivo, agradecimento }: CancelamentoData) => {
@@ -127,6 +128,7 @@ export default function ContaFluxoAtendimento({ conta, corretores, onChanged }: 
     if (resultado === "respondeu") await moverPara("contato_estabelecido");
     else if (resultado === "sem_resposta") await moverPara("sem_retorno");
     else setCancelOpen(true); // inválido → cancelamento com motivo
+    return undefined;
   };
 
   const salvarTentativa = async () => {
@@ -164,6 +166,7 @@ export default function ContaFluxoAtendimento({ conta, corretores, onChanged }: 
     setDlg(null);
     toast.success("Tarefa de retorno criada");
     onChanged();
+    return undefined;
   };
 
   const salvarDestino = async () => {
@@ -183,6 +186,7 @@ export default function ContaFluxoAtendimento({ conta, corretores, onChanged }: 
     onChanged();
     // Ponte Contas → Oportunidades: "Comprar — Oportunidade" abre a qualificação
     if (form.destino === "comprar_oportunidade") setQualifOpen(true);
+    return undefined;
   };
 
   const openDlg = (which: NonNullable<typeof dlg>, initial: any = {}) => {

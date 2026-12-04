@@ -218,7 +218,7 @@ export default function WhatsAppTab() {
                       activeId === c.id && "bg-accent"
                     )}
                   >
-                    <Avatar className="h-10 w-10 flex-shrink-0">
+                    <Avatar className="h-10 w-10 shrink-0">
                       <AvatarFallback className="bg-primary/15 text-primary text-sm">
                         {(c.contact_name || c.phone).slice(0, 2).toUpperCase()}
                       </AvatarFallback>
@@ -228,7 +228,7 @@ export default function WhatsAppTab() {
                         <p className="text-sm font-medium truncate">
                           {c.contact_name || formatPhone(c.phone)}
                         </p>
-                        <span className="text-[10px] text-muted-foreground flex-shrink-0">
+                        <span className="text-[10px] text-muted-foreground shrink-0">
                           {formatTime(c.last_message_at)}
                         </span>
                       </div>

@@ -3,9 +3,9 @@ import { Inbox } from "lucide-react";
 import { ReactNode } from "react";
 
 interface EmptyStateProps {
-  title?: string;
-  description?: string;
-  icon?: ReactNode;
+  title?: string | undefined;
+  description?: string | undefined;
+  icon?: ReactNode | undefined;
 }
 
 export default function EmptyState({

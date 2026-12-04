@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { Badge } from "@/components/ui/badge";
@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Search, AlertTriangle, Link2, Plus, SlidersHorizontal, Merge } from "lucide-react";
+import { Circle, Search, AlertTriangle, Link2, Plus, SlidersHorizontal, Merge } from "lucide-react";
 import { formatBRL } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import {
@@ -30,7 +30,7 @@ const prioridadeBadge = (p?: string | null) => {
     media: "bg-amber-500/10 text-amber-600 border-amber-500/30",
     baixa: "bg-muted text-muted-foreground",
   };
-  return map[p ?? "media"] ?? map.media;
+  return map[p ?? "media"] ?? map["media"];
 };
 
 function OpCard({
@@ -45,9 +45,9 @@ function OpCard({
   o: Op;
   cli: { nome: string; contaId: string | null; categoria: string | null };
   vincs: any[];
-  lastActionIso?: string;
+  lastActionIso?: string | undefined;
   corretorNome: string;
-  duplicada?: boolean;
+  duplicada?: boolean | undefined;
   onClick: () => void;
 }) {
   const pend = !isEstagioFinal(o.estagio) ? diagnosticoPendencias(o).length : 0;
@@ -429,7 +429,7 @@ export default function Oportunidades() {
           <div className="hidden md:flex gap-3 overflow-x-auto pb-4 flex-1 min-h-0">
             {ESTAGIOS.map((col) => {
               const cards = porEstagio(col.key);
-              const Icon = ESTAGIO_ICONS[col.key];
+              const Icon = ESTAGIO_ICONS[col.key] ?? Circle;
               return (
                 <div key={col.key} className="w-[280px] shrink-0 flex flex-col min-h-0">
                   <div className="flex items-center gap-2 px-2 py-2">
@@ -451,7 +451,7 @@ export default function Oportunidades() {
             <div className="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4">
               {ESTAGIOS.map((col) => {
                 const count = porEstagio(col.key).length;
-                const Icon = ESTAGIO_ICONS[col.key];
+                const Icon = ESTAGIO_ICONS[col.key] ?? Circle;
                 const active = mobileEstagio === col.key;
                 return (
                   <button

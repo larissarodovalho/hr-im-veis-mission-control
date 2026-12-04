@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -135,12 +135,14 @@ export default function Tasks() {
     const novo = t.status === "Concluída" ? "A fazer" : "Concluída";
     const { error } = await supabase.from("tarefas").update({ status: novo }).eq("id", t.id);
     if (error) return toast.error(error.message);
+    return undefined;
   };
 
   const excluir = async (id: string) => {
     if (!confirm("Excluir esta tarefa?")) return;
     const { error } = await supabase.from("tarefas").delete().eq("id", id);
     if (error) return toast.error(error.message);
+    return undefined;
   };
 
   const nova = () => {
@@ -186,6 +188,7 @@ export default function Tasks() {
     setOpen(false);
     setEditingId(null);
     load();
+    return undefined;
   };
 
   return (
@@ -242,10 +245,10 @@ export default function Tasks() {
         <div className="space-y-6">
           {GROUP_ORDER.filter((g) => grouped[g]?.length).map((g) => (
             <div key={g}>
-              <h2 className="font-display text-lg font-semibold mb-2">{g} <span className="text-sm text-muted-foreground font-normal">({grouped[g].length})</span></h2>
+              <h2 className="font-display text-lg font-semibold mb-2">{g} <span className="text-sm text-muted-foreground font-normal">({(grouped[g] ?? []).length})</span></h2>
               <Card>
                 <ul>
-                  {grouped[g].map((t) => {
+                  {(grouped[g] ?? []).map((t) => {
                     const atrasada = t.prazo && t.status !== "Concluída" && isPast(new Date(t.prazo)) && !isToday(new Date(t.prazo));
                     return (
                       <li key={t.id} className="flex items-start gap-3 p-4 border-b last:border-b-0">
@@ -253,7 +256,7 @@ export default function Tasks() {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className={`font-medium ${t.status === "Concluída" ? "line-through text-muted-foreground" : ""}`}>{t.titulo}</span>
-                            <Badge variant="outline" className={PRIO_COLOR[t.prioridade] ?? PRIO_COLOR.Média}>{t.prioridade}</Badge>
+                            <Badge variant="outline" className={PRIO_COLOR[t.prioridade] ?? PRIO_COLOR["Média"]}>{t.prioridade}</Badge>
                             {atrasada && <Badge variant="outline" className="bg-rose-500/15 text-rose-700 border-rose-500/30"><AlertCircle className="h-3 w-3 mr-1" />Atrasada</Badge>}
                           </div>
                           <div className="text-xs text-muted-foreground mt-1 flex flex-wrap gap-x-3 gap-y-1">

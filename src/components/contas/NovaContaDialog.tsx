@@ -16,8 +16,8 @@ interface Props {
   open: boolean;
   onOpenChange: (v: boolean) => void;
   onCreated: (newId?: string) => void;
-  defaultTags?: string[];
-  defaultCategoria?: "carteira" | "marketing" | null;
+  defaultTags?: string[] | undefined;
+  defaultCategoria?: "carteira" | "marketing" | null | undefined;
 }
 
 export default function NovaContaDialog({ open, onOpenChange, onCreated, defaultTags, defaultCategoria }: Props) {
@@ -112,6 +112,7 @@ export default function NovaContaDialog({ open, onOpenChange, onCreated, default
     setForceCreate(false);
     onOpenChange(false);
     onCreated(inserted?.id);
+    return undefined;
   };
 
   return (

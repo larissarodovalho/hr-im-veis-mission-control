@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -29,9 +29,9 @@ const LABEL: Record<SituacaoCarteira, string> = {
 
 interface Props {
   loteId: string | null;
-  loteNome?: string | null;
-  corretorId?: string | null;
-  corretorNome?: string | null;
+  loteNome?: string | null | undefined;
+  corretorId?: string | null | undefined;
+  corretorNome?: string | null | undefined;
   onClose: () => void;
 }
 

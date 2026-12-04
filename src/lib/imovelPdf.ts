@@ -6,19 +6,19 @@ import { imagemOtimizada, IMG_GALERIA } from "@/lib/imagemOtimizada";
 import { supabase } from "@/integrations/supabase/client";
 
 export interface ApresentacaoConfigPdf {
-  fotos_publicas?: string[] | null;
-  descricao_publica?: string | null;
-  condicoes_comerciais_publicas?: string | null;
-  exibir_valor_padrao?: boolean | null;
-  localizacao_padrao?: "bairro_cidade" | "cidade" | "oculto" | null;
-  video_url?: string | null;
+  fotos_publicas?: string[] | null | undefined;
+  descricao_publica?: string | null | undefined;
+  condicoes_comerciais_publicas?: string | null | undefined;
+  exibir_valor_padrao?: boolean | null | undefined;
+  localizacao_padrao?: "bairro_cidade" | "cidade" | "oculto" | null | undefined;
+  video_url?: string | null | undefined;
 }
 
 export interface CorretorPdf {
-  nome?: string | null;
-  telefone?: string | null;
-  email?: string | null;
-  creci?: string | null;
+  nome?: string | null | undefined;
+  telefone?: string | null | undefined;
+  email?: string | null | undefined;
+  creci?: string | null | undefined;
 }
 
 /** CRECI jurídico da HR Imóveis (mesmo exibido no site). */
@@ -376,8 +376,8 @@ export async function gerarPdfApresentacao(
     ];
 
     for (let i = 0; i < restantes.length; i++) {
-      const s = slots[i];
-      const dataUrl = await imagemRecortada(restantes[i], s.w, s.h, 2.5);
+      const s = slots[i]; const foto = restantes[i]; if (!s || !foto) continue;
+      const dataUrl = await imagemRecortada(foto, s.w, s.h, 2.5);
       if (dataUrl) doc.addImage(dataUrl, "JPEG", s.x, s.y, s.w, s.h);
     }
     rodape(paginaAtual, totalPaginas);

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 interface Props {
   children: ReactNode;
-  className?: string;
+  className?: string | undefined;
 }
 
 /** Faz o conteúdo surgir (sobe 24px e aparece) quando entra na tela. */

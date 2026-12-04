@@ -21,11 +21,11 @@ export function ScrollSection({
   plain = false,
 }: {
   children: React.ReactNode;
-  className?: string;
-  index?: number;
-  strong?: boolean;
-  fadeEdges?: boolean;
-  plain?: boolean;
+  className?: string | undefined;
+  index?: number | undefined;
+  strong?: boolean | undefined;
+  fadeEdges?: boolean | undefined;
+  plain?: boolean | undefined;
 }) {
   const isMobile = useIsMobile();
   const ref = useRef(null);
@@ -124,7 +124,7 @@ export function ParallaxImage({
 }: {
   src: string;
   alt: string;
-  className?: string;
+  className?: string | undefined;
 }) {
   const isMobile = useIsMobile();
   const ref = useRef(null);

@@ -68,6 +68,6 @@ export function segredoConfere(recebido: string | null, esperado: string | undef
   const a = new TextEncoder().encode(recebido);
   const b = new TextEncoder().encode(esperado);
   let diff = a.length ^ b.length;
-  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i % b.length];
+  for (let i = 0; i < a.length; i++) diff |= (a[i] ?? 0) ^ (b[i % b.length] ?? 0);
   return diff === 0;
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink } from "@/lib/router-compat";
 import { SITE_MENU } from "@/lib/siteConfig";
 
 interface Props {

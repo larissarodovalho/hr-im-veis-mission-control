@@ -19,10 +19,10 @@ type Item = {
   date: string;
   kind: "proposta" | "visita" | "venda" | "link";
   title: string;
-  subtitle?: string;
-  status?: string;
-  valor?: number | null;
-  documento_url?: string | null;
+  subtitle?: string | undefined;
+  status?: string | undefined;
+  valor?: number | null | undefined;
+  documento_url?: string | null | undefined;
 };
 
 import { formatBRL } from "@/lib/format";
@@ -144,6 +144,7 @@ export default function ImovelHistoricoDrawer({ open, onOpenChange, imovel }: Pr
     const { data, error } = await supabase.storage.from("propostas").createSignedUrl(path, 60 * 60);
     if (error || !data?.signedUrl) return toast.error("Erro ao abrir o documento");
     window.open(data.signedUrl, "_blank");
+    return undefined;
   };
 
   const icon = (k: Item["kind"]) =>
