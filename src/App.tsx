@@ -105,6 +105,7 @@ const App = () => (
                   <PaginaSecao
                     titulo="venda conosco"
                     subtitulo="Um imóvel de alto padrão não se vende pela quantidade de visitas, e sim pela qualidade de cada uma delas."
+                    mensagemWhatsapp="Olá! Gostaria de vender meu imóvel com a HR Imóveis."
                   />
                 }
               />
