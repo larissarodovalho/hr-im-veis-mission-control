@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { imagemOtimizada, IMG_CARD } from "@/lib/imagemOtimizada";
 import { linhaAreas, localImovel, precoImovel, type ImovelSite } from "@/lib/siteImoveis";
 
-/** Cartão de imóvel: foto inteira em 3:2, nome, local, áreas e preço. */
+/** Cartão de imóvel: foto em quadro 3:2, nome, local, áreas e preço. */
 export default function CartaoImovel({ imovel }: { imovel: ImovelSite }) {
   const nome = imovel.titulo?.trim() || imovel.tipo || "Imóvel";
   const local = localImovel(imovel);

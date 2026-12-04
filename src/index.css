@@ -599,7 +599,7 @@
     cursor: zoom-in;
     background: hsl(var(--site-menu));
   }
-  .site-galeria img { object-fit: contain; transition: opacity 0.4s; }
+  .site-galeria img { transition: opacity 0.4s; }
   .site-galeria button:hover img { opacity: 0.85; }
 
   .site-ampliada {
@@ -630,7 +630,7 @@
     overflow: hidden;
     background: hsl(var(--site-menu));
   }
-  .site-card-foto img { object-fit: contain; transition: opacity 0.4s; }
+  .site-card-foto img { transition: opacity 0.4s; }
   .site-card:hover .site-card-foto img { opacity: 0.85; }
   .site-card h3 {
     margin-top: 22px;

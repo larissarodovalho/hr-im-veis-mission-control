@@ -143,7 +143,7 @@ export default function ApresentacaoImovelDialog({ open, onOpenChange, imovel, o
                         onClick={() => toggleFoto(url)}
                         className={`relative rounded-md overflow-hidden border-2 transition ${on ? "border-primary" : "border-transparent opacity-50"}`}
                       >
-                        <img src={imagemOtimizada(url, IMG_THUMB)} alt="" loading="lazy" decoding="async" className="w-full aspect-[3/2] object-contain bg-muted" />
+                        <img src={imagemOtimizada(url, IMG_THUMB)} alt="" loading="lazy" decoding="async" className="w-full aspect-[3/2] object-cover bg-muted" />
                         {on && (
                           <span className="absolute top-1 right-1 rounded-full bg-primary text-primary-foreground p-0.5">
                             <Check className="h-3 w-3" />

@@ -464,7 +464,7 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
               <div className="grid grid-cols-4 gap-2">
                 {fotos.map((f, i) => (
                   <div key={i} className="relative group">
-                    <img src={URL.createObjectURL(f)} alt="" className="w-full aspect-[3/2] object-contain bg-muted rounded" />
+                    <img src={URL.createObjectURL(f)} alt="" className="w-full aspect-[3/2] object-cover bg-muted rounded" />
                     <button
                       type="button"
                       onClick={() => removeFoto(i)}

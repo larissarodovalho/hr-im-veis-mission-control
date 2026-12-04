@@ -184,7 +184,7 @@ export default function SiteSettingsTab() {
                   return (
                     <div key={id} className="rounded-lg border overflow-hidden">
                       {im.fotos?.[0] ? (
-                        <img src={imagemOtimizada(im.fotos[0], IMG_THUMB)} alt={im.titulo} loading="lazy" decoding="async" className="w-full aspect-[3/2] object-contain bg-muted" />
+                        <img src={imagemOtimizada(im.fotos[0], IMG_THUMB)} alt={im.titulo} loading="lazy" decoding="async" className="w-full aspect-[3/2] object-cover bg-muted" />
                       ) : (
                         <div className="w-full aspect-[3/2] bg-muted" />
                       )}
@@ -224,7 +224,7 @@ export default function SiteSettingsTab() {
                       className="text-left rounded-lg border hover:border-primary transition-colors overflow-hidden bg-card"
                     >
                       {im.fotos?.[0] ? (
-                        <img src={imagemOtimizada(im.fotos[0], IMG_THUMB)} alt={im.titulo} loading="lazy" decoding="async" className="w-full aspect-[3/2] object-contain bg-muted" />
+                        <img src={imagemOtimizada(im.fotos[0], IMG_THUMB)} alt={im.titulo} loading="lazy" decoding="async" className="w-full aspect-[3/2] object-cover bg-muted" />
                       ) : (
                         <div className="w-full aspect-[3/2] bg-muted" />
                       )}

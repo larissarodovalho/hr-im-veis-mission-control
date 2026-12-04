@@ -337,7 +337,7 @@ export default function AccountDetail() {
                   <Card className="overflow-hidden transition hover:border-primary/50 hover:shadow-md">
                     <div className="relative">
                       {i.fotos?.[0] ? (
-                        <img src={imagemOtimizada(i.fotos[0], IMG_CARD)} alt={i.titulo} loading="lazy" decoding="async" className="w-full aspect-[3/2] object-contain bg-muted" />
+                        <img src={imagemOtimizada(i.fotos[0], IMG_CARD)} alt={i.titulo} loading="lazy" decoding="async" className="w-full aspect-[3/2] object-cover bg-muted" />
                       ) : (
                         <div className="w-full aspect-[3/2] bg-muted flex items-center justify-center text-muted-foreground">
                           <HomeIcon className="h-8 w-8 opacity-30" />

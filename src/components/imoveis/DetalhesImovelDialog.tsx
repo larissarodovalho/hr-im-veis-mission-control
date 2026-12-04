@@ -43,7 +43,7 @@ export default function DetalhesImovelDialog({ open, onOpenChange, imovel, corre
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {i.fotos.map((url: string, idx: number) => (
                 <a key={idx} href={url} target="_blank" rel="noreferrer" className="block">
-                  <img src={imagemOtimizada(url, IMG_THUMB)} alt={`${i.titulo} ${idx + 1}`} loading="lazy" decoding="async" className="w-full aspect-[3/2] object-contain bg-muted rounded-md border" />
+                  <img src={imagemOtimizada(url, IMG_THUMB)} alt={`${i.titulo} ${idx + 1}`} loading="lazy" decoding="async" className="w-full aspect-[3/2] object-cover bg-muted rounded-md border" />
                 </a>
               ))}
             </div>
