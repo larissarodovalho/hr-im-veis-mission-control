@@ -48,6 +48,11 @@ export default function SiteFooter() {
           </ul>
         </nav>
 
+        <address className="mt-8 not-italic px-4">
+          {SITE_CONTATOS.endereco}<br />
+          {SITE_CONTATOS.bairroCidade}
+        </address>
+
         <p className="mt-12">© HR Imóveis · Sinop, MT · Todos os direitos reservados</p>
       </footer>
     </>

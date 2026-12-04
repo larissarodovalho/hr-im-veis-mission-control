@@ -15,6 +15,8 @@ export const SITE_CONTATOS = {
   youtubeUrl: "https://www.youtube.com/@HRIm%C3%B3veis-j5q",
   privacidadeUrl: "https://hansrodovalho.com.br/politica-de-privacidade",
   creci: "J-18050",
+  endereco: "Av. dos Ingás, 2075",
+  bairroCidade: "Jardim Maringá — Sinop, MT",
 } as const;
 
 /**
