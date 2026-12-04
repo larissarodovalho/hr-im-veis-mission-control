@@ -36,7 +36,7 @@ export default function HomePage() {
 
       <section className="site-secao" id="destaques">
         <Revelar>
-          <h2 className="site-titulo">imóveis em destaque</h2>
+          <h2 className="site-titulo">gi - gestão inteligente</h2>
           <p className="site-abertura">Uma seleção dos principais imóveis da HR em Sinop.</p>
         </Revelar>
         {destaques.isError ? (
