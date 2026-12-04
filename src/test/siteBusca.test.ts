@@ -17,17 +17,24 @@ const itens = [
 const ids = (filtros: Partial<typeof FILTROS_VAZIOS>) => filtrarBusca(itens, { ...FILTROS_VAZIOS, ...filtros }).map(i => i.id);
 
 describe("busca do site", () => {
-  it('"casa com 3 quartos" filtra casas e sobrados com 3 quartos ou mais', () => {
+  it('"casa com 3 quartos" filtra casas e sobrados com exatamente 3 quartos', () => {
     const filtros = interpretarBuscaLocal("casa com 3 quartos");
     expect(filtros.tipos).toEqual(["Casa", "Sobrado"]);
-    expect(filtros.quartosMin).toBe(3);
+    expect(filtros.quartos).toBe(3);
     expect(filtros.palavras).toEqual([]);
-    expect(filtrarBusca(itens, filtros).map(i => i.id)).toEqual(["casa3", "sobrado4", "casa-sem-valor"]);
+    expect(filtrarBusca(itens, filtros).map(i => i.id)).toEqual(["casa3"]);
+  });
+
+  it('"3 suítes" não traz imóveis de 4 ou mais', () => {
+    const filtros = interpretarBuscaLocal("3 suítes");
+    expect(filtros.quartos).toBe(3);
+    expect(filtrarBusca(itens, filtros).map(i => i.id)).toEqual(["casa3", "ap3"]);
+    expect(filtrarBusca(itens, interpretarBuscaLocal("3 ou mais quartos")).map(i => i.id)).toEqual(["casa3", "ap3"]);
   });
 
   it("conta suítes como quartos", () => {
-    expect(ids({ tipos: ["Apartamento"], quartosMin: 3 })).toEqual(["ap3"]);
-    expect(interpretarBuscaLocal("apartamento 3 suítes").quartosMin).toBe(3);
+    expect(ids({ tipos: ["Apartamento"], quartos: 3 })).toEqual(["ap3"]);
+    expect(interpretarBuscaLocal("apartamento 3 suítes").quartos).toBe(3);
   });
 
   it("lê o teto de valor e deixa de fora imóveis sem preço", () => {

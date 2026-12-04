@@ -5,7 +5,8 @@ import type { ImovelSite } from "@/lib/siteImoveis";
 export interface FiltrosBusca {
   tipos: string[];
   bairros: string[];
-  quartosMin: number | null;
+  /** Quantidade exata de quartos ou suítes pedida. */
+  quartos: number | null;
   banheirosMin: number | null;
   vagasMin: number | null;
   valorMin: number | null;
@@ -30,7 +31,7 @@ export interface ImovelBusca extends ImovelSite {
 export const BUSCA_TAMANHO_MAXIMO = 200;
 
 export const FILTROS_VAZIOS: FiltrosBusca = {
-  tipos: [], bairros: [], quartosMin: null, banheirosMin: null, vagasMin: null,
+  tipos: [], bairros: [], quartos: null, banheirosMin: null, vagasMin: null,
   valorMin: null, valorMax: null, areaMin: null, lancamento: false, oportunidade: false, palavras: [],
 };
 
@@ -80,7 +81,7 @@ export function interpretarBuscaLocal(texto: string): FiltrosBusca {
     const m = t.match(new RegExp(`\\b(\\d{1,2}) (?:ou mais )?(?:${padrao})\\b`));
     return m ? Number(m[1]) : null;
   };
-  filtros.quartosMin = contagem("quartos?|suites?|dormitorios?");
+  filtros.quartos = contagem("quartos?|suites?|dormitorios?");
   filtros.banheirosMin = contagem("banheiros?");
   filtros.vagasMin = contagem("vagas?|garagens?|carros?");
 
@@ -110,8 +111,8 @@ export function filtrarBusca<T extends ImovelBusca>(itens: T[], filtros: Filtros
   return itens.filter(i => {
     if (filtros.tipos.length && !(i.tipo && filtros.tipos.includes(i.tipo))) return false;
     if (bairros.length && !bairros.includes(normalizarBusca(i.bairro))) return false;
-    // Suítes também são quartos: o cadastro pode trazer o total em qualquer um dos dois campos.
-    if (filtros.quartosMin !== null && Math.max(numero(i.quartos), numero(i.suites)) < filtros.quartosMin) return false;
+    // Quantidade exata, a pedido da dona do site; o cadastro pode trazer o total em quartos ou em suítes.
+    if (filtros.quartos !== null && numero(i.quartos) !== filtros.quartos && numero(i.suites) !== filtros.quartos) return false;
     if (filtros.banheirosMin !== null && numero(i.banheiros) < filtros.banheirosMin) return false;
     if (filtros.vagasMin !== null && numero(i.vagas) < filtros.vagasMin) return false;
     if (filtros.areaMin !== null && Math.max(numero(i.area_construida), numero(i.area_total)) < filtros.areaMin) return false;
@@ -134,7 +135,7 @@ export function filtrarBusca<T extends ImovelBusca>(itens: T[], filtros: Filtros
 export function temCriterios(filtros: FiltrosBusca): boolean {
   return Boolean(
     filtros.tipos.length || filtros.bairros.length || filtros.palavras.length || filtros.lancamento || filtros.oportunidade ||
-    [filtros.quartosMin, filtros.banheirosMin, filtros.vagasMin, filtros.valorMin, filtros.valorMax, filtros.areaMin].some(v => v !== null),
+    [filtros.quartos, filtros.banheirosMin, filtros.vagasMin, filtros.valorMin, filtros.valorMax, filtros.areaMin].some(v => v !== null),
   );
 }
 
@@ -145,7 +146,7 @@ const aPartirDe = (n: number, um: string, varios: string) => `${n} ou mais ${n =
 export function resumoFiltros(filtros: FiltrosBusca): string {
   const partes: string[] = [];
   if (filtros.tipos.length) partes.push(filtros.tipos.join(" ou ").toLowerCase());
-  if (filtros.quartosMin !== null) partes.push(aPartirDe(filtros.quartosMin, "quarto", "quartos"));
+  if (filtros.quartos !== null) partes.push(`${filtros.quartos} ${filtros.quartos === 1 ? "quarto" : "quartos"}`);
   if (filtros.banheirosMin !== null) partes.push(aPartirDe(filtros.banheirosMin, "banheiro", "banheiros"));
   if (filtros.vagasMin !== null) partes.push(aPartirDe(filtros.vagasMin, "vaga", "vagas"));
   if (filtros.areaMin !== null) partes.push(`a partir de ${filtros.areaMin.toLocaleString("pt-BR")} m²`);
@@ -187,7 +188,7 @@ function filtrosValidos(dados: unknown): FiltrosBusca | null {
   const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null);
   return {
     tipos: lista(d.tipos), bairros: lista(d.bairros), palavras: lista(d.palavras),
-    quartosMin: num(d.quartosMin), banheirosMin: num(d.banheirosMin), vagasMin: num(d.vagasMin),
+    quartos: num(d.quartos), banheirosMin: num(d.banheirosMin), vagasMin: num(d.vagasMin),
     valorMin: num(d.valorMin), valorMax: num(d.valorMax), areaMin: num(d.areaMin),
     lancamento: d.lancamento === true, oportunidade: d.oportunidade === true,
   };
