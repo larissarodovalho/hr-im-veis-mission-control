@@ -1,0 +1,280 @@
+{
+ "library": "custom",
+ "wrappers": [
+  {
+   "name": "ProtectedRoute",
+   "file": "src/components/ProtectedRoute.tsx",
+   "behavior": "waits for auth loading; redirects unauthenticated users to /auth and withholds rendering if the profile is inactive",
+   "props": [],
+   "usages": [
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 131,
+     "openingTag": "<ProtectedRoute>",
+     "props": [],
+     "context": "<ProtectedRoute>"
+    }
+   ]
+  },
+  {
+   "name": "StaffRoute",
+   "file": "src/components/StaffRoute.tsx",
+   "behavior": "checks authenticated user roles and redirects users without staff access",
+   "props": [
+    {
+     "name": "allowMarketing",
+     "values": [
+      "true"
+     ],
+     "sources": [
+      "allowMarketing"
+     ]
+    }
+   ],
+   "usages": [
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 138,
+     "openingTag": "<StaffRoute allowMarketing>",
+     "props": [
+      {
+       "name": "allowMarketing",
+       "value": "true",
+       "source": "allowMarketing"
+      }
+     ],
+     "context": "<Route index element={<StaffRoute allowMarketing><Dashboard /></StaffRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 145,
+     "openingTag": "<StaffRoute>",
+     "props": [],
+     "context": "<Route path=\"carteira\" element={<StaffRoute><CarteiraDistribuicao /></StaffRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 156,
+     "openingTag": "<StaffRoute>",
+     "props": [],
+     "context": "<Route path=\"relatorios\" element={<StaffRoute><Reports /></StaffRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 157,
+     "openingTag": "<StaffRoute>",
+     "props": [],
+     "context": "<Route path=\"usuarios\" element={<StaffRoute><Users /></StaffRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 158,
+     "openingTag": "<StaffRoute>",
+     "props": [],
+     "context": "<Route path=\"configuracoes\" element={<StaffRoute><ConfiguracoesPage /></StaffRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 160,
+     "openingTag": "<StaffRoute>",
+     "props": [],
+     "context": "<Route path=\"newsletter\" element={<StaffRoute><Newsletter /></StaffRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 161,
+     "openingTag": "<StaffRoute>",
+     "props": [],
+     "context": "<Route path=\"meta-ads\" element={<StaffRoute><MetaAdsMapping /></StaffRoute>} />"
+    }
+   ]
+  },
+  {
+   "name": "LeadsRoute",
+   "file": "src/components/LeadsRoute.tsx",
+   "behavior": "checks user roles and redirects users without an allowed role before rendering children",
+   "props": [],
+   "usages": [
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 139,
+     "openingTag": "<LeadsRoute>",
+     "props": [],
+     "context": "<Route path=\"leads\" element={<LeadsRoute><Leads /></LeadsRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 140,
+     "openingTag": "<LeadsRoute>",
+     "props": [],
+     "context": "<Route path=\"leads/:id\" element={<LeadsRoute><LeadDetail /></LeadsRoute>} />"
+    }
+   ]
+  },
+  {
+   "name": "MarketingRoute",
+   "file": "src/components/MarketingRoute.tsx",
+   "behavior": "checks user roles and menu access, redirecting marketing-only or secretaria-only users without access before rendering children",
+   "props": [
+    {
+     "name": "menuKey",
+     "values": [
+      "\"contas\"",
+      "\"oportunidades\"",
+      "\"whatsapp\"",
+      "\"reunioes\"",
+      "\"ligacoes\"",
+      "\"visitas\"",
+      "\"tarefas\"",
+      "\"documentos\"",
+      "\"contratos\""
+     ],
+     "sources": [
+      "menuKey=\"contas\"",
+      "menuKey=\"oportunidades\"",
+      "menuKey=\"whatsapp\"",
+      "menuKey=\"reunioes\"",
+      "menuKey=\"ligacoes\"",
+      "menuKey=\"visitas\"",
+      "menuKey=\"tarefas\"",
+      "menuKey=\"documentos\"",
+      "menuKey=\"contratos\""
+     ]
+    }
+   ],
+   "usages": [
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 141,
+     "openingTag": "<MarketingRoute menuKey=\"contas\">",
+     "props": [
+      {
+       "name": "menuKey",
+       "value": "\"contas\"",
+       "source": "menuKey=\"contas\""
+      }
+     ],
+     "context": "<Route path=\"contas\" element={<MarketingRoute menuKey=\"contas\"><Accounts /></MarketingRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 146,
+     "openingTag": "<MarketingRoute menuKey=\"oportunidades\">",
+     "props": [
+      {
+       "name": "menuKey",
+       "value": "\"oportunidades\"",
+       "source": "menuKey=\"oportunidades\""
+      }
+     ],
+     "context": "<Route path=\"oportunidades\" element={<MarketingRoute menuKey=\"oportunidades\"><Oportunidades /></MarketingRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 147,
+     "openingTag": "<MarketingRoute menuKey=\"whatsapp\">",
+     "props": [
+      {
+       "name": "menuKey",
+       "value": "\"whatsapp\"",
+       "source": "menuKey=\"whatsapp\""
+      }
+     ],
+     "context": "<Route path=\"whatsapp\" element={<MarketingRoute menuKey=\"whatsapp\"><WhatsApp /></MarketingRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 148,
+     "openingTag": "<MarketingRoute menuKey=\"reunioes\">",
+     "props": [
+      {
+       "name": "menuKey",
+       "value": "\"reunioes\"",
+       "source": "menuKey=\"reunioes\""
+      }
+     ],
+     "context": "<Route path=\"reunioes\" element={<MarketingRoute menuKey=\"reunioes\"><Meetings /></MarketingRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 149,
+     "openingTag": "<MarketingRoute menuKey=\"ligacoes\">",
+     "props": [
+      {
+       "name": "menuKey",
+       "value": "\"ligacoes\"",
+       "source": "menuKey=\"ligacoes\""
+      }
+     ],
+     "context": "<Route path=\"ligacoes\" element={<MarketingRoute menuKey=\"ligacoes\"><Calls /></MarketingRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 150,
+     "openingTag": "<MarketingRoute menuKey=\"visitas\">",
+     "props": [
+      {
+       "name": "menuKey",
+       "value": "\"visitas\"",
+       "source": "menuKey=\"visitas\""
+      }
+     ],
+     "context": "<Route path=\"visitas\" element={<MarketingRoute menuKey=\"visitas\"><Visits /></MarketingRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 152,
+     "openingTag": "<MarketingRoute menuKey=\"tarefas\">",
+     "props": [
+      {
+       "name": "menuKey",
+       "value": "\"tarefas\"",
+       "source": "menuKey=\"tarefas\""
+      }
+     ],
+     "context": "<Route path=\"tarefas\" element={<MarketingRoute menuKey=\"tarefas\"><Tasks /></MarketingRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 153,
+     "openingTag": "<MarketingRoute menuKey=\"documentos\">",
+     "props": [
+      {
+       "name": "menuKey",
+       "value": "\"documentos\"",
+       "source": "menuKey=\"documentos\""
+      }
+     ],
+     "context": "<Route path=\"documentos\" element={<MarketingRoute menuKey=\"documentos\"><Documents /></MarketingRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 154,
+     "openingTag": "<MarketingRoute menuKey=\"documentos\">",
+     "props": [
+      {
+       "name": "menuKey",
+       "value": "\"documentos\"",
+       "source": "menuKey=\"documentos\""
+      }
+     ],
+     "context": "<Route path=\"documentos/:id\" element={<MarketingRoute menuKey=\"documentos\"><DocumentDetail /></MarketingRoute>} />"
+    },
+    {
+     "file": "/tmp/migrate-to-tanstack/App.tsx.bak",
+     "line": 155,
+     "openingTag": "<MarketingRoute menuKey=\"contratos\">",
+     "props": [
+      {
+       "name": "menuKey",
+       "value": "\"contratos\"",
+       "source": "menuKey=\"contratos\""
+      }
+     ],
+     "context": "<Route path=\"contratos\" element={<MarketingRoute menuKey=\"contratos\"><Contratos /></MarketingRoute>} />"
+    }
+   ]
+  }
+ ],
+ "notes": []
+}

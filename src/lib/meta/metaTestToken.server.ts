@@ -1,9 +1,8 @@
 // Meta — test Page Access Token by calling Graph API /me and debug_token
-import { createClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { requireAdmin } from "../_shared/auth.ts";
+import { createClient } from "@supabase/supabase-js";
+import { corsHeaders, env, requireAdmin } from "@/lib/edgeAuth.server";
 
-const PAGE_TOKEN = Deno.env.get("META_PAGE_ACCESS_TOKEN") || "";
+const PAGE_TOKEN = env("META_PAGE_ACCESS_TOKEN") || "";
 const GRAPH = "https://graph.facebook.com/v21.0";
 
 async function resolveHRPageToken(token: string) {
@@ -21,7 +20,7 @@ async function resolveHRPageToken(token: string) {
   return { pageId: hr.id, pageName: hr.name, token: hr.access_token };
 }
 
-Deno.serve(async (req) => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   const denied = await requireAdmin(req, corsHeaders);
   if (denied) return denied;
@@ -33,8 +32,8 @@ Deno.serve(async (req) => {
     });
   }
   const supabase = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_ANON_KEY")!,
+    env("SUPABASE_URL")!,
+    env("SUPABASE_ANON_KEY")!,
     { global: { headers: { Authorization: authHeader } } },
   );
   const { data: claims, error: cErr } = await supabase.auth.getClaims(authHeader.replace("Bearer ", ""));
@@ -98,4 +97,4 @@ Deno.serve(async (req) => {
     return new Response(JSON.stringify({ ok: false, error: (e as Error).message }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   }
-});
+}

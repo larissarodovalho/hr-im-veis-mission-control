@@ -142,19 +142,19 @@
       "name": "meta-create-test-lead",
       "classification": "internal-only",
       "signal": "called from src/",
-      "outcome": "left"
+      "outcome": "migrated"
     },
     {
       "name": "meta-debug-subscription",
       "classification": "internal-only",
       "signal": "called from src/",
-      "outcome": "left"
+      "outcome": "migrated"
     },
     {
       "name": "meta-force-subscribe",
       "classification": "internal-only",
       "signal": "called from src/",
-      "outcome": "left"
+      "outcome": "migrated"
     },
     {
       "name": "meta-leadgen-webhook",
@@ -172,13 +172,13 @@
       "name": "meta-test-token",
       "classification": "internal-only",
       "signal": "called from src/",
-      "outcome": "left"
+      "outcome": "migrated"
     },
     {
       "name": "meta-webhook-health",
       "classification": "internal-only",
       "signal": "called from src/",
-      "outcome": "left"
+      "outcome": "migrated"
     },
     {
       "name": "newsletter-request-approval",

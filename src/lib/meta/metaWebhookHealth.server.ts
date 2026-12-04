@@ -1,15 +1,14 @@
 // Tests the meta-leadgen-webhook handshake from server-side and returns recent activity_log
-import { createClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { requireAdmin } from "../_shared/auth.ts";
+import { createClient } from "@supabase/supabase-js";
+import { corsHeaders, env, requireAdmin } from "@/lib/edgeAuth.server";
 
-const VERIFY_TOKEN = Deno.env.get("META_VERIFY_TOKEN") || "";
-const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const VERIFY_TOKEN = env("META_VERIFY_TOKEN") || "";
+const SUPABASE_URL = env("SUPABASE_URL")!;
+const SERVICE_KEY = env("SUPABASE_SERVICE_ROLE_KEY")!;
 
 const WEBHOOK_URL = `${SUPABASE_URL}/functions/v1/meta-leadgen-webhook`;
 
-Deno.serve(async (req) => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   const denied = await requireAdmin(req, corsHeaders);
   if (denied) return denied;
@@ -22,7 +21,7 @@ Deno.serve(async (req) => {
   }
   const supabase = createClient(
     SUPABASE_URL,
-    Deno.env.get("SUPABASE_ANON_KEY")!,
+    env("SUPABASE_ANON_KEY")!,
     { global: { headers: { Authorization: authHeader } } },
   );
   const { data: claims, error: cErr } = await supabase.auth.getClaims(authHeader.replace("Bearer ", ""));
@@ -80,4 +79,4 @@ Deno.serve(async (req) => {
           : "Webhook responde OK, mas nenhum POST chegou nas últimas 24h. Verifique se a Callback URL configurada no painel da Meta é exatamente igual à webhook_url acima, e se a Página está inscrita ao App correto.")
       : "Webhook NÃO responde ao handshake. O Verify Token configurado na Meta precisa ser exatamente igual ao META_VERIFY_TOKEN.",
   }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-});
+}
