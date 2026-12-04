@@ -4,7 +4,7 @@ export const SITE_MENU = [
   { rotulo: "casas", para: "/casas" },
   { rotulo: "apartamentos", para: "/apartamentos" },
   { rotulo: "lançamentos", para: "/lancamentos" },
-  { rotulo: "gi", para: "/gestao-inteligente" },
+  { rotulo: "gi - gestão inteligente", para: "/gestao-inteligente" },
   { rotulo: "venda conosco", para: "/venda-conosco" },
 ] as const;
 
