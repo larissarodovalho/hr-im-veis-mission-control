@@ -1,4 +1,6 @@
 import { FormasPagamentoSection } from "./FormasPagamento";
+import { BairroInput } from "./BairroInput";
+import { limparBairro } from "@/lib/bairros";
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -209,7 +211,7 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
         endereco: form.endereco || null,
         numero: form.numero || null,
         complemento: form.complemento || null,
-        bairro: form.bairro || null,
+        bairro: limparBairro(form.bairro) || null,
         cidade: form.cidade || null,
         estado: form.estado || null,
         destaque: form.destaque,
@@ -429,7 +431,7 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
               </div>
               <div>
                 <Label>Bairro</Label>
-                <Input value={form.bairro} onChange={(e) => upd("bairro", e.target.value)} />
+                <BairroInput value={form.bairro} onChange={(v) => upd("bairro", v)} />
               </div>
               <div>
                 <Label>Cidade</Label>

@@ -1,4 +1,6 @@
 import { FormasPagamentoSection } from "./FormasPagamento";
+import { BairroInput } from "./BairroInput";
+import { limparBairro } from "@/lib/bairros";
 import { useEffect, useState } from "react";
 import { imagemOtimizada, IMG_THUMB } from "@/lib/imagemOtimizada";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
@@ -232,7 +234,7 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
         endereco: form.endereco || null,
         numero: form.numero || null,
         complemento: form.complemento || null,
-        bairro: form.bairro || null,
+        bairro: limparBairro(form.bairro) || null,
         cidade: form.cidade || null,
         estado: form.estado || null,
         destaque: form.destaque,
@@ -409,7 +411,7 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
             </div>
             <div className="grid grid-cols-4 gap-3">
               <div><Label>Complemento</Label><Input value={form.complemento} onChange={(e) => upd("complemento", e.target.value)} /></div>
-              <div><Label>Bairro</Label><Input value={form.bairro} onChange={(e) => upd("bairro", e.target.value)} /></div>
+              <div><Label>Bairro</Label><BairroInput value={form.bairro} onChange={(v) => upd("bairro", v)} /></div>
               <div><Label>Cidade</Label><Input value={form.cidade} onChange={(e) => upd("cidade", e.target.value)} /></div>
               <div><Label>UF</Label><Input maxLength={2} value={form.estado} onChange={(e) => upd("estado", e.target.value.toUpperCase())} /></div>
             </div>

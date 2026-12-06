@@ -70,3 +70,10 @@
 - [x] Corretor vê e abre apenas os próprios leads (RLS + menu + telas)
 - [x] Testes, deploy e verificação das telas
 - [ ] Cadastrar o webhook no Chatwoot e testar com uma mensagem real (depende da Larissa)
+
+## Bairros unificados
+
+- [x] Juntar nomes repetidos no cadastro de imóveis (casos claros e Maringá → Jardim Maringá).
+- [x] Campo de bairro do CRM sugere e reaproveita nomes já cadastrados.
+- [x] Jardim Monet → Jardim de Monet.
+- [ ] Zurique e Aquarela das Artes: aguardam resposta da Larissa nas perguntas abertas.
