@@ -77,4 +77,4 @@
 - [x] Campo de bairro do CRM sugere e reaproveita nomes já cadastrados.
 - [x] Jardim Monet → Jardim de Monet.
 - [x] Zurique Residencial → Edifício Zurique.
-- [ ] Aquarela das Artes: aguarda resposta da Larissa na pergunta aberta.
+- [x] Aquarela das Artes fica sem "Condomínio" (decisão da Larissa).
