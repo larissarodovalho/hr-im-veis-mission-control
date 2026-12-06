@@ -27,19 +27,12 @@ export const FAIXAS_VALOR_SITE = [
   })),
 ];
 
-/** Aba que, em Casas, mostra só os imóveis classificados como GI - Gestão Inteligente no CRM. */
-export const ABA_GI = "GI";
-/** Aba que mostra só os imóveis marcados como Oportunidade no CRM. */
-export const ABA_OPORTUNIDADES = "Oportunidades";
-
 /** Filtros locais sobre todos os imóveis publicados da categoria, sem novas consultas. */
-export function filtrarImoveisSite<T extends Pick<ImovelSite, "bairro" | "valor" | "tipo" | "gestao_inteligente" | "oportunidade">>(
+export function filtrarImoveisSite<T extends Pick<ImovelSite, "bairro" | "valor" | "tipo">>(
   itens: T[], bairro: string, minimo: number | null, maximo: number | null, tipo = "Todos",
 ): T[] {
   return itens.filter(i => {
-    if (tipo === ABA_GI) { if (i.gestao_inteligente !== true) return false; }
-    else if (tipo === ABA_OPORTUNIDADES) { if (i.oportunidade !== true) return false; }
-    else if (tipo !== "Todos" && i.tipo !== tipo) return false;
+    if (tipo !== "Todos" && i.tipo !== tipo) return false;
     if (bairro && i.bairro?.trim().toLocaleLowerCase("pt-BR") !== bairro.trim().toLocaleLowerCase("pt-BR")) return false;
     if (minimo === null && maximo === null) return true;
     if (i.valor === null || !Number.isFinite(i.valor) || i.valor <= 0) return false;

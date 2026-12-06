@@ -1,21 +1,19 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { NavLink } from "react-router-dom";
 import { useTituloPagina } from "@/hooks/useTituloPagina";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import CartaoImovel from "@/components/site/CartaoImovel";
 import ContatoWhatsapp from "@/components/site/ContatoWhatsapp";
-import { ABA_GI, ABA_OPORTUNIDADES, buscarImoveisCategoria, filtrarImoveisSite, FAIXAS_VALOR_SITE, type CategoriaSite } from "@/lib/siteImoveis";
-import { linkWhatsApp } from "@/lib/siteConfig";
+import { buscarImoveisCategoria, filtrarImoveisSite, FAIXAS_VALOR_SITE, type CategoriaSite } from "@/lib/siteImoveis";
+import { linkWhatsApp, SITE_MENU } from "@/lib/siteConfig";
 
-/** As abas de Oportunidades e GI aparecem em todas as categorias (pedido da Larissa), menos na página da própria classificação. */
+/** Só Casas tem subtipos; as demais seções trocam de página pela fileira do menu. */
 function abasDaCategoria(categoria: CategoriaSite) {
-  return [
-    { valor: "Todos", rotulo: "todos" },
-    ...(categoria === "casas" ? [{ valor: "Casa", rotulo: "casa" }, { valor: "Sobrado", rotulo: "sobrado" }] : []),
-    ...(categoria === "oportunidades" ? [] : [{ valor: ABA_OPORTUNIDADES, rotulo: "oportunidades" }]),
-    ...(categoria === "gi" ? [] : [{ valor: ABA_GI, rotulo: "gi - gestão inteligente" }]),
-  ];
+  return categoria === "casas"
+    ? [{ valor: "Todos", rotulo: "todos" }, { valor: "Casa", rotulo: "casa" }, { valor: "Sobrado", rotulo: "sobrado" }]
+    : [];
 }
 
 const SECOES: Record<CategoriaSite, { titulo?: string; subtitulo: string; vazio: string }> = {
@@ -51,11 +49,19 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
       <section className="site-secao site-topo-interno">
         <h1 className="site-titulo">{titulo}</h1>
         <p className="site-abertura">{secao.subtitulo}</p>
+        {/* Mesmas opções do menu lateral (pedido da Larissa): cada uma abre a sua página, com todos os imóveis da classificação. */}
+        <nav className="mt-10 flex justify-center gap-x-8 gap-y-3 flex-wrap" aria-label="Seções de imóveis">
+          {SITE_MENU.map(({ rotulo, para }) => (
+            <NavLink key={para} to={para} className="site-link border-b-transparent aria-[current=page]:border-current">
+              {rotulo}
+            </NavLink>
+          ))}
+        </nav>
         {abas.length > 0 && (
-          <div className="mt-10 flex justify-center gap-6 flex-wrap" role="group" aria-label="Tipo de imóvel">
+          <div className="mt-8 flex justify-center gap-6 flex-wrap" role="group" aria-label="Tipo de imóvel">
             {abas.map(({ valor, rotulo }) => (
               <Button key={valor} variant="link" aria-pressed={tipo === valor} onClick={() => setTipo(valor)}
-                className="site-link h-auto rounded-none px-0 py-2 font-extralight tracking-normal text-inherit no-underline hover:no-underline border-b-transparent aria-pressed:border-current">
+                className="site-link h-auto rounded-none px-0 py-2 text-base font-extralight tracking-normal text-inherit no-underline hover:no-underline border-b-transparent aria-pressed:border-current">
                 {rotulo}
               </Button>
             ))}

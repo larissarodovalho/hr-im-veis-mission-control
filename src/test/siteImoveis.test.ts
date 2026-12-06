@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ABA_GI, ABA_OPORTUNIDADES, atendeFiltroCategoria, fichaImovel, filtrarImoveisSite, filtroCategoria, linhaAreas, localImovel, precoImovel, pertenceCategoria } from "@/lib/siteImoveis";
+import { atendeFiltroCategoria, fichaImovel, filtrarImoveisSite, filtroCategoria, linhaAreas, localImovel, precoImovel, pertenceCategoria } from "@/lib/siteImoveis";
 import { montarLeadDoSite } from "@/lib/siteConfig";
 
 describe("cartão de imóvel do site", () => {
@@ -102,21 +102,9 @@ describe("categorias públicas do CRM", () => {
     expect(pertenceCategoria("Casa", "casas", false, false, true)).toBe(true);
     expect(atendeFiltroCategoria({ tipo: "Casa", gestao_inteligente: true }, filtroCategoria("gi"))).toBe(true);
   });
-  it("em Casas, a aba GI mostra apenas os imóveis marcados como GI", () => {
-    const casas = [
-      { id: "a", tipo: "Casa", bairro: null, valor: null, gestao_inteligente: true },
-      { id: "b", tipo: "Sobrado", bairro: null, valor: null, gestao_inteligente: false },
-      { id: "c", tipo: "Sobrado", bairro: null, valor: null, gestao_inteligente: true },
-    ];
-    expect(filtrarImoveisSite(casas, "", null, null, ABA_GI).map(i => i.id)).toEqual(["a", "c"]);
-    expect(filtrarImoveisSite(casas, "", null, null, "Todos")).toHaveLength(3);
-  });
-  it("a aba Oportunidades mostra apenas os imóveis marcados como Oportunidade", () => {
-    const casas = [
-      { id: "a", tipo: "Casa", bairro: null, valor: null, oportunidade: true, gestao_inteligente: false },
-      { id: "b", tipo: "Sobrado", bairro: null, valor: null, oportunidade: false, gestao_inteligente: true },
-    ];
-    expect(filtrarImoveisSite(casas, "", null, null, ABA_OPORTUNIDADES).map(i => i.id)).toEqual(["a"]);
-    expect(filtrarImoveisSite(casas, "", null, null, ABA_GI).map(i => i.id)).toEqual(["b"]);
+  it("um imóvel marcado só como Oportunidade aparece na página Oportunidades, mesmo sem ser GI", () => {
+    const carpeDiem = { tipo: "Casa", oportunidade: true, gestao_inteligente: false };
+    expect(atendeFiltroCategoria(carpeDiem, filtroCategoria("oportunidades"))).toBe(true);
+    expect(atendeFiltroCategoria(carpeDiem, filtroCategoria("gi"))).toBe(false);
   });
 });
