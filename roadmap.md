@@ -76,4 +76,5 @@
 - [x] Juntar nomes repetidos no cadastro de imóveis (casos claros e Maringá → Jardim Maringá).
 - [x] Campo de bairro do CRM sugere e reaproveita nomes já cadastrados.
 - [x] Jardim Monet → Jardim de Monet.
-- [ ] Zurique e Aquarela das Artes: aguardam resposta da Larissa nas perguntas abertas.
+- [x] Zurique Residencial → Edifício Zurique.
+- [ ] Aquarela das Artes: aguarda resposta da Larissa na pergunta aberta.
