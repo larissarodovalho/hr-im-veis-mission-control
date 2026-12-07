@@ -50,6 +50,9 @@ import l_parque_sinop_3 from "@/assets/lancamentos/parque-sinop-3.webp.asset.jso
 import l_maison_monet_1 from "@/assets/lancamentos/maison-monet-1.webp.asset.json";
 import l_maison_monet_2 from "@/assets/lancamentos/maison-monet-2.webp.asset.json";
 import l_maison_monet_3 from "@/assets/lancamentos/maison-monet-3.webp.asset.json";
+import l_duottori_1 from "@/assets/lancamentos/duottori-residence-1.webp.asset.json";
+import l_duottori_2 from "@/assets/lancamentos/duottori-residence-2.webp.asset.json";
+import l_duottori_3 from "@/assets/lancamentos/duottori-residence-3.webp.asset.json";
 
 export const CONDOMINIOS_SINOP = [
   { nome: "Carpe Diem", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [carpe_diem_1.url, carpe_diem_2.url, carpe_diem_3.url] },
@@ -77,6 +80,7 @@ export const LANCAMENTOS_SINOP = [
   { nome: "Edifício Van Gogh", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_van_gogh_1.url, l_van_gogh_2.url, l_van_gogh_3.url] },
   { nome: "Parque Sinop", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_parque_sinop_1.url, l_parque_sinop_2.url, l_parque_sinop_3.url] },
   { nome: "Maison Monet", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_maison_monet_1.url, l_maison_monet_2.url, l_maison_monet_3.url] },
+  { nome: "Duottori Residence", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [l_duottori_1.url, l_duottori_2.url, l_duottori_3.url] },
 ] as const;
 
 export function contatoLancamento(nome: string): string {

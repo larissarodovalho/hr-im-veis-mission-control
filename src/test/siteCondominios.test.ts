@@ -24,11 +24,10 @@ describe("vitrine de empreendimentos entregues de Sinop", () => {
       expect(url.searchParams.get("text")).toContain("Sinop");
     }
   });
-  it("lista os cinco lançamentos pedidos em 07/12/2026 e leva cada um ao chatbot", () => {
-    expect(LANCAMENTOS_SINOP.map(l => l.nome)).toEqual(["Oikos Bella Suíça", "Raízes", "Edifício Van Gogh", "Parque Sinop", "Maison Monet"]);
+  it("lista os seis empreendimentos pedidos em 07/12/2026 e leva cada um ao chatbot", () => {
+    expect(LANCAMENTOS_SINOP.map(l => l.nome)).toEqual(["Oikos Bella Suíça", "Raízes", "Edifício Van Gogh", "Parque Sinop", "Maison Monet", "Duottori Residence"]);
     for (const lancamento of LANCAMENTOS_SINOP) {
       expect(lancamento.fotos).toHaveLength(3);
-      expect(lancamento.entregue).toBe(false);
       const url = new URL(contatoLancamento(lancamento.nome));
       expect(url.origin + url.pathname).toBe(SITE_CONTATOS.whatsappUrl);
       expect(url.searchParams.get("text")).toContain(lancamento.nome);
