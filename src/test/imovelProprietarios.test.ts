@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 const rpc = vi.hoisted(() => vi.fn());
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { rpc } }));
-import { consultarProprietariosImoveis } from "@/lib/imovelProprietarios";
+import { consultarProprietariosImoveis, proprietarioCorresponde } from "@/lib/imovelProprietarios";
 
 beforeEach(() => rpc.mockReset());
 describe("consulta privada de proprietários", () => {
@@ -21,5 +21,23 @@ describe("consulta privada de proprietários", () => {
   it("não disfarça falhas de autorização como proprietários ausentes", async () => {
     rpc.mockResolvedValue({ data: null, error: new Error("Acesso não autorizado") });
     await expect(consultarProprietariosImoveis(["imovel-1"])).rejects.toThrow("Acesso não autorizado");
+  });
+});
+
+describe("filtro por proprietário", () => {
+  const dono = { nome: "José Antônio da Silva", telefone: "(66) 99999-1234" };
+  it("encontra por parte do nome, sem depender de acento ou maiúsculas", () => {
+    expect(proprietarioCorresponde(dono, "jose antonio")).toBe(true);
+    expect(proprietarioCorresponde(dono, "SILVA")).toBe(true);
+    expect(proprietarioCorresponde(dono, "maria")).toBe(false);
+  });
+  it("encontra pelo telefone com ou sem máscara", () => {
+    expect(proprietarioCorresponde(dono, "999991234")).toBe(true);
+    expect(proprietarioCorresponde(dono, "(66) 99999")).toBe(true);
+    expect(proprietarioCorresponde(dono, "8888")).toBe(false);
+  });
+  it("campo vazio mostra tudo; preenchido esconde imóvel sem proprietário", () => {
+    expect(proprietarioCorresponde(undefined, "  ")).toBe(true);
+    expect(proprietarioCorresponde(undefined, "jose")).toBe(false);
   });
 });

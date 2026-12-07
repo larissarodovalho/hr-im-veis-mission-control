@@ -12,3 +12,16 @@ export async function consultarProprietariosImoveis(ids: string[]): Promise<Reco
   }
   return resultado;
 }
+
+const semAcento = (texto: string) => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+/** Filtro da aba Imóveis: parte do nome (sem acento/caixa) ou dígitos do telefone do proprietário. */
+export function proprietarioCorresponde(proprietario: ProprietarioImovel | undefined, busca: string): boolean {
+  const termo = semAcento(busca);
+  if (!termo) return true;
+  if (!proprietario) return false;
+  if (semAcento(proprietario.nome ?? "").includes(termo)) return true;
+  const digitos = busca.replace(/\D/g, "");
+  const soTelefone = digitos.length > 0 && !/[a-zA-ZÀ-ÿ]/.test(busca);
+  return soTelefone && (proprietario.telefone ?? "").replace(/\D/g, "").includes(digitos);
+}

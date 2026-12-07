@@ -10,7 +10,7 @@ import { imagemOtimizada, IMG_CARD } from "@/lib/imagemOtimizada";
 import { formatBRL } from "@/lib/format";
 import { Link, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
-import { consultarProprietariosImoveis, type ProprietarioImovel } from "@/lib/imovelProprietarios";
+import { consultarProprietariosImoveis, proprietarioCorresponde, type ProprietarioImovel } from "@/lib/imovelProprietarios";
 import ProprietarioContato from "@/components/imoveis/ProprietarioContato";
 import PrecoImovel from "@/components/imoveis/PrecoImovel";
 import { Card } from "@/components/ui/card";
@@ -102,6 +102,7 @@ export default function Imoveis() {
   const [captadorFiltro, setCaptadorFiltro] = useState<string>("all");
   const [faixaValor, setFaixaValor] = useState<string>("all");
   const [bairroFiltro, setBairroFiltro] = useState<string>("");
+  const [proprietarioFiltro, setProprietarioFiltro] = useState<string>("");
   const [pagFiltro, setPagFiltro] = useState<string[]>([]);
   const [anosMinFiltro, setAnosMinFiltro] = useState<number | null>(null);
 
@@ -229,7 +230,7 @@ export default function Imoveis() {
   };
 
   const passa = (i: Imovel) =>
-    matchesSearch(i) && matchesData(i) && matchesCaptador(i) && matchesValor(i) && matchesBairro(i) && matchesPag(i);
+    matchesSearch(i) && matchesData(i) && matchesCaptador(i) && matchesValor(i) && matchesBairro(i) && matchesPag(i) && proprietarioCorresponde(proprietarios[i.id], proprietarioFiltro);
   const disponiveis = items.filter(i => stage(i) === "disponivel" && !isNaoPublicado(i) && passa(i));
   const naoPublicados = items.filter(i => isNaoPublicado(i) && stage(i) !== "vendido" && passa(i));
   const inativos    = items.filter(i => (stage(i) === "vendido" || (stage(i) === "inativo" && !isNaoPublicado(i))) && passa(i));
@@ -239,10 +240,10 @@ export default function Imoveis() {
 
   const algumFiltro =
     anoFiltro !== "all" || mesFiltro !== "all" || captadorFiltro !== "all" ||
-    faixaValor !== "all" || bairroFiltro !== "" || pagFiltro.length > 0;
+    faixaValor !== "all" || bairroFiltro !== "" || proprietarioFiltro.trim() !== "" || pagFiltro.length > 0;
   const limparFiltros = () => {
     setAnoFiltro("all"); setMesFiltro("all"); setCaptadorFiltro("all");
-    setFaixaValor("all"); setBairroFiltro(""); setPagFiltro([]); setAnosMinFiltro(null);
+    setFaixaValor("all"); setBairroFiltro(""); setProprietarioFiltro(""); setPagFiltro([]); setAnosMinFiltro(null);
   };
 
   // ---------- Ações ----------
@@ -638,6 +639,13 @@ export default function Imoveis() {
             className="w-full sm:w-56"
             value={bairroFiltro}
             onChange={(e) => setBairroFiltro(e.target.value)}
+          />
+          <Input
+            placeholder="Proprietário (nome ou telefone)"
+            aria-label="Filtrar por proprietário"
+            className="w-full sm:w-64"
+            value={proprietarioFiltro}
+            onChange={(e) => setProprietarioFiltro(e.target.value)}
           />
           <Popover>
             <PopoverTrigger asChild>
