@@ -1,5 +1,11 @@
 # Roadmap
 
+## Vitrine de terrenos de Sinop
+
+- [x] Exibir oito empreendimentos entregues da JMD em galerias, sem criar imóveis no CRM.
+- [x] Armazenar 24 fotos otimizadas e abrir WhatsApp do chatbot por foto com o nome do empreendimento.
+- [x] Conferir todas as fotos, contatos e apresentação no computador e celular; dois testes passaram.
+
 ## Em obras
 
 - [x] Adicionar Em obras após Sobrado nas abas de Casas e nos tipos do cadastro/edição do CRM.

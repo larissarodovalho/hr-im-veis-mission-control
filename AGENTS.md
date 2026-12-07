@@ -1,5 +1,7 @@
 # Architecture rules
 
+- Keep the delivered-development showcase separate from CRM property records, with CDN asset pointers and native WhatsApp links derived from siteConfig, because informative galleries do not establish lot availability or prices.
+
 - Share slideshow timing through `ControleFotos` for the property cover and enlarged viewer; start only on explicit play and clean up timers on pause/unmount so photos never advance without consent.
 
 - Submit public-site contacts through `site_receber_contato`, which validates fields, derives ownership from `auth.uid()`, and atomically selects only active broker-role round-robin participants under the Chatwoot queue lock; return no CRM data and deduplicate by submission UUID to prevent leaks and repeated queue turns.
