@@ -39,7 +39,7 @@ export function SearchableSelect({
   const selected = options.find((o) => o.id === value);
   const label = value === "none" || !value ? emptyLabel : selected?.nome ?? emptyLabel;
   return (
-    <Popover open={open} onOpenChange={(o) => { setOpen(o); if (!o) setQuery(""); }}>
+    <Popover modal open={open} onOpenChange={(o) => { setOpen(o); if (!o) setQuery(""); }}>
       <PopoverTrigger asChild>
         <Button
           type="button"

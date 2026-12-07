@@ -22,7 +22,7 @@ export default function ImoveisMultiSelect({
 
   return (
     <div className="space-y-2">
-      <Popover open={open} onOpenChange={setOpen}>
+      <Popover modal open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button type="button" variant="outline" role="combobox" aria-expanded={open} aria-label="Imóveis da visita" className="w-full justify-between font-normal">
             <span className={cn("truncate", !value.length && "text-muted-foreground")}>
