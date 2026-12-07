@@ -4,7 +4,7 @@
 
 - [x] Consulta restrita de nome e telefone para todos os corretores ativos sem ampliar acesso às contas.
 - [x] Mostrar proprietário e telefone clicável nos cartões e detalhes do CRM.
-- [ ] Testar permissões e conferir o fluxo com corretor autenticado.
+- [x] Três testes passaram; Jorge e Douglas visualizaram nome e telefone com sessão real; consulta anônima bloqueada e dados públicos preservados.
 
 ## Vitrine de terrenos de Sinop
 
