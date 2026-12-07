@@ -5,6 +5,8 @@ import { useTituloPagina } from "@/hooks/useTituloPagina";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import CartaoImovel from "@/components/site/CartaoImovel";
+import GaleriasEmpreendimentos from "@/components/site/GaleriasEmpreendimentos";
+import { LANCAMENTOS_SINOP, contatoLancamento } from "@/lib/siteCondominios";
 import ContatoWhatsapp from "@/components/site/ContatoWhatsapp";
 import { buscarImoveisCategoria, filtrarImoveisSite, FAIXAS_VALOR_SITE, type CategoriaSite } from "@/lib/siteImoveis";
 import { linkWhatsApp, SITE_MENU } from "@/lib/siteConfig";
@@ -21,7 +23,7 @@ const SECOES: Record<CategoriaSite, { titulo?: string; subtitulo: string; vazio:
   apartamentos: { subtitulo: "Apartamentos em Sinop.", vazio: "Nenhum apartamento publicado no momento." },
   lotes: { titulo: "terrenos", subtitulo: "Terrenos e lotes para construir ou investir.", vazio: "Os terrenos disponíveis serão publicados aqui. Fale com a HR para saber o que temos hoje." },
   oportunidades: { subtitulo: "Imóveis com condições especiais de negociação.", vazio: "Novas oportunidades serão publicadas aqui. Fale com a HR para receber as opções em primeira mão." },
-  lancamentos: { titulo: "lançamentos", subtitulo: "Lançamentos imobiliários.", vazio: "Nenhum lançamento publicado no momento." },
+  lancamentos: { titulo: "lançamentos", subtitulo: "Lançamentos imobiliários em Sinop.", vazio: "Nenhum lançamento publicado no momento." },
   gi: { titulo: "gestão inteligente", subtitulo: "A forma mais precisa de vender um imóvel de alto padrão", vazio: "Os imóveis em Gestão Inteligente serão publicados aqui. Fale com a HR para saber o que temos hoje." },
 };
 
@@ -42,6 +44,8 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
   const bairros = [...new Set((consulta.data ?? []).map(i => i.bairro?.trim()).filter((b): b is string => Boolean(b)))].sort((a, b) => a.localeCompare(b, "pt-BR"));
   const faixaSelecionada = FAIXAS_VALOR_SITE.find(f => f.id === faixa);
   const filtrosAtivos = Boolean(bairro || faixa !== "todas" || tipo !== "Todos");
+  // Lançamentos: a vitrine de galerias vem primeiro; filtros e lista do CRM só aparecem quando há imóvel marcado como lançamento.
+  const soVitrine = categoria === "lancamentos" && !consulta.isError && !(consulta.data?.length);
   const imoveis = filtrarImoveisSite(consulta.data ?? [], bairro, faixaSelecionada?.minimo ?? null, faixaSelecionada?.maximo ?? null, abas.length ? tipo : "Todos");
 
   return (
@@ -67,6 +71,11 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
             ))}
           </div>
         )}
+        {categoria === "lancamentos" && (
+          <GaleriasEmpreendimentos itens={LANCAMENTOS_SINOP} contato={contatoLancamento}
+            origem="Imagens ilustrativas dos empreendimentos: Athenas Empreendimentos, Raízes, Expand Construtora, PZ Empreendimentos e Maison Monet. Disponibilidade e valores sob consulta." />
+        )}
+        {!soVitrine && (<>
         <div className="site-filtros" role="group" aria-label="Filtros de imóveis">
           <div>
             <label htmlFor="bairro-filtro">bairro</label>
@@ -111,6 +120,7 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
             </div>
           </div>
         )}
+        </>)}
       </section>
       <section className="site-secao site-secao-branca" id="contato">
         <h2 className="site-titulo">fale conosco</h2>

@@ -35,6 +35,21 @@ import tuim_residencial_3 from "@/assets/condominios/tuim-residencial-3.webp.ass
 import premier_1 from "@/assets/condominios/premier-1.webp.asset.json";
 import premier_2 from "@/assets/condominios/premier-2.webp.asset.json";
 import premier_3 from "@/assets/condominios/premier-3.webp.asset.json";
+import l_oikos_bella_suica_1 from "@/assets/lancamentos/oikos-bella-suica-1.webp.asset.json";
+import l_oikos_bella_suica_2 from "@/assets/lancamentos/oikos-bella-suica-2.webp.asset.json";
+import l_oikos_bella_suica_3 from "@/assets/lancamentos/oikos-bella-suica-3.webp.asset.json";
+import l_raizes_1 from "@/assets/lancamentos/raizes-1.webp.asset.json";
+import l_raizes_2 from "@/assets/lancamentos/raizes-2.webp.asset.json";
+import l_raizes_3 from "@/assets/lancamentos/raizes-3.webp.asset.json";
+import l_van_gogh_1 from "@/assets/lancamentos/van-gogh-1.webp.asset.json";
+import l_van_gogh_2 from "@/assets/lancamentos/van-gogh-2.webp.asset.json";
+import l_van_gogh_3 from "@/assets/lancamentos/van-gogh-3.webp.asset.json";
+import l_parque_sinop_1 from "@/assets/lancamentos/parque-sinop-1.webp.asset.json";
+import l_parque_sinop_2 from "@/assets/lancamentos/parque-sinop-2.webp.asset.json";
+import l_parque_sinop_3 from "@/assets/lancamentos/parque-sinop-3.webp.asset.json";
+import l_maison_monet_1 from "@/assets/lancamentos/maison-monet-1.webp.asset.json";
+import l_maison_monet_2 from "@/assets/lancamentos/maison-monet-2.webp.asset.json";
+import l_maison_monet_3 from "@/assets/lancamentos/maison-monet-3.webp.asset.json";
 
 export const CONDOMINIOS_SINOP = [
   { nome: "Carpe Diem", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [carpe_diem_1.url, carpe_diem_2.url, carpe_diem_3.url] },
@@ -54,3 +69,18 @@ export const CONDOMINIOS_SINOP = [
 export function contatoCondominio(nome: string): string {
   return linkWhatsApp(`Olá! Vi a galeria do ${nome}, em Sinop, na página Terrenos da HR Imóveis e gostaria de saber sobre terrenos nesse empreendimento.`);
 }
+
+/** Vitrine informativa da aba Lançamentos; não substitui os imóveis marcados como lançamento no CRM. */
+export const LANCAMENTOS_SINOP = [
+  { nome: "Oikos Bella Suíça", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_oikos_bella_suica_1.url, l_oikos_bella_suica_2.url, l_oikos_bella_suica_3.url] },
+  { nome: "Raízes", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_raizes_1.url, l_raizes_2.url, l_raizes_3.url] },
+  { nome: "Edifício Van Gogh", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_van_gogh_1.url, l_van_gogh_2.url, l_van_gogh_3.url] },
+  { nome: "Parque Sinop", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_parque_sinop_1.url, l_parque_sinop_2.url, l_parque_sinop_3.url] },
+  { nome: "Maison Monet", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_maison_monet_1.url, l_maison_monet_2.url, l_maison_monet_3.url] },
+] as const;
+
+export function contatoLancamento(nome: string): string {
+  return linkWhatsApp(`Olá! Vi a galeria do ${nome}, em Sinop, na página Lançamentos da HR Imóveis e gostaria de saber mais sobre esse empreendimento.`);
+}
+
+export type EmpreendimentoVitrine = { nome: string; local: string; entregue: boolean; fotos: readonly string[] };
