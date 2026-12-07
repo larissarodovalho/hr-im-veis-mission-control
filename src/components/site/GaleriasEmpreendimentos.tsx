@@ -25,10 +25,12 @@ export default function GaleriasEmpreendimentos({ itens, contato, origem }: {
                   <img src={foto} alt={`${item.nome}, Sinop — foto ${n + 1}`} width={1400} height={933}
                     loading={indice === 0 && n === 0 ? "eager" : "lazy"} decoding="async" />
                 );
+                const mais = n === item.fotos.length - 1 ? item.fotosExtras.length : 0;
                 return (
                   <button key={foto} type="button" onClick={() => setAberta({ item: indice, foto: n })}
-                    aria-label={`Ampliar foto ${n + 1} de ${item.nome}`}>
+                    aria-label={mais ? `Ver mais ${mais} fotos de ${item.nome}` : `Ampliar foto ${n + 1} de ${item.nome}`}>
                     {imagem}
+                    {mais > 0 && <span className="site-condominio-mais" aria-hidden="true">+</span>}
                   </button>
                 );
               })}
@@ -39,7 +41,7 @@ export default function GaleriasEmpreendimentos({ itens, contato, origem }: {
       </div>
       <p className="site-condominios-origem">{origem}</p>
       {aberta && itemAberto && (
-        <FotosAmpliadas fotos={[...itemAberto.fotos]} indice={aberta.foto} descricao={itemAberto.nome}
+        <FotosAmpliadas fotos={[...itemAberto.fotos, ...itemAberto.fotosExtras]} indice={aberta.foto} descricao={itemAberto.nome}
           aoMudar={(foto) => setAberta({ item: aberta.item, foto })} aoFechar={() => setAberta(null)} />
       )}
     </>

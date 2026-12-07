@@ -33,4 +33,12 @@ describe("vitrine de empreendimentos entregues de Sinop", () => {
       expect(url.searchParams.get("text")).toContain(lancamento.nome);
     }
   });
+  it("mantém três fotos na página e guarda as demais para a foto ampliada", () => {
+    for (const item of [...CONDOMINIOS_SINOP, ...LANCAMENTOS_SINOP]) {
+      expect(item.fotos).toHaveLength(3);
+      expect(item.fotosExtras.length).toBeLessThanOrEqual(9);
+      const todas = [...item.fotos, ...item.fotosExtras];
+      expect(new Set(todas).size).toBe(todas.length);
+    }
+  });
 });

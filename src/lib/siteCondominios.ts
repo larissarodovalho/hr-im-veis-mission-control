@@ -53,20 +53,151 @@ import l_maison_monet_3 from "@/assets/lancamentos/maison-monet-3.webp.asset.jso
 import l_duottori_1 from "@/assets/lancamentos/duottori-residence-1.webp.asset.json";
 import l_duottori_2 from "@/assets/lancamentos/duottori-residence-2.webp.asset.json";
 import l_duottori_3 from "@/assets/lancamentos/duottori-residence-3.webp.asset.json";
+import carpe_diem_x1 from "@/assets/condominios/carpe-diem-extra-1.webp.asset.json";
+import carpe_diem_x2 from "@/assets/condominios/carpe-diem-extra-2.webp.asset.json";
+import carpe_diem_x3 from "@/assets/condominios/carpe-diem-extra-3.webp.asset.json";
+import carpe_diem_x4 from "@/assets/condominios/carpe-diem-extra-4.webp.asset.json";
+import carpe_diem_x5 from "@/assets/condominios/carpe-diem-extra-5.webp.asset.json";
+import carpe_diem_x6 from "@/assets/condominios/carpe-diem-extra-6.webp.asset.json";
+import carpe_diem_x7 from "@/assets/condominios/carpe-diem-extra-7.webp.asset.json";
+import carpe_diem_x8 from "@/assets/condominios/carpe-diem-extra-8.webp.asset.json";
+import carpe_diem_x9 from "@/assets/condominios/carpe-diem-extra-9.webp.asset.json";
+import aquarela_da_mata_x1 from "@/assets/condominios/aquarela-da-mata-extra-1.webp.asset.json";
+import aquarela_da_mata_x2 from "@/assets/condominios/aquarela-da-mata-extra-2.webp.asset.json";
+import aquarela_da_mata_x3 from "@/assets/condominios/aquarela-da-mata-extra-3.webp.asset.json";
+import aquarela_da_mata_x4 from "@/assets/condominios/aquarela-da-mata-extra-4.webp.asset.json";
+import aquarela_da_mata_x5 from "@/assets/condominios/aquarela-da-mata-extra-5.webp.asset.json";
+import aquarela_da_mata_x6 from "@/assets/condominios/aquarela-da-mata-extra-6.webp.asset.json";
+import aquarela_da_mata_x7 from "@/assets/condominios/aquarela-da-mata-extra-7.webp.asset.json";
+import aquarela_da_mata_x8 from "@/assets/condominios/aquarela-da-mata-extra-8.webp.asset.json";
+import aquarela_da_mata_x9 from "@/assets/condominios/aquarela-da-mata-extra-9.webp.asset.json";
+import aquarela_dos_poemas_x1 from "@/assets/condominios/aquarela-dos-poemas-extra-1.webp.asset.json";
+import aquarela_dos_poemas_x2 from "@/assets/condominios/aquarela-dos-poemas-extra-2.webp.asset.json";
+import aquarela_dos_poemas_x3 from "@/assets/condominios/aquarela-dos-poemas-extra-3.webp.asset.json";
+import aquarela_dos_poemas_x4 from "@/assets/condominios/aquarela-dos-poemas-extra-4.webp.asset.json";
+import aquarela_dos_poemas_x5 from "@/assets/condominios/aquarela-dos-poemas-extra-5.webp.asset.json";
+import aquarela_dos_poemas_x6 from "@/assets/condominios/aquarela-dos-poemas-extra-6.webp.asset.json";
+import aquarela_dos_poemas_x7 from "@/assets/condominios/aquarela-dos-poemas-extra-7.webp.asset.json";
+import aquarela_dos_poemas_x8 from "@/assets/condominios/aquarela-dos-poemas-extra-8.webp.asset.json";
+import aquarela_dos_poemas_x9 from "@/assets/condominios/aquarela-dos-poemas-extra-9.webp.asset.json";
+import alameda_das_cores_x1 from "@/assets/condominios/alameda-das-cores-extra-1.webp.asset.json";
+import alameda_das_cores_x2 from "@/assets/condominios/alameda-das-cores-extra-2.webp.asset.json";
+import alameda_das_cores_x3 from "@/assets/condominios/alameda-das-cores-extra-3.webp.asset.json";
+import alameda_das_cores_x4 from "@/assets/condominios/alameda-das-cores-extra-4.webp.asset.json";
+import alameda_das_cores_x5 from "@/assets/condominios/alameda-das-cores-extra-5.webp.asset.json";
+import alameda_das_cores_x6 from "@/assets/condominios/alameda-das-cores-extra-6.webp.asset.json";
+import alameda_das_cores_x7 from "@/assets/condominios/alameda-das-cores-extra-7.webp.asset.json";
+import alameda_das_cores_x8 from "@/assets/condominios/alameda-das-cores-extra-8.webp.asset.json";
+import alameda_das_cores_x9 from "@/assets/condominios/alameda-das-cores-extra-9.webp.asset.json";
+import portal_da_mata_x1 from "@/assets/condominios/portal-da-mata-extra-1.webp.asset.json";
+import portal_da_mata_x2 from "@/assets/condominios/portal-da-mata-extra-2.webp.asset.json";
+import portal_da_mata_x3 from "@/assets/condominios/portal-da-mata-extra-3.webp.asset.json";
+import portal_da_mata_x4 from "@/assets/condominios/portal-da-mata-extra-4.webp.asset.json";
+import portal_da_mata_x5 from "@/assets/condominios/portal-da-mata-extra-5.webp.asset.json";
+import portal_da_mata_x6 from "@/assets/condominios/portal-da-mata-extra-6.webp.asset.json";
+import portal_da_mata_x7 from "@/assets/condominios/portal-da-mata-extra-7.webp.asset.json";
+import portal_da_mata_x8 from "@/assets/condominios/portal-da-mata-extra-8.webp.asset.json";
+import portal_da_mata_x9 from "@/assets/condominios/portal-da-mata-extra-9.webp.asset.json";
+import mondrian_x1 from "@/assets/condominios/mondrian-extra-1.webp.asset.json";
+import mondrian_x2 from "@/assets/condominios/mondrian-extra-2.webp.asset.json";
+import mondrian_x3 from "@/assets/condominios/mondrian-extra-3.webp.asset.json";
+import mondrian_x4 from "@/assets/condominios/mondrian-extra-4.webp.asset.json";
+import mondrian_x5 from "@/assets/condominios/mondrian-extra-5.webp.asset.json";
+import mondrian_x6 from "@/assets/condominios/mondrian-extra-6.webp.asset.json";
+import mondrian_x7 from "@/assets/condominios/mondrian-extra-7.webp.asset.json";
+import mondrian_x8 from "@/assets/condominios/mondrian-extra-8.webp.asset.json";
+import mondrian_x9 from "@/assets/condominios/mondrian-extra-9.webp.asset.json";
+import aquarela_das_artes_x1 from "@/assets/condominios/aquarela-das-artes-extra-1.webp.asset.json";
+import aquarela_das_artes_x2 from "@/assets/condominios/aquarela-das-artes-extra-2.webp.asset.json";
+import aquarela_das_artes_x3 from "@/assets/condominios/aquarela-das-artes-extra-3.webp.asset.json";
+import aquarela_das_artes_x4 from "@/assets/condominios/aquarela-das-artes-extra-4.webp.asset.json";
+import aquarela_das_artes_x5 from "@/assets/condominios/aquarela-das-artes-extra-5.webp.asset.json";
+import aquarela_das_artes_x6 from "@/assets/condominios/aquarela-das-artes-extra-6.webp.asset.json";
+import aquarela_das_artes_x7 from "@/assets/condominios/aquarela-das-artes-extra-7.webp.asset.json";
+import aquarela_das_artes_x8 from "@/assets/condominios/aquarela-das-artes-extra-8.webp.asset.json";
+import aquarela_das_artes_x9 from "@/assets/condominios/aquarela-das-artes-extra-9.webp.asset.json";
+import aquarela_brasil_x1 from "@/assets/condominios/aquarela-brasil-extra-1.webp.asset.json";
+import aquarela_brasil_x2 from "@/assets/condominios/aquarela-brasil-extra-2.webp.asset.json";
+import aquarela_brasil_x3 from "@/assets/condominios/aquarela-brasil-extra-3.webp.asset.json";
+import aquarela_brasil_x4 from "@/assets/condominios/aquarela-brasil-extra-4.webp.asset.json";
+import aquarela_brasil_x5 from "@/assets/condominios/aquarela-brasil-extra-5.webp.asset.json";
+import aquarela_brasil_x6 from "@/assets/condominios/aquarela-brasil-extra-6.webp.asset.json";
+import aquarela_brasil_x7 from "@/assets/condominios/aquarela-brasil-extra-7.webp.asset.json";
+import aquarela_brasil_x8 from "@/assets/condominios/aquarela-brasil-extra-8.webp.asset.json";
+import aquarela_brasil_x9 from "@/assets/condominios/aquarela-brasil-extra-9.webp.asset.json";
+import platini_urban_park_x1 from "@/assets/condominios/platini-urban-park-extra-1.webp.asset.json";
+import platini_urban_park_x2 from "@/assets/condominios/platini-urban-park-extra-2.webp.asset.json";
+import platini_urban_park_x3 from "@/assets/condominios/platini-urban-park-extra-3.webp.asset.json";
+import oasis_da_amazonia_x1 from "@/assets/condominios/oasis-da-amazonia-extra-1.webp.asset.json";
+import oasis_da_amazonia_x2 from "@/assets/condominios/oasis-da-amazonia-extra-2.webp.asset.json";
+import oasis_da_amazonia_x3 from "@/assets/condominios/oasis-da-amazonia-extra-3.webp.asset.json";
+import oasis_da_amazonia_x4 from "@/assets/condominios/oasis-da-amazonia-extra-4.webp.asset.json";
+import oasis_da_amazonia_x5 from "@/assets/condominios/oasis-da-amazonia-extra-5.webp.asset.json";
+import oasis_da_amazonia_x6 from "@/assets/condominios/oasis-da-amazonia-extra-6.webp.asset.json";
+import oasis_da_amazonia_x7 from "@/assets/condominios/oasis-da-amazonia-extra-7.webp.asset.json";
+import oasis_da_amazonia_x8 from "@/assets/condominios/oasis-da-amazonia-extra-8.webp.asset.json";
+import oasis_da_amazonia_x9 from "@/assets/condominios/oasis-da-amazonia-extra-9.webp.asset.json";
+import tuim_residencial_x1 from "@/assets/condominios/tuim-residencial-extra-1.webp.asset.json";
+import tuim_residencial_x2 from "@/assets/condominios/tuim-residencial-extra-2.webp.asset.json";
+import tuim_residencial_x3 from "@/assets/condominios/tuim-residencial-extra-3.webp.asset.json";
+import tuim_residencial_x4 from "@/assets/condominios/tuim-residencial-extra-4.webp.asset.json";
+import tuim_residencial_x5 from "@/assets/condominios/tuim-residencial-extra-5.webp.asset.json";
+import tuim_residencial_x6 from "@/assets/condominios/tuim-residencial-extra-6.webp.asset.json";
+import tuim_residencial_x7 from "@/assets/condominios/tuim-residencial-extra-7.webp.asset.json";
+import tuim_residencial_x8 from "@/assets/condominios/tuim-residencial-extra-8.webp.asset.json";
+import tuim_residencial_x9 from "@/assets/condominios/tuim-residencial-extra-9.webp.asset.json";
+import premier_x1 from "@/assets/condominios/premier-extra-1.webp.asset.json";
+import premier_x2 from "@/assets/condominios/premier-extra-2.webp.asset.json";
+import premier_x3 from "@/assets/condominios/premier-extra-3.webp.asset.json";
+import premier_x4 from "@/assets/condominios/premier-extra-4.webp.asset.json";
+import premier_x5 from "@/assets/condominios/premier-extra-5.webp.asset.json";
+import l_oikos_bella_suica_x1 from "@/assets/lancamentos/oikos-bella-suica-extra-1.webp.asset.json";
+import l_oikos_bella_suica_x2 from "@/assets/lancamentos/oikos-bella-suica-extra-2.webp.asset.json";
+import l_oikos_bella_suica_x3 from "@/assets/lancamentos/oikos-bella-suica-extra-3.webp.asset.json";
+import l_oikos_bella_suica_x4 from "@/assets/lancamentos/oikos-bella-suica-extra-4.webp.asset.json";
+import l_oikos_bella_suica_x5 from "@/assets/lancamentos/oikos-bella-suica-extra-5.webp.asset.json";
+import l_oikos_bella_suica_x6 from "@/assets/lancamentos/oikos-bella-suica-extra-6.webp.asset.json";
+import l_oikos_bella_suica_x7 from "@/assets/lancamentos/oikos-bella-suica-extra-7.webp.asset.json";
+import l_oikos_bella_suica_x8 from "@/assets/lancamentos/oikos-bella-suica-extra-8.webp.asset.json";
+import l_oikos_bella_suica_x9 from "@/assets/lancamentos/oikos-bella-suica-extra-9.webp.asset.json";
+import l_raizes_x1 from "@/assets/lancamentos/raizes-extra-1.webp.asset.json";
+import l_van_gogh_x1 from "@/assets/lancamentos/van-gogh-extra-1.webp.asset.json";
+import l_van_gogh_x2 from "@/assets/lancamentos/van-gogh-extra-2.webp.asset.json";
+import l_van_gogh_x3 from "@/assets/lancamentos/van-gogh-extra-3.webp.asset.json";
+import l_van_gogh_x4 from "@/assets/lancamentos/van-gogh-extra-4.webp.asset.json";
+import l_van_gogh_x5 from "@/assets/lancamentos/van-gogh-extra-5.webp.asset.json";
+import l_van_gogh_x6 from "@/assets/lancamentos/van-gogh-extra-6.webp.asset.json";
+import l_van_gogh_x7 from "@/assets/lancamentos/van-gogh-extra-7.webp.asset.json";
+import l_van_gogh_x8 from "@/assets/lancamentos/van-gogh-extra-8.webp.asset.json";
+import l_van_gogh_x9 from "@/assets/lancamentos/van-gogh-extra-9.webp.asset.json";
+import l_parque_sinop_x1 from "@/assets/lancamentos/parque-sinop-extra-1.webp.asset.json";
+import l_parque_sinop_x2 from "@/assets/lancamentos/parque-sinop-extra-2.webp.asset.json";
+import l_parque_sinop_x3 from "@/assets/lancamentos/parque-sinop-extra-3.webp.asset.json";
+import l_maison_monet_x1 from "@/assets/lancamentos/maison-monet-extra-1.webp.asset.json";
+import l_maison_monet_x2 from "@/assets/lancamentos/maison-monet-extra-2.webp.asset.json";
+import l_maison_monet_x3 from "@/assets/lancamentos/maison-monet-extra-3.webp.asset.json";
+import l_maison_monet_x4 from "@/assets/lancamentos/maison-monet-extra-4.webp.asset.json";
+import l_maison_monet_x5 from "@/assets/lancamentos/maison-monet-extra-5.webp.asset.json";
+import l_maison_monet_x6 from "@/assets/lancamentos/maison-monet-extra-6.webp.asset.json";
+import l_maison_monet_x7 from "@/assets/lancamentos/maison-monet-extra-7.webp.asset.json";
+import l_maison_monet_x8 from "@/assets/lancamentos/maison-monet-extra-8.webp.asset.json";
+import l_maison_monet_x9 from "@/assets/lancamentos/maison-monet-extra-9.webp.asset.json";
+import l_duottori_x1 from "@/assets/lancamentos/duottori-residence-extra-1.webp.asset.json";
+import l_duottori_x2 from "@/assets/lancamentos/duottori-residence-extra-2.webp.asset.json";
 
 export const CONDOMINIOS_SINOP = [
-  { nome: "Carpe Diem", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [carpe_diem_1.url, carpe_diem_2.url, carpe_diem_3.url] },
-  { nome: "Aquarela da Mata", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [aquarela_da_mata_1.url, aquarela_da_mata_2.url, aquarela_da_mata_3.url] },
-  { nome: "Aquarela dos Poemas", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [aquarela_dos_poemas_1.url, aquarela_dos_poemas_2.url, aquarela_dos_poemas_3.url] },
-  { nome: "Alameda das Cores", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [alameda_das_cores_1.url, alameda_das_cores_2.url, alameda_das_cores_3.url] },
-  { nome: "Portal da Mata", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [portal_da_mata_1.url, portal_da_mata_2.url, portal_da_mata_3.url] },
-  { nome: "Mondrian", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [mondrian_1.url, mondrian_2.url, mondrian_3.url] },
-  { nome: "Aquarela das Artes", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [aquarela_das_artes_1.url, aquarela_das_artes_2.url, aquarela_das_artes_3.url] },
-  { nome: "Aquarela Brasil", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [aquarela_brasil_1.url, aquarela_brasil_2.url, aquarela_brasil_3.url] },
-  { nome: "Platini Urban Park", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [platini_urban_park_1.url, platini_urban_park_2.url, platini_urban_park_3.url] },
-  { nome: "Oásis da Amazônia", cidade: "Sinop", estado: "MT", local: "região de Sinop · MT", entregue: false, fotos: [oasis_da_amazonia_1.url, oasis_da_amazonia_2.url, oasis_da_amazonia_3.url] },
-  { nome: "Tuim Residencial", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [tuim_residencial_1.url, tuim_residencial_2.url, tuim_residencial_3.url] },
-  { nome: "Premier Aero Náutico Residencial", cidade: "Sinop", estado: "MT", local: "região de Sinop · MT", entregue: false, fotos: [premier_1.url, premier_2.url, premier_3.url] },
+  { nome: "Carpe Diem", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [carpe_diem_1.url, carpe_diem_2.url, carpe_diem_3.url], fotosExtras: [carpe_diem_x1.url, carpe_diem_x2.url, carpe_diem_x3.url, carpe_diem_x4.url, carpe_diem_x5.url, carpe_diem_x6.url, carpe_diem_x7.url, carpe_diem_x8.url, carpe_diem_x9.url] },
+  { nome: "Aquarela da Mata", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [aquarela_da_mata_1.url, aquarela_da_mata_2.url, aquarela_da_mata_3.url], fotosExtras: [aquarela_da_mata_x1.url, aquarela_da_mata_x2.url, aquarela_da_mata_x3.url, aquarela_da_mata_x4.url, aquarela_da_mata_x5.url, aquarela_da_mata_x6.url, aquarela_da_mata_x7.url, aquarela_da_mata_x8.url, aquarela_da_mata_x9.url] },
+  { nome: "Aquarela dos Poemas", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [aquarela_dos_poemas_1.url, aquarela_dos_poemas_2.url, aquarela_dos_poemas_3.url], fotosExtras: [aquarela_dos_poemas_x1.url, aquarela_dos_poemas_x2.url, aquarela_dos_poemas_x3.url, aquarela_dos_poemas_x4.url, aquarela_dos_poemas_x5.url, aquarela_dos_poemas_x6.url, aquarela_dos_poemas_x7.url, aquarela_dos_poemas_x8.url, aquarela_dos_poemas_x9.url] },
+  { nome: "Alameda das Cores", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [alameda_das_cores_1.url, alameda_das_cores_2.url, alameda_das_cores_3.url], fotosExtras: [alameda_das_cores_x1.url, alameda_das_cores_x2.url, alameda_das_cores_x3.url, alameda_das_cores_x4.url, alameda_das_cores_x5.url, alameda_das_cores_x6.url, alameda_das_cores_x7.url, alameda_das_cores_x8.url, alameda_das_cores_x9.url] },
+  { nome: "Portal da Mata", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [portal_da_mata_1.url, portal_da_mata_2.url, portal_da_mata_3.url], fotosExtras: [portal_da_mata_x1.url, portal_da_mata_x2.url, portal_da_mata_x3.url, portal_da_mata_x4.url, portal_da_mata_x5.url, portal_da_mata_x6.url, portal_da_mata_x7.url, portal_da_mata_x8.url, portal_da_mata_x9.url] },
+  { nome: "Mondrian", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [mondrian_1.url, mondrian_2.url, mondrian_3.url], fotosExtras: [mondrian_x1.url, mondrian_x2.url, mondrian_x3.url, mondrian_x4.url, mondrian_x5.url, mondrian_x6.url, mondrian_x7.url, mondrian_x8.url, mondrian_x9.url] },
+  { nome: "Aquarela das Artes", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [aquarela_das_artes_1.url, aquarela_das_artes_2.url, aquarela_das_artes_3.url], fotosExtras: [aquarela_das_artes_x1.url, aquarela_das_artes_x2.url, aquarela_das_artes_x3.url, aquarela_das_artes_x4.url, aquarela_das_artes_x5.url, aquarela_das_artes_x6.url, aquarela_das_artes_x7.url, aquarela_das_artes_x8.url, aquarela_das_artes_x9.url] },
+  { nome: "Aquarela Brasil", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [aquarela_brasil_1.url, aquarela_brasil_2.url, aquarela_brasil_3.url], fotosExtras: [aquarela_brasil_x1.url, aquarela_brasil_x2.url, aquarela_brasil_x3.url, aquarela_brasil_x4.url, aquarela_brasil_x5.url, aquarela_brasil_x6.url, aquarela_brasil_x7.url, aquarela_brasil_x8.url, aquarela_brasil_x9.url] },
+  { nome: "Platini Urban Park", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [platini_urban_park_1.url, platini_urban_park_2.url, platini_urban_park_3.url], fotosExtras: [platini_urban_park_x1.url, platini_urban_park_x2.url, platini_urban_park_x3.url] },
+  { nome: "Oásis da Amazônia", cidade: "Sinop", estado: "MT", local: "região de Sinop · MT", entregue: false, fotos: [oasis_da_amazonia_1.url, oasis_da_amazonia_2.url, oasis_da_amazonia_3.url], fotosExtras: [oasis_da_amazonia_x1.url, oasis_da_amazonia_x2.url, oasis_da_amazonia_x3.url, oasis_da_amazonia_x4.url, oasis_da_amazonia_x5.url, oasis_da_amazonia_x6.url, oasis_da_amazonia_x7.url, oasis_da_amazonia_x8.url, oasis_da_amazonia_x9.url] },
+  { nome: "Tuim Residencial", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [tuim_residencial_1.url, tuim_residencial_2.url, tuim_residencial_3.url], fotosExtras: [tuim_residencial_x1.url, tuim_residencial_x2.url, tuim_residencial_x3.url, tuim_residencial_x4.url, tuim_residencial_x5.url, tuim_residencial_x6.url, tuim_residencial_x7.url, tuim_residencial_x8.url, tuim_residencial_x9.url] },
+  { nome: "Premier Aero Náutico Residencial", cidade: "Sinop", estado: "MT", local: "região de Sinop · MT", entregue: false, fotos: [premier_1.url, premier_2.url, premier_3.url], fotosExtras: [premier_x1.url, premier_x2.url, premier_x3.url, premier_x4.url, premier_x5.url] },
 ] as const;
 
 export function contatoCondominio(nome: string): string {
@@ -75,16 +206,17 @@ export function contatoCondominio(nome: string): string {
 
 /** Vitrine informativa da aba Lançamentos; não substitui os imóveis marcados como lançamento no CRM. */
 export const LANCAMENTOS_SINOP = [
-  { nome: "Oikos Bella Suíça", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_oikos_bella_suica_1.url, l_oikos_bella_suica_2.url, l_oikos_bella_suica_3.url] },
-  { nome: "Raízes", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_raizes_1.url, l_raizes_2.url, l_raizes_3.url] },
-  { nome: "Edifício Van Gogh", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_van_gogh_1.url, l_van_gogh_2.url, l_van_gogh_3.url] },
-  { nome: "Parque Sinop", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_parque_sinop_1.url, l_parque_sinop_2.url, l_parque_sinop_3.url] },
-  { nome: "Maison Monet", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_maison_monet_1.url, l_maison_monet_2.url, l_maison_monet_3.url] },
-  { nome: "Duottori Residence", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [l_duottori_1.url, l_duottori_2.url, l_duottori_3.url] },
+  { nome: "Oikos Bella Suíça", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_oikos_bella_suica_1.url, l_oikos_bella_suica_2.url, l_oikos_bella_suica_3.url], fotosExtras: [l_oikos_bella_suica_x1.url, l_oikos_bella_suica_x2.url, l_oikos_bella_suica_x3.url, l_oikos_bella_suica_x4.url, l_oikos_bella_suica_x5.url, l_oikos_bella_suica_x6.url, l_oikos_bella_suica_x7.url, l_oikos_bella_suica_x8.url, l_oikos_bella_suica_x9.url] },
+  { nome: "Raízes", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_raizes_1.url, l_raizes_2.url, l_raizes_3.url], fotosExtras: [l_raizes_x1.url] },
+  { nome: "Edifício Van Gogh", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_van_gogh_1.url, l_van_gogh_2.url, l_van_gogh_3.url], fotosExtras: [l_van_gogh_x1.url, l_van_gogh_x2.url, l_van_gogh_x3.url, l_van_gogh_x4.url, l_van_gogh_x5.url, l_van_gogh_x6.url, l_van_gogh_x7.url, l_van_gogh_x8.url, l_van_gogh_x9.url] },
+  { nome: "Parque Sinop", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_parque_sinop_1.url, l_parque_sinop_2.url, l_parque_sinop_3.url], fotosExtras: [l_parque_sinop_x1.url, l_parque_sinop_x2.url, l_parque_sinop_x3.url] },
+  { nome: "Maison Monet", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_maison_monet_1.url, l_maison_monet_2.url, l_maison_monet_3.url], fotosExtras: [l_maison_monet_x1.url, l_maison_monet_x2.url, l_maison_monet_x3.url, l_maison_monet_x4.url, l_maison_monet_x5.url, l_maison_monet_x6.url, l_maison_monet_x7.url, l_maison_monet_x8.url, l_maison_monet_x9.url] },
+  { nome: "Duottori Residence", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [l_duottori_1.url, l_duottori_2.url, l_duottori_3.url], fotosExtras: [l_duottori_x1.url, l_duottori_x2.url] },
 ] as const;
 
 export function contatoLancamento(nome: string): string {
   return linkWhatsApp(`Olá! Vi a galeria do ${nome}, em Sinop, na página Lançamentos da HR Imóveis e gostaria de saber mais sobre esse empreendimento.`);
 }
 
-export type EmpreendimentoVitrine = { nome: string; local: string; entregue: boolean; fotos: readonly string[] };
+/** `fotos` são as 3 da página; `fotosExtras` só aparecem na foto ampliada, sinalizadas pelo "+" na terceira foto. */
+export type EmpreendimentoVitrine = { nome: string; local: string; entregue: boolean; fotos: readonly string[]; fotosExtras: readonly string[] };
