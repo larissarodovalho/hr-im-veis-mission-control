@@ -66,6 +66,7 @@ export default function AccountDetail() {
   const [parceiros, setParceiros] = useState<{ id: string; nome: string }[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [catOpen, setCatOpen] = useState(false);
+  const [agendaKey, setAgendaKey] = useState(0);
   const { isAdmin } = useRole();
 
   const load = async () => {
@@ -295,10 +296,10 @@ export default function AccountDetail() {
 
       <ContaFluxoAtendimento conta={acc} corretores={corretores} onChanged={load} />
 
-      <ContaAgendaQuickAdd contaId={acc.id} responsavelId={acc.responsavel_id} onCreated={load} />
+      <ContaAgendaQuickAdd contaId={acc.id} responsavelId={acc.responsavel_id} onCreated={() => { load(); setAgendaKey((k) => k + 1); }} />
 
       <Card className="p-5">
-        <ContaAgendamentosList contaId={acc.id} />
+        <ContaAgendamentosList contaId={acc.id} refreshKey={agendaKey} />
       </Card>
 
       <Card className="p-5">

@@ -12,6 +12,10 @@ import { CalendarClock, Calendar, Phone, MapPin, ExternalLink, Camera, Pencil, S
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
+import { SearchableSelect } from "@/components/SearchableSelect";
+import { useImoveisOpcoes, rotuloImovel } from "@/hooks/useImoveisOpcoes";
+import { contarVisitas, STATUS_VISITA } from "@/lib/visitasRelatorio";
+import { toCuiabaInputValue, fromCuiabaInputValue } from "@/lib/datetime";
 
 type Item = {
   id: string;
@@ -20,6 +24,7 @@ type Item = {
   status?: string | null;
   subtitle?: string | null;
   notes?: string | null;
+  imovelId?: string | null;
 };
 
 const META = {
@@ -35,18 +40,20 @@ const toLocalInput = (iso: string) => {
   return d.toISOString().slice(0, 16);
 };
 
-export default function ContaAgendamentosList({ contaId }: { contaId: string }) {
+export default function ContaAgendamentosList({ contaId, refreshKey = 0 }: { contaId: string; refreshKey?: number }) {
   const [items, setItems] = useState<Item[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<Item | null>(null);
-  const [form, setForm] = useState<{ when: string; notas: string; estagio: string }>({ when: "", notas: "", estagio: "agendada" });
+  const [form, setForm] = useState<{ when: string; notas: string; estagio: string; imovelId: string }>({ when: "", notas: "", estagio: "agendada", imovelId: "none" });
+  const [nomesImoveis, setNomesImoveis] = useState<Record<string, string>>({});
+  const imoveis = useImoveisOpcoes(editing?.kind === "visita");
   const [saving, setSaving] = useState(false);
 
   const load = async () => {
     const [{ data: reunioes }, { data: ligacoes }, { data: visitas }, { data: captacoes }] = await Promise.all([
       supabase.from("reunioes").select("id, agendada_para, duracao_min, tipo, local, link, status, notas").eq("conta_id", contaId),
       supabase.from("ligacoes").select("id, data, duracao_seg, resultado, notas").eq("conta_id", contaId),
-      supabase.from("visitas").select("id, data_visita, status, observacoes").eq("conta_id", contaId),
+      supabase.from("visitas").select("id, data_visita, status, observacoes, imovel_id").eq("conta_id", contaId),
       supabase.from("captacoes_imovel").select("id, data_agendada, estagio, observacoes").eq("conta_id", contaId).not("data_agendada", "is", null),
     ]);
 
@@ -74,6 +81,7 @@ export default function ContaAgendamentosList({ contaId }: { contaId: string }) 
         status: v.status,
         subtitle: null,
         notes: v.observacoes,
+        imovelId: v.imovel_id,
       })),
       ...((captacoes as any[]) ?? []).map((c) => ({
         id: c.id,
@@ -84,6 +92,12 @@ export default function ContaAgendamentosList({ contaId }: { contaId: string }) 
         notes: c.observacoes,
       })),
     ].sort((a, b) => new Date(b.when).getTime() - new Date(a.when).getTime());
+
+    const imovelIds = [...new Set(((visitas as any[]) ?? []).map((v) => v.imovel_id).filter(Boolean))];
+    if (imovelIds.length) {
+      const { data: ims } = await supabase.from("imoveis").select("id, codigo, titulo").in("id", imovelIds);
+      setNomesImoveis(Object.fromEntries((ims ?? []).map((i) => [i.id, rotuloImovel(i)])));
+    }
 
     setItems(all);
     setLoading(false);
@@ -100,14 +114,15 @@ export default function ContaAgendamentosList({ contaId }: { contaId: string }) 
       .subscribe();
     return () => { supabase.removeChannel(ch); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [contaId]);
+  }, [contaId, refreshKey]);
 
   const openEdit = (it: Item) => {
     setEditing(it);
     setForm({
-      when: toLocalInput(it.when),
+      when: it.kind === "visita" ? toCuiabaInputValue(it.when) : toLocalInput(it.when),
       notas: it.notes ?? "",
-      estagio: (it.status as string) ?? "agendada",
+      estagio: (it.status as string) ?? (it.kind === "visita" ? "Agendada" : "agendada"),
+      imovelId: it.imovelId ?? "none",
     });
   };
 
@@ -116,6 +131,29 @@ export default function ContaAgendamentosList({ contaId }: { contaId: string }) 
   const saveEdit = async () => {
     if (!editing) return;
     if (!form.when) return toast.error("Informe data e hora");
+    if (editing.kind === "visita") {
+      const quando = fromCuiabaInputValue(form.when);
+      if (!quando) return toast.error("Informe data e hora");
+      setSaving(true);
+      const { error } = await supabase
+        .from("visitas")
+        .update({
+          data_visita: quando,
+          observacoes: form.notas?.trim() || null,
+          status: form.estagio,
+          imovel_id: form.imovelId === "none" ? null : form.imovelId,
+        })
+        .eq("id", editing.id);
+      setSaving(false);
+      if (error) return toast.error(error.message);
+      toast.success("Visita atualizada");
+      supabase.functions.invoke("gcal-push", {
+        body: { entity_type: "visita", entity_id: editing.id, action: "update" },
+      }).catch(() => {});
+      closeEdit();
+      load();
+      return;
+    }
     setSaving(true);
     const whenISO = new Date(form.when).toISOString();
     const { error } = await supabase
@@ -135,11 +173,29 @@ export default function ContaAgendamentosList({ contaId }: { contaId: string }) 
     closeEdit();
   };
 
+  const visitas = contarVisitas(items.filter((i) => i.kind === "visita").map((i) => ({ imovel_id: i.imovelId ?? null, status: i.status ?? null })));
+  const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
+
   return (
     <div className="space-y-3">
       <h3 className="font-display text-lg font-semibold flex items-center gap-2">
         <CalendarClock className="h-5 w-5" /> Agendamentos
       </h3>
+
+      {visitas.visitas > 0 && (
+        <div className="flex flex-wrap gap-2 text-sm" data-testid="resumo-visitas">
+          <Badge variant="outline" className="bg-teal-500/15 text-teal-700 border-teal-500/30 font-normal">
+            <MapPin className="h-3.5 w-3.5 mr-1" /> {plural(visitas.imoveisVisitados.length, "imóvel visitado", "imóveis visitados")}
+          </Badge>
+          <Badge variant="outline" className="font-normal">{plural(visitas.imoveisMarcados.length, "imóvel com visita marcada", "imóveis com visita marcada")}</Badge>
+          <Badge variant="outline" className="font-normal">{plural(visitas.visitas, "visita", "visitas")} · {plural(visitas.realizadas, "realizada", "realizadas")}</Badge>
+          {visitas.semImovel > 0 && (
+            <Badge variant="outline" className="bg-amber-500/15 text-amber-700 border-amber-500/30 font-normal">
+              {plural(visitas.semImovel, "visita sem imóvel informado", "visitas sem imóvel informado")}
+            </Badge>
+          )}
+        </div>
+      )}
 
       {loading ? (
         <p className="text-sm text-muted-foreground">Carregando…</p>
@@ -166,7 +222,7 @@ export default function ContaAgendamentosList({ contaId }: { contaId: string }) 
                     {it.status && <Badge variant="secondary">{it.status}</Badge>}
                   </div>
                   <div className="flex items-center gap-1">
-                    {it.kind === "captacao" && (
+                    {(it.kind === "captacao" || it.kind === "visita") && (
                       <Button size="sm" variant="ghost" onClick={() => openEdit(it)}>
                         <Pencil className="h-3.5 w-3.5 mr-1" /> Editar
                       </Button>
@@ -176,6 +232,13 @@ export default function ContaAgendamentosList({ contaId }: { contaId: string }) 
                     </Button>
                   </div>
                 </div>
+                {it.kind === "visita" && (
+                  <p className="text-sm mt-1">
+                    {it.imovelId
+                      ? <span className="font-medium">{nomesImoveis[it.imovelId] ?? "Imóvel"}</span>
+                      : <span className="text-amber-700">Imóvel não informado — clique em Editar para vincular</span>}
+                  </p>
+                )}
                 {it.subtitle && <p className="text-xs text-muted-foreground mt-1">{it.subtitle}</p>}
                 {it.notes && <p className="text-sm mt-1 whitespace-pre-wrap">{it.notes}</p>}
               </li>
@@ -186,25 +249,51 @@ export default function ContaAgendamentosList({ contaId }: { contaId: string }) 
 
       <Dialog open={!!editing} onOpenChange={(o) => !o && closeEdit()}>
         <DialogContent>
-          <DialogHeader><DialogTitle>Editar captação</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>{editing?.kind === "visita" ? "Editar visita" : "Editar captação"}</DialogTitle></DialogHeader>
           <div className="space-y-3">
             <div>
               <Label>Data e hora</Label>
               <Input type="datetime-local" value={form.when} onChange={(e) => setForm({ ...form, when: e.target.value })} />
             </div>
-            <div>
-              <Label>Estágio</Label>
-              <Select value={form.estagio} onValueChange={(v) => setForm({ ...form, estagio: v })}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="novo">Novo</SelectItem>
-                  <SelectItem value="agendada">Agendada</SelectItem>
-                  <SelectItem value="em_andamento">Em andamento</SelectItem>
-                  <SelectItem value="concluido">Concluído</SelectItem>
-                  <SelectItem value="cancelada">Cancelada</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+            {editing?.kind === "visita" ? (
+              <>
+                <div>
+                  <Label>Imóvel visitado</Label>
+                  <SearchableSelect
+                    value={form.imovelId}
+                    onChange={(v) => setForm({ ...form, imovelId: v })}
+                    options={imoveis.data ?? []}
+                    placeholder="Buscar por código ou nome..."
+                    emptyLabel="Sem imóvel"
+                    loading={imoveis.isLoading}
+                  />
+                </div>
+                <div>
+                  <Label>Situação</Label>
+                  <Select value={form.estagio} onValueChange={(v) => setForm({ ...form, estagio: v })}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      {STATUS_VISITA.map((st) => <SelectItem key={st} value={st}>{st}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                  <p className="text-xs text-muted-foreground mt-1">Marque como Realizada para o imóvel contar como visitado.</p>
+                </div>
+              </>
+            ) : (
+              <div>
+                <Label>Estágio</Label>
+                <Select value={form.estagio} onValueChange={(v) => setForm({ ...form, estagio: v })}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="novo">Novo</SelectItem>
+                    <SelectItem value="agendada">Agendada</SelectItem>
+                    <SelectItem value="em_andamento">Em andamento</SelectItem>
+                    <SelectItem value="concluido">Concluído</SelectItem>
+                    <SelectItem value="cancelada">Cancelada</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
             <div>
               <Label>Observações</Label>
               <Textarea rows={3} value={form.notas} onChange={(e) => setForm({ ...form, notas: e.target.value })} />

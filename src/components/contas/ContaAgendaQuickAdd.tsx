@@ -9,6 +9,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { CalendarPlus, Phone, MapPin, Save, Camera, FileText } from "lucide-react";
 import { toast } from "sonner";
+import ImoveisMultiSelect from "@/components/imoveis/ImoveisMultiSelect";
+import { useImoveisOpcoes } from "@/hooks/useImoveisOpcoes";
 
 type Kind = "reuniao" | "ligacao" | "visita" | "captacao";
 
@@ -28,6 +30,7 @@ export default function ContaAgendaQuickAdd({ contaId, responsavelId, onCreated 
   const [open, setOpen] = useState<Kind | null>(null);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState<any>({});
+  const imoveis = useImoveisOpcoes(open === "visita");
 
   const openDialog = (kind: Kind) => {
     setForm({
@@ -37,6 +40,7 @@ export default function ContaAgendaQuickAdd({ contaId, responsavelId, onCreated 
       local: "",
       link: "",
       notas: "",
+      imoveis: [],
     });
     setOpen(kind);
   };
@@ -46,6 +50,8 @@ export default function ContaAgendaQuickAdd({ contaId, responsavelId, onCreated 
   const save = async () => {
     if (!open) return;
     if (!form.when) return toast.error("Informe data e hora");
+    const imoveisVisita: string[] = form.imoveis ?? [];
+    if (open === "visita" && !imoveisVisita.length) return toast.error("Selecione o imóvel que o cliente vai visitar");
     setSaving(true);
     const { data: { user } } = await supabase.auth.getUser();
     const uid = user?.id ?? null;
@@ -53,6 +59,7 @@ export default function ContaAgendaQuickAdd({ contaId, responsavelId, onCreated 
     const whenISO = new Date(form.when).toISOString();
     let error: any;
     let createdId: string | null = null;
+    let extraIds: string[] = [];
     let entityType: "reuniao" | "ligacao" | "visita" | "captacao" | null = null;
 
     if (open === "reuniao") {
@@ -82,15 +89,18 @@ export default function ContaAgendaQuickAdd({ contaId, responsavelId, onCreated 
       }).select("id").maybeSingle();
       error = res.error; createdId = res.data?.id ?? null; entityType = "ligacao";
     } else if (open === "visita") {
-      const res = await supabase.from("visitas").insert({
+      // Uma visita por imóvel, para o relatório saber quais e quantos imóveis o cliente visitou.
+      const res = await supabase.from("visitas").insert(imoveisVisita.map((imovel_id) => ({
         conta_id: contaId,
+        imovel_id,
         data_visita: whenISO,
         observacoes: form.notas?.trim() || null,
         status: "Agendada",
         created_by: uid,
         corretor_id: corretor,
-      } as any).select("id").maybeSingle();
-      error = res.error; createdId = res.data?.id ?? null; entityType = "visita";
+      })) as any).select("id");
+      const ids = (res.data ?? []).map((r: any) => r.id as string);
+      error = res.error; createdId = ids[0] ?? null; extraIds = ids.slice(1); entityType = "visita";
     } else if (open === "captacao") {
       // Procurar captação aberta para a conta
       const { data: existente } = await supabase
@@ -145,9 +155,11 @@ export default function ContaAgendaQuickAdd({ contaId, responsavelId, onCreated 
 
     // Sincroniza com Google Calendar (silencioso se falhar)
     if (createdId && entityType) {
-      supabase.functions.invoke("gcal-push", {
-        body: { entity_type: entityType, entity_id: createdId, action: "create" },
-      }).catch(() => {});
+      for (const entity_id of [createdId, ...extraIds]) {
+        supabase.functions.invoke("gcal-push", {
+          body: { entity_type: entityType, entity_id, action: "create" },
+        }).catch(() => {});
+      }
     }
 
     close();
@@ -226,6 +238,19 @@ export default function ContaAgendaQuickAdd({ contaId, responsavelId, onCreated 
                   <div><Label>Link</Label><Input value={form.link ?? ""} onChange={e => setForm({ ...form, link: e.target.value })} /></div>
                 </div>
               </>
+            )}
+
+            {open === "visita" && (
+              <div>
+                <Label>Imóveis da visita</Label>
+                <ImoveisMultiSelect
+                  value={form.imoveis ?? []}
+                  onChange={(ids) => setForm({ ...form, imoveis: ids })}
+                  options={imoveis.data ?? []}
+                  loading={imoveis.isLoading}
+                />
+                <p className="text-xs text-muted-foreground mt-1">Escolha todos os imóveis que o cliente vai visitar. Cada imóvel vira uma visita no histórico.</p>
+              </div>
             )}
 
             <div>
