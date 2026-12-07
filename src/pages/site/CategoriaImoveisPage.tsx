@@ -19,7 +19,7 @@ function abasDaCategoria(categoria: CategoriaSite) {
 const SECOES: Record<CategoriaSite, { titulo?: string; subtitulo: string; vazio: string }> = {
   casas: { subtitulo: "Casas e sobrados em Sinop.", vazio: "Nenhuma casa disponível com os filtros selecionados." },
   apartamentos: { subtitulo: "Apartamentos em Sinop.", vazio: "Nenhum apartamento publicado no momento." },
-  lotes: { subtitulo: "Lotes para construir ou investir.", vazio: "Os lotes disponíveis serão publicados aqui. Fale com a HR para saber o que temos hoje." },
+  lotes: { titulo: "terrenos", subtitulo: "Terrenos e lotes para construir ou investir.", vazio: "Os terrenos disponíveis serão publicados aqui. Fale com a HR para saber o que temos hoje." },
   oportunidades: { subtitulo: "Imóveis com condições especiais de negociação.", vazio: "Novas oportunidades serão publicadas aqui. Fale com a HR para receber as opções em primeira mão." },
   lancamentos: { titulo: "lançamentos", subtitulo: "Lançamentos imobiliários.", vazio: "Nenhum lançamento publicado no momento." },
   gi: { titulo: "gestão inteligente", subtitulo: "A forma mais precisa de vender um imóvel de alto padrão", vazio: "Os imóveis em Gestão Inteligente serão publicados aqui. Fale com a HR para saber o que temos hoje." },
