@@ -47,7 +47,7 @@ import l_van_gogh_3 from "@/assets/lancamentos/van-gogh-3.webp.asset.json";
 import l_parque_sinop_1 from "@/assets/lancamentos/parque-sinop-1.webp.asset.json";
 import l_parque_sinop_2 from "@/assets/lancamentos/parque-sinop-2.webp.asset.json";
 import l_parque_sinop_3 from "@/assets/lancamentos/parque-sinop-3.webp.asset.json";
-import l_maison_monet_1 from "@/assets/lancamentos/maison-monet-1.webp.asset.json";
+import l_maison_monet_1 from "@/assets/lancamentos/maison-monet-sem-cartaz.webp.asset.json";
 import l_maison_monet_2 from "@/assets/lancamentos/maison-monet-2.webp.asset.json";
 import l_maison_monet_3 from "@/assets/lancamentos/maison-monet-3.webp.asset.json";
 import l_duottori_1 from "@/assets/lancamentos/duottori-residence-1.webp.asset.json";
