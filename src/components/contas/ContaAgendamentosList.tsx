@@ -8,10 +8,11 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { CalendarClock, Calendar, Phone, MapPin, ExternalLink, Camera, Pencil, Save } from "lucide-react";
+import { CalendarClock, Calendar, Phone, MapPin, ExternalLink, Camera, Pencil, Save, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
+import { useRole } from "@/hooks/useRole";
 import { SearchableSelect } from "@/components/SearchableSelect";
 import { useImoveisOpcoes, rotuloImovel } from "@/hooks/useImoveisOpcoes";
 import { contarVisitas, STATUS_VISITA } from "@/lib/visitasRelatorio";
@@ -48,6 +49,8 @@ export default function ContaAgendamentosList({ contaId, refreshKey = 0 }: { con
   const [nomesImoveis, setNomesImoveis] = useState<Record<string, string>>({});
   const imoveis = useImoveisOpcoes(editing?.kind === "visita");
   const [saving, setSaving] = useState(false);
+  const { isAdmin, isGestor } = useRole();
+  const podeExcluirVisita = isAdmin || isGestor;
 
   const load = async () => {
     const [{ data: reunioes }, { data: ligacoes }, { data: visitas }, { data: captacoes }] = await Promise.all([
@@ -127,6 +130,18 @@ export default function ContaAgendamentosList({ contaId, refreshKey = 0 }: { con
   };
 
   const closeEdit = () => { setEditing(null); };
+
+  const excluirVisita = async (it: Item) => {
+    if (!window.confirm("Excluir esta visita? Ela sai do histórico do cliente, da agenda e dos relatórios. Esta ação não pode ser desfeita.")) return;
+    const { data, error } = await supabase.from("visitas").delete().eq("id", it.id).select("id");
+    if (error) return toast.error(error.message);
+    if (!data?.length) return toast.error("Você não tem permissão para excluir esta visita.");
+    toast.success("Visita excluída");
+    supabase.functions.invoke("gcal-push", {
+      body: { entity_type: "visita", entity_id: it.id, action: "delete" },
+    }).catch(() => {});
+    load();
+  };
 
   const saveEdit = async () => {
     if (!editing) return;
@@ -225,6 +240,11 @@ export default function ContaAgendamentosList({ contaId, refreshKey = 0 }: { con
                     {(it.kind === "captacao" || it.kind === "visita") && (
                       <Button size="sm" variant="ghost" onClick={() => openEdit(it)}>
                         <Pencil className="h-3.5 w-3.5 mr-1" /> Editar
+                      </Button>
+                    )}
+                    {it.kind === "visita" && podeExcluirVisita && (
+                      <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive" onClick={() => excluirVisita(it)}>
+                        <Trash2 className="h-3.5 w-3.5 mr-1" /> Excluir
                       </Button>
                     )}
                     <Button asChild size="sm" variant="ghost">
