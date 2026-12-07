@@ -17,7 +17,7 @@ describe("filtros de imóveis do site", () => {
     expect(FAIXAS_VALOR_SITE[1]).toMatchObject({ minimo: 1000000, maximo: 2000000 });
     expect(FAIXAS_VALOR_SITE.at(-1)).toMatchObject({ minimo: 19000000, maximo: 20000000 });
     const faixa = FAIXAS_VALOR_SITE[1];
-    expect(filtrarImoveisSite(itens, "", faixa.minimo, faixa.maximo).map(i => i.id)).toEqual(["b", "c"]);
+    expect(filtrarImoveisSite(itens, "", faixa!.minimo, faixa!.maximo).map(i => i.id)).toEqual(["b", "c"]);
   });
   it("seleciona o bairro sem depender de espaços e maiúsculas", () => {
     expect(filtrarImoveisSite(itens, " centro ", null, null).map(i => i.id)).toEqual(["a", "b", "d"]);

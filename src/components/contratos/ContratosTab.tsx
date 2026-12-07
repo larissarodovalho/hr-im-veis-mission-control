@@ -116,7 +116,7 @@ export default function ContratosTab() {
         if (!res.ok) throw new Error("Não foi possível baixar o PDF do servidor");
         blob = await res.blob();
       } else {
-        if (!c.conteudo_renderizado) return toast.error("Sem conteúdo para gerar PDF");
+        if (!c.conteudo_renderizado) { toast.error("Sem conteúdo para gerar PDF"); return; }
         blob = await generatePdfBlob("CONTRATO DE AUTORIZAÇÃO DE VENDA COM EXCLUSIVIDADE", c.conteudo_renderizado);
       }
       const objUrl = URL.createObjectURL(blob);
@@ -136,7 +136,7 @@ export default function ContratosTab() {
 
   const handleDelete = async (id: string) => {
     const { error } = await (supabase.from("contratos" as any) as any).delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Contrato excluído");
     load();
   };

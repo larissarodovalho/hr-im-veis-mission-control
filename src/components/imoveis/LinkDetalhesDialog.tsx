@@ -132,8 +132,8 @@ export default function LinkDetalhesDialog({
                 <div key={e.id} className="flex flex-wrap items-center justify-between gap-2 rounded-md border p-2">
                   <div className="text-xs">
                     {EVENTO_LABEL[e.tipo_evento] || e.tipo_evento}
-                    {typeof e.metadata?.motivo === "string" && (
-                      <span className="text-muted-foreground"> · {String(e.metadata.motivo)}</span>
+                    {typeof e.metadata?.["motivo"] === "string" && (
+                      <span className="text-muted-foreground"> · {String(e.metadata["motivo"])}</span>
                     )}
                   </div>
                   <div className="text-[10px] text-muted-foreground">

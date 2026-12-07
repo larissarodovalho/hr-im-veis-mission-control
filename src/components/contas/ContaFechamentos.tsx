@@ -78,7 +78,7 @@ export default function ContaFechamentos({ contaId }: { contaId: string }) {
       imovel_id: editing.imovel_id || null,
       observacoes: editing.observacoes?.toString().trim() || null,
     });
-    if (!parsed.success) return toast.error(parsed.error.issues[0]?.message ?? "Dados inválidos");
+    if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Dados inválidos"); return; }
 
     setSaving(true);
     const payload: any = {
@@ -96,7 +96,7 @@ export default function ContaFechamentos({ contaId }: { contaId: string }) {
       ({ error } = await supabase.from("conta_fechamentos" as any).insert(payload));
     }
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Fechamento salvo");
     setEditing(null);
     load();
@@ -105,7 +105,7 @@ export default function ContaFechamentos({ contaId }: { contaId: string }) {
   const excluir = async (id: string) => {
     if (!confirm("Excluir este fechamento?")) return;
     const { error } = await supabase.from("conta_fechamentos" as any).delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Excluído");
     setItems((prev) => prev.filter((i) => i.id !== id));
   };
@@ -207,7 +207,7 @@ export default function ContaFechamentos({ contaId }: { contaId: string }) {
                     <Calendar
                       mode="single"
                       selected={editing._date}
-                      onSelect={(d) => setEditing({ ...editing, _date: d ?? undefined })}
+                      onSelect={(d) => setEditing({ ...editing, _date: (d ?? undefined)! })}
                       initialFocus
                       locale={ptBR}
                       className={cn("p-3 pointer-events-auto")}

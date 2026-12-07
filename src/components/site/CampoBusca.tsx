@@ -1,5 +1,5 @@
 import { forwardRef, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import IconeLupa from "./IconeLupa";
 import { BUSCA_TAMANHO_MAXIMO } from "@/lib/siteBusca";
 

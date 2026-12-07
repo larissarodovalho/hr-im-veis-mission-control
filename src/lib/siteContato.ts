@@ -7,8 +7,8 @@ export async function enviarContatoDoSite(dados: DadosContato, pagina: string, s
     p_submission_id: submissionId,
     p_nome: dados.nome.trim(),
     p_telefone: dados.telefone.trim(),
-    p_email: dados.email?.trim() || null,
-    p_mensagem: dados.mensagem?.trim() || null,
+    p_email: (dados.email?.trim() || null) as unknown as string,
+    p_mensagem: (dados.mensagem?.trim() || null) as unknown as string,
     p_pagina: pagina,
   });
   if (error) throw new Error("Não foi possível enviar agora. Confira os dados e tente novamente em instantes.");

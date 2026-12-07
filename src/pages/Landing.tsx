@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { MessageSquare, Users, TrendingUp } from "lucide-react";
 import logoCompleta from "@/assets/brand/hr-imoveis-logo.png";

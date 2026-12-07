@@ -119,7 +119,7 @@ export async function assinarFotosCompartilhadas(
  */
 export function extractImovelPath(url: string): string | null {
   const m = url.match(/\/imoveis\/(.+?)(?:\?.*)?$/);
-  return m ? m[1] : null;
+  return m ? m[1]! : null;
 }
 
 /**

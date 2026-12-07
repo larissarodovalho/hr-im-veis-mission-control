@@ -2,7 +2,7 @@ import { useState, useMemo, useRef, useEffect } from "react";
 import { imagemOtimizada, srcSetOtimizado, IMG_CARD } from "@/lib/imagemOtimizada";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { MapPin, BedDouble, Bath, Car, Search, X, ArrowUpRight, Maximize2, Eye } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 
 function mapImovelFromDb(row: any) {
@@ -54,10 +54,10 @@ const terrenoImages = [terreno1, terreno2];
 
 function getImageForImovel(id: string, tipo: string): string {
   const numId = parseInt(id) || 0;
-  if (tipo === "Terreno") return terrenoImages[numId % terrenoImages.length];
+  if (tipo === "Terreno") return terrenoImages[numId % terrenoImages.length]!;
   if (tipo === "Cobertura") return cobertura1;
   if (tipo === "Sobrado") return sobrado1;
-  return casaImages[numId % casaImages.length];
+  return casaImages[numId % casaImages.length]!;
 }
 
 import { formatBRL } from "@/lib/format";
@@ -266,7 +266,7 @@ export default function ImoveisPage() {
                     placeholder="Buscar condomínio ou bairro"
                     value={busca}
                     onChange={(e) => setBusca(e.target.value)}
-                    className="w-full bg-transparent border-b border-white/[0.08] pl-10 pr-3 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-white/25 transition-all duration-300"
+                    className="w-full bg-transparent border-b border-white/[0.08] pl-10 pr-3 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-hidden focus:border-white/25 transition-all duration-300"
                   />
                 </div>
 
@@ -357,7 +357,7 @@ export default function ImoveisPage() {
                     placeholder="Buscar condomínio ou bairro"
                     value={busca}
                     onChange={(e) => setBusca(e.target.value)}
-                    className="w-full bg-white/[0.03] border border-white/[0.06] rounded-xl pl-10 pr-3 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-white/15 transition-all"
+                    className="w-full bg-white/[0.03] border border-white/[0.06] rounded-xl pl-10 pr-3 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-hidden focus:border-white/15 transition-all"
                   />
                 </div>
               </div>

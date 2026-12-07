@@ -98,7 +98,7 @@ export function useResponsaveisContas() {
           .map(([user_id, total]) => ({
             user_id,
             nome: nomes.get(user_id)?.nome ?? "Usuário removido",
-            email: nomes.get(user_id)?.email,
+            email: nomes.get(user_id)?.email ?? null,
             total,
           }))
           .sort((a, b) => a.nome.localeCompare(b.nome))

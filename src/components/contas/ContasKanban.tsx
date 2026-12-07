@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import {
   DndContext,
@@ -108,7 +108,7 @@ function ownerColor(id?: string | null) {
 function shortName(name: string) {
   const parts = name.trim().split(/\s+/);
   if (parts.length === 1) return parts[0];
-  return `${parts[0]} ${parts[parts.length - 1][0]}.`;
+  return `${parts[0]} ${parts[parts.length - 1]![0]}.`;
 }
 
 function ContaCard({
@@ -131,20 +131,20 @@ function ContaCard({
 }: {
   a: Account;
   total: number;
-  responsavelNome?: string | null;
-  criadorNome?: string | null;
-  owners?: { id: string; nome: string }[];
+  responsavelNome?: string | null | undefined;
+  criadorNome?: string | null | undefined;
+  owners?: { id: string; nome: string }[] | undefined;
   onMoveStage: (id: string, etapa: EtapaFunil) => void;
-  onChangeOwner?: (id: string, userId: string | null) => void;
-  onChangeTemperatura?: (id: string, temp: string | null) => void;
-  onChangeCategoria?: (id: string) => void;
-  onQualificar?: (id: string) => void;
-  opAtiva?: OpAtivaResumo;
-  ownerMap?: Record<string, string>;
-  lista?: "carteira" | "marketing";
-  lastContact?: string | null;
-  nextTask?: NextTaskResumo | null;
-  loteNome?: string;
+  onChangeOwner?: ((id: string, userId: string | null) => void) | undefined;
+  onChangeTemperatura?: ((id: string, temp: string | null) => void) | undefined;
+  onChangeCategoria?: ((id: string) => void) | undefined;
+  onQualificar?: ((id: string) => void) | undefined;
+  opAtiva?: OpAtivaResumo | undefined;
+  ownerMap?: Record<string, string> | undefined;
+  lista?: "carteira" | "marketing" | undefined;
+  lastContact?: string | null | undefined;
+  nextTask?: NextTaskResumo | null | undefined;
+  loteNome?: string | undefined;
 }) {
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id: a.id });
   const style: React.CSSProperties = {
@@ -396,7 +396,7 @@ function ContaCard({
               <p className="text-[10px] text-muted-foreground">
                 {estagioLabel(opAtiva.estagio)}
                 {opAtiva.valor_alvo ? ` · ${fmt(opAtiva.valor_alvo)}` : ""}
-                {opAtiva.corretor_id && ownerMap?.[opAtiva.corretor_id] ? ` · ${shortName(ownerMap[opAtiva.corretor_id])}` : ""}
+                {opAtiva.corretor_id && ownerMap?.[opAtiva.corretor_id] ? ` · ${shortName(ownerMap[opAtiva.corretor_id]!)}` : ""}
               </p>
             </>
           ) : qInfo ? (

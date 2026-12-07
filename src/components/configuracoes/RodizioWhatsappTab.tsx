@@ -61,7 +61,7 @@ export default function RodizioWhatsappTab() {
 
   const alternar = (c: Linha, participa: boolean) => {
     if (participa) {
-      if (c.chatwoot_agent_id == null) return toast.error("Informe o ID do agente no Chatwoot antes de incluir no rodízio.");
+      if (c.chatwoot_agent_id == null) { toast.error("Informe o ID do agente no Chatwoot antes de incluir no rodízio."); return; }
       salvar.mutate([{ user_id: c.user_id, patch: { participa_rodizio: true, ordem_rodizio: fila.length + 1 } }]);
     } else {
       salvar.mutate([
@@ -75,14 +75,14 @@ export default function RodizioWhatsappTab() {
     const destino = indice + direcao;
     if (destino < 0 || destino >= fila.length) return;
     const nova = [...fila];
-    [nova[indice], nova[destino]] = [nova[destino], nova[indice]];
+    [nova[indice], nova[destino]] = [nova[destino]!, nova[indice]!];
     salvar.mutate(renumerar(nova));
   };
 
   const salvarAgente = (c: Linha, valor: string) => {
     const limpo = valor.trim();
     const agente = limpo === "" ? null : Number(limpo);
-    if (agente !== null && (!Number.isInteger(agente) || agente <= 0)) return toast.error("O ID do agente deve ser um número.");
+    if (agente !== null && (!Number.isInteger(agente) || agente <= 0)) { toast.error("O ID do agente deve ser um número."); return; }
     if (agente === c.chatwoot_agent_id) return;
     if (agente === null && c.participa_rodizio) {
       salvar.mutate([

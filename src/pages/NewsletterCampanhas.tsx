@@ -84,13 +84,13 @@ export default function NewsletterCampanhas() {
     });
     setWorking(false);
     setAprovar(null);
-    if (error) return toast.error("Erro ao enviar: " + error.message);
+    if (error) { toast.error("Erro ao enviar: " + error.message); return; }
     toast.success(`Enviados: ${data?.enviados ?? 0} · Falhas: ${data?.falhas ?? 0} · Suprimidos: ${data?.suprimidos ?? 0}`);
     load();
   };
 
   const handleTeste = async () => {
-    if (!testeEmail.trim()) return toast.error("Informe o email");
+    if (!testeEmail.trim()) { toast.error("Informe o email"); return; }
     setTestando(true);
     try {
       const { error } = await supabase.functions.invoke("newsletter-send-test", {
@@ -260,7 +260,7 @@ function CampanhaDialog({
   }, [busca]);
 
   const add = (im: Imovel) => {
-    if (selecionados.length >= 6) return toast.error("Máximo 6 imóveis");
+    if (selecionados.length >= 6) { toast.error("Máximo 6 imóveis"); return; }
     if (selecionados.some((s) => s.id === im.id)) return;
     setSelecionados([...selecionados, im]);
     setBusca(""); setResultados([]);
@@ -268,7 +268,7 @@ function CampanhaDialog({
   const remove = (id: string) => setSelecionados(selecionados.filter((s) => s.id !== id));
 
   const salvar = async (enviarParaAprovacao: boolean) => {
-    if (!assunto.trim()) return toast.error("Informe o assunto");
+    if (!assunto.trim()) { toast.error("Informe o assunto"); return; }
     setSaving(true);
     const payload = {
       assunto: assunto.trim(),
@@ -280,13 +280,13 @@ function CampanhaDialog({
     let campanhaId = editing?.id;
     if (editing) {
       const { error } = await supabase.from("newsletter_campanhas").update(payload).eq("id", editing.id);
-      if (error) { setSaving(false); return toast.error(error.message); }
+      if (error) { setSaving(false); toast.error(error.message); return; }
     } else {
       const { data: { user } } = await supabase.auth.getUser();
       const { data, error } = await supabase.from("newsletter_campanhas")
-        .insert({ ...payload, criada_por: user?.id })
+        .insert({ ...payload, criada_por: user?.id! })
         .select("id").maybeSingle();
-      if (error) { setSaving(false); return toast.error(error.message); }
+      if (error) { setSaving(false); toast.error(error.message); return; }
       campanhaId = data?.id;
     }
     if (enviarParaAprovacao && campanhaId) {

@@ -1,0 +1,284 @@
+{
+ "customizations": [
+  {
+   "token": "--danger",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--gold",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--gold-dark",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--gold-light",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--gradient-hero",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--gradient-mono",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--gradient-primary",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--primary-glow",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--shadow-card",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--shadow-elegant",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--shadow-soft",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--site-bege",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--site-branco",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--site-faixa",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--site-legado",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--site-linha",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--site-marrom",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--site-marrom-escuro",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--site-menu",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--site-noite",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--site-texto",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--site-texto-claro",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--site-texto-suave",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--site-veu",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--success",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--surface",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--surface-raised",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--warning",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "font-sans",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "font-display",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "font-kanit",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "bg-gradient-primary",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "bg-gradient-mono",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "bg-gradient-gold",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "bg-gradient-hero",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "shadow-soft",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "shadow-card",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "shadow-elegant",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "shadow-gold",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "color site-* (8 utilities)",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "color success",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "color warning",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "color danger",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "color gold/gold-light/gold-dark",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "color surface/surface-raised",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "color sidebar-*",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "animate-accordion-down",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "animate-accordion-up",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "container (center, 2rem, 1400px)",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "@layer base (body, headings, heights)",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "@layer components (.stat-card, .section-title, .gold-*, .kanban-column, .site*)",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "scrollbar-hide",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "hr-card-safety",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "@keyframes hr-force-visible",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "HSL shadcn token values (:root and .dark)",
+   "source": "src/index.css + tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "@import Montserrat (Google Fonts)",
+   "source": "src/index.css",
+   "reappliedIn": "src/routes/__root.tsx"
+  }
+ ]
+}

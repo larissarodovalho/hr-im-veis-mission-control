@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import {
   abrirLink,
@@ -54,7 +54,7 @@ function Galeria({ fotos, onView }: { fotos: string[]; onView: () => void }) {
     if (fotos.length < 2) return;
     [(i + 1) % fotos.length, (i - 1 + fotos.length) % fotos.length].forEach((idx) => {
       const img = new Image();
-      img.src = fotos[idx];
+      img.src = fotos[idx]!;
     });
   }, [i, fotos]);
 
@@ -179,8 +179,8 @@ function ItemCard({
           itemId={item.item_id}
           titulo={item.titulo ?? "Imóvel"}
           telefone={telefone}
-          codigoReferencia={codigoReferencia}
-          bloqueado={bloqueado}
+          codigoReferencia={codigoReferencia!}
+          bloqueado={bloqueado!}
         />
       </div>
     </article>
@@ -299,7 +299,7 @@ export default function LinkImovelPublico() {
             item={item}
             token={token!}
             telefone={data.corretor?.telefone ?? null}
-            codigoReferencia={data.codigo_referencia}
+            codigoReferencia={data.codigo_referencia!}
             bloqueado={expirouAgora}
           />
         ))}

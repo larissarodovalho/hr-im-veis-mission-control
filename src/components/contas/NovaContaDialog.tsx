@@ -76,9 +76,9 @@ export default function NovaContaDialog({ open, onOpenChange, onCreated, default
   const bloqueantes = duplicates.filter(isStrongMatch);
 
   const submit = async () => {
-    if (!form.nome.trim()) return toast.error("Nome é obrigatório");
+    if (!form.nome.trim()) { toast.error("Nome é obrigatório"); return; }
     if (bloqueantes.length && !forceCreate) {
-      return toast.error("Contato já cadastrado. Confirme abaixo para prosseguir.");
+      { toast.error("Contato já cadastrado. Confirme abaixo para prosseguir."); return; }
     }
 
     setSaving(true);
@@ -105,7 +105,7 @@ export default function NovaContaDialog({ open, onOpenChange, onCreated, default
       responsavel_id: auth.user?.id,
     } as any).select("id").single();
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Conta criada");
     setForm({ nome: "", tipo: "PF", documento: "", email: "", telefone: "", endereco: "", ramo_atividade: "", temperatura: "", interesse: "", observacoes: "", parceiro_origem_id: "none", origem: "", data_entrada: "" });
     setDuplicates([]);

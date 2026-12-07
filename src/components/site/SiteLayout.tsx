@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation } from "@/lib/router-compat";
 import IconeLupa from "./IconeLupa";
 import ScrollToTop from "./ScrollToTop";
 import SiteLogo from "./SiteLogo";

@@ -76,7 +76,7 @@ export default function AcompanhamentoCarteira({ profiles }: { profiles: Record<
 
   const confirmarCancelamentoLote = async () => {
     if (!loteCancelar) return;
-    if (!motivoCancel.trim()) return toast.error("Informe o motivo do cancelamento.");
+    if (!motivoCancel.trim()) { toast.error("Informe o motivo do cancelamento."); return; }
     setCancelando(true);
     try {
       await cancelarLote(loteCancelar.lote_id, motivoCancel);
@@ -323,9 +323,9 @@ export default function AcompanhamentoCarteira({ profiles }: { profiles: Record<
 
       <LoteContatosDialog
         loteId={loteAberto?.lote_id ?? null}
-        loteNome={loteAberto?.lote_nome}
-        corretorId={loteAberto?.corretor_id}
-        corretorNome={loteAberto ? profiles[loteAberto.corretor_id] : null}
+        loteNome={loteAberto?.lote_nome!}
+        corretorId={loteAberto?.corretor_id!}
+        corretorNome={(loteAberto ? profiles[loteAberto.corretor_id] : null)!}
         onClose={() => setLoteAberto(null)}
       />
 

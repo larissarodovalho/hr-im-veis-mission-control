@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogTrigger } from "@/components/ui/dialog";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Plus, Pencil, Home } from "lucide-react";
@@ -55,8 +55,8 @@ export default function Visits() {
     e.preventDefault();
     const lead = form.lead_id !== "none" ? form.lead_id : null;
     const conta = form.conta_id !== "none" ? form.conta_id : null;
-    if (!lead && !conta) return toast.error("Selecione um lead ou uma conta");
-    if (!form.data_visita) return toast.error("Informe a data");
+    if (!lead && !conta) { toast.error("Selecione um lead ou uma conta"); return; }
+    if (!form.data_visita) { toast.error("Informe a data"); return; }
     const { error } = await supabase.from("visitas").insert({
       lead_id: lead,
       conta_id: conta,
@@ -65,7 +65,7 @@ export default function Visits() {
       observacoes: form.observacoes || null,
       created_by: user?.id, corretor_id: user?.id,
     } as any);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Visita registrada");
     setForm({ lead_id: "none", conta_id: "none", imovel_id: "none", data_visita: "", observacoes: "" });
     setOpen(false); load();
@@ -96,7 +96,7 @@ export default function Visits() {
       status: editForm.status,
       observacoes: editForm.observacoes || null,
     } as any).eq("id", editing.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Visita atualizada");
     setEditing(null);
     load();
@@ -104,7 +104,7 @@ export default function Visits() {
 
   const quickStatus = async (v: any, status: string) => {
     const { error } = await supabase.from("visitas").update({ status }).eq("id", v.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(`Status: ${status}`);
     load();
   };
@@ -113,7 +113,7 @@ export default function Visits() {
     if (!editing) return;
     if (!confirm("Excluir esta visita?")) return;
     const { error } = await supabase.from("visitas").delete().eq("id", editing.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Visita excluída");
     setEditing(null);
     load();

@@ -67,7 +67,7 @@ export default function CompartilharImovelDialog({
 
   const buscarContas = async (q: string) => {
     setBuscandoContas(true);
-    const { data } = await supabase.rpc("search_contas_min", { _q: q || null, _limit: 30 });
+    const { data } = await supabase.rpc("search_contas_min", { _q: (q || null) as unknown as string, _limit: 30 });
     setContas(((data ?? []) as any[]).map((r) => ({ id: r.id, nome: r.nome || "Sem nome" })));
     setBuscandoContas(false);
   };
@@ -95,7 +95,7 @@ export default function CompartilharImovelDialog({
         supabase
           .from("imovel_apresentacao_config")
           .select("exibir_valor_padrao, localizacao_padrao")
-          .eq("imovel_id", imoveis[0].id)
+          .eq("imovel_id", imoveis[0]!.id)
           .maybeSingle()
           .then(({ data }: any) => {
             if (!data) return;
@@ -316,7 +316,7 @@ export default function CompartilharImovelDialog({
             <CompartilharAcoes
               link={criado}
               titulo={titulo || alvo[0]?.titulo || "Imóvel"}
-              codigoImovel={alvo.length === 1 ? alvo[0]?.codigo : null}
+              codigoImovel={(alvo.length === 1 ? alvo[0]?.codigo : null)!}
               quantidade={alvo.length}
               onGerarNovo={() => setCriado(null)}
             />

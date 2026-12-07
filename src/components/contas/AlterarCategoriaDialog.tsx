@@ -38,9 +38,9 @@ export default function AlterarCategoriaDialog({ open, onOpenChange, contaNome, 
   }, [open, categoriaAtual]);
 
   const confirm = async () => {
-    if (!nova) return toast.error("Selecione a nova categoria");
-    if (nova === categoriaAtual) return toast.error("A conta já está nesta categoria");
-    if (!motivo.trim()) return toast.error("Informe o motivo da transferência");
+    if (!nova) { toast.error("Selecione a nova categoria"); return; }
+    if (nova === categoriaAtual) { toast.error("A conta já está nesta categoria"); return; }
+    if (!motivo.trim()) { toast.error("Informe o motivo da transferência"); return; }
     setSaving(true);
     try {
       await onConfirm({ nova: nova as CategoriaConta, motivo: motivo.trim(), reiniciar });

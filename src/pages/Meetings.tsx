@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
@@ -38,7 +38,7 @@ export default function Meetings() {
       return;
     }
 
-    const leadIds = [...new Set((meetings ?? []).map((m) => m.lead_id).filter(Boolean))];
+    const leadIds = [...new Set((meetings ?? []).map((m) => m.lead_id).filter((id): id is string => Boolean(id)))];
     const { data: meetingLeads } = leadIds.length
       ? await supabase.from("leads").select("id,nome,telefone,email").in("id", leadIds)
       : { data: [] };
@@ -67,7 +67,7 @@ export default function Meetings() {
 
   const add = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.agendada_para) return toast.error("Informe data");
+    if (!form.agendada_para) { toast.error("Informe data"); return; }
     const { data: created, error } = await supabase.from("reunioes").insert({
       titulo: form.titulo.trim() || form.notas.trim() || null,
       lead_id: form.lead_id === "none" ? null : form.lead_id,
@@ -75,9 +75,9 @@ export default function Meetings() {
       imovel_id: form.imovel_id === "none" ? null : form.imovel_id,
       agendada_para: new Date(form.agendada_para).toISOString(),
       local: form.local || null, link: form.link || null, notas: form.notas || null,
-      created_by: user?.id, corretor_id: user?.id,
+      created_by: user?.id!, corretor_id: user?.id!,
     }).select("id").single();
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     supabase.functions.invoke("gcal-push", {
       body: { entity_type: "reuniao", entity_id: created.id, action: "create" },
     }).catch(() => {});
@@ -120,7 +120,7 @@ export default function Meetings() {
       notas: editForm.notas || null,
       status: editForm.status,
     }).eq("id", editing.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     supabase.functions.invoke("gcal-push", {
       body: { entity_type: "reuniao", entity_id: editing.id, action: "update" },
     }).catch(() => {});
@@ -131,7 +131,7 @@ export default function Meetings() {
 
   const quickStatus = async (m: any, status: string) => {
     const { error } = await supabase.from("reunioes").update({ status }).eq("id", m.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(`Status: ${status}`);
     load();
   };
@@ -140,7 +140,7 @@ export default function Meetings() {
     if (!editing) return;
     if (!confirm("Excluir esta reunião?")) return;
     const { error } = await supabase.from("reunioes").delete().eq("id", editing.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Reunião excluída");
     setEditing(null);
     load();

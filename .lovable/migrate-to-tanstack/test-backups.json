@@ -1,0 +1,28 @@
+{
+  "files": [
+    "acompanhamentoPdf.test.ts",
+    "bairros.test.ts",
+    "chatwoot.test.ts",
+    "chatwootRodizioSql.test.ts",
+    "controleFotos.test.tsx",
+    "example.test.ts",
+    "fechamentosResponsaveis.test.ts",
+    "imagemOtimizada.test.ts",
+    "linksReport.test.ts",
+    "negociosFechados.test.ts",
+    "notificacoes.test.ts",
+    "numeroBr.test.ts",
+    "rodizioRelatorio.test.ts",
+    "setup.ts",
+    "siteBusca.test.ts",
+    "siteCategoriasConsulta.test.ts",
+    "siteContatoRodizio.test.ts",
+    "siteFiltros.test.ts",
+    "siteImoveis.test.ts",
+    "siteWhatsapp.test.ts",
+    "userStatus.test.ts",
+    "usuariosRelatorios.test.ts",
+    "vendaParcelas.test.ts",
+    "visitasRelatorio.test.ts"
+  ]
+}

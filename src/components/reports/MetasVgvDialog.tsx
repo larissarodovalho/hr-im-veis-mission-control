@@ -99,7 +99,7 @@ export default function MetasVgvDialog({ corretores, anoInicial }: { corretores:
     setSalvando(true);
     const { data: u } = await supabase.auth.getUser();
     const uid = u.user?.id;
-    const pessoais = linhas.filter((l) => l.tipo === "corretor").map((l) => ({ corretor_id: l.id!, ano, meta_vgv: l.valor, peso: l.peso, created_by: uid }));
+    const pessoais = linhas.filter((l) => l.tipo === "corretor").map((l) => ({ corretor_id: l.id!, ano, meta_vgv: l.valor, peso: l.peso, created_by: uid! }));
     const hrx = linhas.find((l) => l.tipo === "hrx")!;
     const vagasExist = linhas.filter((l) => l.tipo === "vaga" && !l.novo);
     const vagasNovas = linhas.filter((l) => l.tipo === "vaga" && l.novo).map((v) => ({ ano, rotulo: v.label, peso: v.peso, meta_vgv: v.valor }));
@@ -111,13 +111,13 @@ export default function MetasVgvDialog({ corretores, anoInicial }: { corretores:
       remCorr.length ? supabase.from("metas_vgv").delete().eq("ano", ano).in("corretor_id", remCorr) : Promise.resolve(ok),
       remVagas.length ? supabase.from("metas_vgv_vagas").delete().in("id", remVagas) : Promise.resolve(ok),
       vagasNovas.length ? supabase.from("metas_vgv_vagas").insert(vagasNovas) : Promise.resolve(ok),
-      supabase.from("metas_institucionais").upsert({ entidade: "hrx_producoes", ano, meta_vgv: hrx.valor, peso: hrx.peso, created_by: uid }, { onConflict: "entidade,ano" }),
+      supabase.from("metas_institucionais").upsert({ entidade: "hrx_producoes", ano, meta_vgv: hrx.valor, peso: hrx.peso, created_by: uid! }, { onConflict: "entidade,ano" }),
       supabase.from("metas_vgv_ano").upsert({ ano, meta_total: total }, { onConflict: "ano" }),
       ...vagasExist.map((v) => supabase.from("metas_vgv_vagas").update({ rotulo: v.label, peso: v.peso, meta_vgv: v.valor }).eq("id", v.id!)),
     ]);
     const error = res.find((r: any) => r.error)?.error;
     setSalvando(false);
-    if (error) return toast.error("Erro ao salvar metas: " + error.message);
+    if (error) { toast.error("Erro ao salvar metas: " + error.message); return; }
     toast.success("Metas salvas"); setOpen(false);
   };
 

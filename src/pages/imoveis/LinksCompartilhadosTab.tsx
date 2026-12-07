@@ -10,7 +10,7 @@ import {
   RefreshCw, Trash2, ListTree, ExternalLink, Smartphone, Repeat,
 } from "lucide-react";
 import { toast } from "sonner";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { fmtDateTime } from "@/lib/datetime";
 import { useAuth } from "@/contexts/AuthContext";
 import LinkMetricasDialog from "@/components/imoveis/LinkMetricasDialog";
@@ -240,9 +240,9 @@ export default function LinksCompartilhadosTab() {
   }, [filtrados, resumos]);
 
   const copiar = async (l: LinkCompartilhado) => {
-    if (estadoAtual(l) !== "ativo") return toast.error("Link não está mais ativo — gere um novo link");
+    if (estadoAtual(l) !== "ativo") { toast.error("Link não está mais ativo — gere um novo link"); return; }
     const ok = await copiarTexto(urlDoLink(l.token));
-    if (!ok) return toast.error("Não foi possível copiar o link");
+    if (!ok) { toast.error("Não foi possível copiar o link"); return; }
     registrarEventoInterno(l.id, "copia_link_interno");
     toast.success("Link copiado");
   };
@@ -499,9 +499,9 @@ export default function LinksCompartilhadosTab() {
         onOpenChange={(v) => { if (!v) setDetalhesDe(null); }}
         link={detalhesDe}
         titulo={detalhesDe ? tituloDe(detalhesDe) : ""}
-        conta={detalhesDe?.conta_id ? contas[detalhesDe.conta_id] : null}
-        oportunidade={detalhesDe?.oportunidade_id ? oportunidades[detalhesDe.oportunidade_id] : null}
-        corretor={detalhesDe ? profiles[detalhesDe.corretor_id] : null}
+        conta={(detalhesDe?.conta_id ? contas[detalhesDe.conta_id] : null)!}
+        oportunidade={(detalhesDe?.oportunidade_id ? oportunidades[detalhesDe.oportunidade_id] : null)!}
+        corretor={(detalhesDe ? profiles[detalhesDe.corretor_id] : null)!}
         conversao={detalhesDe ? conversaoDe(detalhesDe) : null}
       />
 
@@ -526,7 +526,7 @@ export default function LinksCompartilhadosTab() {
         onOpenChange={(v) => { if (!v) setRenovar(null); }}
         imoveis={(itens[renovar?.id ?? ""] || []).map((i) => ({ id: i.imovelId, titulo: i.titulo }))}
         contaId={renovar?.conta_id ?? null}
-        contaNome={renovar?.conta_id ? contas[renovar.conta_id] : null}
+        contaNome={(renovar?.conta_id ? contas[renovar.conta_id] : null)!}
         oportunidadeId={renovar?.oportunidade_id ?? null}
         substituiLinkId={renovar?.id ?? null}
         onCreated={load}

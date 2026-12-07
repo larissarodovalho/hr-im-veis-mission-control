@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
@@ -78,16 +78,16 @@ export default function Calls() {
 
   const add = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.data) return toast.error("Informe data");
+    if (!form.data) { toast.error("Informe data"); return; }
     const { error } = await supabase.from("ligacoes").insert({
       lead_id: form.lead_id === "none" ? null : form.lead_id,
       conta_id: form.conta_id === "none" ? null : form.conta_id,
       data: new Date(form.data).toISOString(),
       duracao_seg: Number(form.duracao_seg) || 0,
       resultado: form.resultado, notas: form.notas || null,
-      created_by: user?.id, corretor_id: user?.id,
+      created_by: user?.id!, corretor_id: user?.id!,
     });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Ligação registrada");
     setForm({ lead_id: "none", conta_id: "none", data: "", duracao_seg: 0, resultado: "atendeu", notas: "" });
     setOpen(false); load();
@@ -128,7 +128,7 @@ export default function Calls() {
         notas: editForm.notas || null,
       }).eq("id", editing.id));
     }
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Ligação atualizada");
     setEditing(null);
     load();
@@ -137,7 +137,7 @@ export default function Calls() {
   const quickResult = async (c: any, resultado: string) => {
     const table = c._source === "interacao" ? "interacoes" : "ligacoes";
     const { error } = await supabase.from(table).update({ resultado }).eq("id", c.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(`Resultado: ${resultado}`);
     load();
   };
@@ -147,7 +147,7 @@ export default function Calls() {
     if (!confirm("Excluir esta ligação?")) return;
     const table = editing._source === "interacao" ? "interacoes" : "ligacoes";
     const { error } = await supabase.from(table).delete().eq("id", editing.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Ligação excluída");
     setEditing(null);
     load();

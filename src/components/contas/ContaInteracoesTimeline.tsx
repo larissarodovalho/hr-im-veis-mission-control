@@ -70,10 +70,10 @@ export default function ContaInteracoesTimeline({ contaId }: { contaId: string }
   }, [contaId]);
 
   const registrar = async () => {
-    if (!descricao.trim()) return toast.error("Descreva a interação");
+    if (!descricao.trim()) { toast.error("Descreva a interação"); return; }
     setSaving(true);
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) { setSaving(false); return toast.error("Faça login novamente"); }
+    if (!user) { setSaving(false); toast.error("Faça login novamente"); return; }
     const { error } = await supabase.from("interacoes").insert({
       conta_id: contaId,
       tipo,
@@ -81,7 +81,7 @@ export default function ContaInteracoesTimeline({ contaId }: { contaId: string }
       created_by: user.id,
     });
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Interação registrada");
     setDescricao("");
     load();
@@ -124,17 +124,17 @@ export default function ContaInteracoesTimeline({ contaId }: { contaId: string }
         <ol className="relative border-l border-border ml-3 space-y-4">
           {items.map((it) => {
             const meta = tipoMeta(it.tipo);
-            const Icon = meta.icon;
+            const Icon = meta!.icon;
             const autor = it.created_by ? (authorMap[it.created_by] ?? "—") : "—";
             const canDelete = isAdmin;
             return (
               <li key={it.id} className="ml-4">
-                <span className={`absolute -left-3 flex h-6 w-6 items-center justify-center rounded-full border ${meta.color}`}>
+                <span className={`absolute -left-3 flex h-6 w-6 items-center justify-center rounded-full border ${meta!.color}`}>
                   <Icon className="h-3.5 w-3.5" />
                 </span>
                 <div className="flex items-start justify-between gap-3 flex-wrap">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <Badge variant="outline" className={meta.color}>{meta.label}</Badge>
+                    <Badge variant="outline" className={meta!.color}>{meta!.label}</Badge>
                     {it.pontualidade && PONTUALIDADE_INFO[it.pontualidade as Pontualidade] && (
                       <Badge variant="outline" className={"border " + TENTATIVA_TONE_CLASS[PONTUALIDADE_INFO[it.pontualidade as Pontualidade].tone]}>
                         {PONTUALIDADE_INFO[it.pontualidade as Pontualidade].emoji} {PONTUALIDADE_INFO[it.pontualidade as Pontualidade].label}

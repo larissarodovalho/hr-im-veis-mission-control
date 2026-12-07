@@ -30,14 +30,14 @@ function wallParts(dt: Date): WallParts {
     if (p.type !== "literal") map[p.type] = p.value;
   }
   // alguns ambientes retornam "24" para meia-noite com hourCycle h23
-  const hh = map.hour === "24" ? 0 : Number(map.hour);
+  const hh = map["hour"] === "24" ? 0 : Number(map["hour"]);
   return {
-    y: Number(map.year),
-    m: Number(map.month),
-    d: Number(map.day),
+    y: Number(map["year"]),
+    m: Number(map["month"]),
+    d: Number(map["day"]),
     hh,
-    mm: Number(map.minute),
-    ss: Number(map.second),
+    mm: Number(map["minute"]),
+    ss: Number(map["second"]),
   };
 }
 

@@ -1,12 +1,12 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 
 const SID_KEY = "hr_sid";
 
 function getSessionId(): string {
   try {
-    let sid = localStorage.getItem(SID_KEY);
+    let sid: string = localStorage.getItem(SID_KEY) ?? "";
     if (!sid) {
       sid =
         (crypto as any)?.randomUUID?.() ??

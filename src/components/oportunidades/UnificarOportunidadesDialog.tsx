@@ -123,9 +123,9 @@ export default function UnificarOportunidadesDialog({
             {grupos.map(([gid, rs]) => (
               <div key={gid} className="space-y-2">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <p className="text-sm font-semibold">{rs[0].cliente_nome}</p>
+                  <p className="text-sm font-semibold">{rs[0]!.cliente_nome}</p>
                   <Badge variant="outline" className="text-[10px]">{rs.length} oportunidades</Badge>
-                  <Badge variant="secondary" className="text-[10px]">{rs[0].grupo_tipo === "conta" ? "Conta" : "Lead"}</Badge>
+                  <Badge variant="secondary" className="text-[10px]">{rs[0]!.grupo_tipo === "conta" ? "Conta" : "Lead"}</Badge>
                 </div>
                 <div className="grid gap-2 md:grid-cols-2">
                   {rs.map((r) => {

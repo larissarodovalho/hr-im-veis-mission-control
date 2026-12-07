@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -259,18 +259,18 @@ export default function CaptacaoTab() {
       <DndContext sensors={sensors} onDragStart={onDragStart} onDragEnd={onDragEnd}>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
           {ESTAGIOS_CAPTACAO.map((est) => (
-            <Coluna key={est.id} estagio={est} count={byEstagio[est.id].length}>
-              {byEstagio[est.id].map((c) => (
+            <Coluna key={est.id} estagio={est} count={byEstagio[est.id]!.length}>
+              {byEstagio[est.id]!.map((c) => (
                 <CaptacaoCard
                   key={c.id}
                   c={c}
-                  conta={contas[c.conta_id]}
-                  responsavelNome={c.responsavel_id ? profiles[c.responsavel_id] : undefined}
-                  imovel={c.imovel_id ? imoveis[c.imovel_id] : undefined}
+                  conta={contas[c.conta_id]!}
+                  responsavelNome={(c.responsavel_id ? profiles[c.responsavel_id] : undefined)!}
+                  imovel={(c.imovel_id ? imoveis[c.imovel_id] : undefined)!}
                   onClick={() => setEditing(c)}
                 />
               ))}
-              {byEstagio[est.id].length === 0 && (
+              {byEstagio[est.id]!.length === 0 && (
                 <div className="text-[11px] text-muted-foreground text-center py-6">Vazio</div>
               )}
             </Coluna>
@@ -280,7 +280,7 @@ export default function CaptacaoTab() {
 
       <CaptacaoDialog
         captacao={editing}
-        conta={editing ? contas[editing.conta_id] : undefined}
+        conta={(editing ? contas[editing.conta_id] : undefined)!}
         imoveis={imoveisList}
         open={!!editing}
         onOpenChange={(v) => { if (!v) setEditing(null); }}

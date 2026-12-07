@@ -64,7 +64,7 @@ export default function NovoCorretorParceiroDialog({
   const vincular = async () => {
     if (vincSel === "none" || !initial?.id) return;
     const { error } = await supabase.from("contas").update({ parceiro_origem_id: initial.id }).eq("id", vincSel);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setVincSel("none");
     toast.success("Conta vinculada");
     loadContas();
@@ -72,13 +72,13 @@ export default function NovoCorretorParceiroDialog({
 
   const desvincular = async (contaId: string) => {
     const { error } = await supabase.from("contas").update({ parceiro_origem_id: null }).eq("id", contaId);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Vínculo removido");
     loadContas();
   };
 
   const handleSave = async () => {
-    if (!form.nome) return toast.error("Informe o nome");
+    if (!form.nome) { toast.error("Informe o nome"); return; }
     setSaving(true);
     const payload: any = {
       nome: form.nome, telefone: form.telefone || null, email: form.email || null,
@@ -96,7 +96,7 @@ export default function NovoCorretorParceiroDialog({
       ({ error } = await supabase.from("corretores_parceiros").insert(payload));
     }
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(initial?.id ? "Parceiro atualizado" : "Parceiro cadastrado");
     onOpenChange(false);
     onSaved();

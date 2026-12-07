@@ -1,4 +1,4 @@
-import { Navigate, useSearchParams } from "react-router-dom";
+import { Navigate, useSearchParams } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
 import { useTituloPagina } from "@/hooks/useTituloPagina";
 import CampoBusca from "@/components/site/CampoBusca";

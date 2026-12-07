@@ -58,7 +58,7 @@ export default function MigracaoLegadasPanel() {
     setRunning(true);
     const { data, error } = await supabase.rpc("migrar_contas_legadas_oportunidades");
     setRunning(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     const n = (data ?? []).length;
     toast.success(n ? `${n} oportunidade(s) criada(s) a partir das etapas legadas` : "Nada a migrar — já está tudo migrado");
     load();

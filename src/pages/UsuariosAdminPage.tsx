@@ -145,7 +145,7 @@ export default function UsuariosAdminPage() {
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();
     if (!form.nome.trim() || !form.email.trim() || form.password.length < 8) {
-      return toast.error("Preencha nome, email e senha (mín. 8 caracteres)");
+      { toast.error("Preencha nome, email e senha (mín. 8 caracteres)"); return; }
     }
     setBusy(true);
     try {
@@ -171,7 +171,7 @@ export default function UsuariosAdminPage() {
   }
 
   async function handleDelete(r: Row) {
-    if (r.user_id === user?.id) return toast.error("Você não pode remover a si mesmo");
+    if (r.user_id === user?.id) { toast.error("Você não pode remover a si mesmo"); return; }
     if (!confirm(`Remover ${r.nome ?? r.email}? Esta ação é permanente.`)) return;
     setBusy(true);
     try {
@@ -197,7 +197,7 @@ export default function UsuariosAdminPage() {
   }
 
   async function handleReset() {
-    if (!resetTarget || newPass.length < 8) return toast.error("Senha mín. 8 caracteres");
+    if (!resetTarget || newPass.length < 8) { toast.error("Senha mín. 8 caracteres"); return; }
     setBusy(true);
     try {
       await callAdmin({ action: "reset_password", user_id: resetTarget.user_id, password: newPass });
@@ -219,7 +219,7 @@ export default function UsuariosAdminPage() {
   async function handleEdit(e: React.FormEvent) {
     e.preventDefault();
     if (!editTarget) return;
-    if (!editForm.nome.trim() || !editForm.email.trim()) return toast.error("Nome e email obrigatórios");
+    if (!editForm.nome.trim() || !editForm.email.trim()) { toast.error("Nome e email obrigatórios"); return; }
     setBusy(true);
     try {
       await callAdmin({ action: "update_profile", user_id: editTarget.user_id, ...editForm });
@@ -337,7 +337,7 @@ export default function UsuariosAdminPage() {
                       value={r.nivel}
                       onValueChange={async (v) => {
                         const { error } = await supabase.from("profiles").update({ nivel: v } as any).eq("user_id", r.user_id);
-                        if (error) return toast.error(error.message);
+                        if (error) { toast.error(error.message); return; }
                         setRows((rs) => rs.map((x) => x.user_id === r.user_id ? { ...x, nivel: v as any } : x));
                       }}
                       disabled={busy}
@@ -412,7 +412,7 @@ export default function UsuariosAdminPage() {
                           value={r.nivel}
                           onValueChange={async (v) => {
                             const { error } = await supabase.from("profiles").update({ nivel: v } as any).eq("user_id", r.user_id);
-                            if (error) return toast.error(error.message);
+                            if (error) { toast.error(error.message); return; }
                             setRows((rs) => rs.map((x) => x.user_id === r.user_id ? { ...x, nivel: v as any } : x));
                           }}
                           disabled={busy}

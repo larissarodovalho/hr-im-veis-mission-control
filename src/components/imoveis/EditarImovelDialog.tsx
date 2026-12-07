@@ -49,7 +49,7 @@ const s = (v: any) => (v == null ? "" : String(v));
 function extractStoragePath(url: string): string | null {
   // public URL: .../storage/v1/object/public/imoveis/<path>
   const m = url.match(/\/imoveis\/(.+)$/);
-  return m ? m[1] : null;
+  return m ? m[1]! : null;
 }
 
 export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved }: Props) {
@@ -183,9 +183,9 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
 
   const submit = async () => {
     if (!imovel?.id) return;
-    if (!form.titulo.trim()) return toast.error("Título é obrigatório");
+    if (!form.titulo.trim()) { toast.error("Título é obrigatório"); return; }
     if ([form.area_total, form.area_construida, form.area_util].some((a) => a.trim() !== "" && parseNumeroBr(a) === null)) {
-      return toast.error("Confira a metragem: use o formato 1.718,30");
+      { toast.error("Confira a metragem: use o formato 1.718,30"); return; }
     }
     setSaving(true);
     try {
@@ -489,7 +489,7 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
                         setFotosExistentes((prev) => {
                           const next = [...prev];
                           const [moved] = next.splice(from, 1);
-                          next.splice(to, 0, moved);
+                          next.splice(to, 0, moved!);
                           return next;
                         });
                       }}

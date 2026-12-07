@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { useAuth } from "@/contexts/AuthContext";
@@ -28,9 +28,9 @@ export default function Auth() {
     setLoading(true);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setLoading(false);
-    if (error) return toast.error(error.code === "user_banned" || error.message.toLowerCase().includes("banned")
+    if (error) { toast.error(error.code === "user_banned" || error.message.toLowerCase().includes("banned")
       ? "Seu acesso ao CRM foi desativado. Entre em contato com um administrador."
-      : error.message);
+      : error.message); return; }
     navigate("/crm");
   };
 

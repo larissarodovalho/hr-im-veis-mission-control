@@ -77,7 +77,7 @@ export default function InteracaoAdminActions({ interacao, onChanged, pontualida
 
   const salvar = async () => {
     const novoIso = fromCuiabaInputValue(quando);
-    if (!novoIso) return toast.error("Data/hora inválida");
+    if (!novoIso) { toast.error("Data/hora inválida"); return; }
     setSaving(true);
     const patch: {
       tipo: string;
@@ -97,7 +97,7 @@ export default function InteracaoAdminActions({ interacao, onChanged, pontualida
     }
     const { error } = await supabase.from("interacoes").update(patch).eq("id", interacao.id);
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Interação atualizada");
     setEditOpen(false);
     onChanged();
@@ -105,7 +105,7 @@ export default function InteracaoAdminActions({ interacao, onChanged, pontualida
 
   const excluir = async () => {
     const { error } = await supabase.from("interacoes").delete().eq("id", interacao.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Interação excluída");
     setDelOpen(false);
     onChanged();

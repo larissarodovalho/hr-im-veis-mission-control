@@ -148,7 +148,7 @@ function ReportsInner() {
     const out: Record<string, MetaVgvCorretor> = {};
     const hrx: MetaInstitucionalVgv = { ano, meta: Number(institucional?.meta_vgv) || 0, mensal: Array(12).fill(0), vendas: 0 };
     stats.forEach((s) => { out[s.user_id] = { ano, meta: 0, mensal: Array(12).fill(0), vendas: 0 }; });
-    (metas ?? []).forEach((m: any) => { if (out[m.corretor_id]) out[m.corretor_id].meta = Number(m.meta_vgv) || 0; });
+    (metas ?? []).forEach((m: any) => { if (out[m.corretor_id]) out[m.corretor_id]!.meta = Number(m.meta_vgv) || 0; });
     (vendas ?? []).forEach((v: any) => {
       if (!v.data_venda) return;
       const dia = String(v.data_venda).length <= 10 ? String(v.data_venda) : dayKeyCRM(v.data_venda);
@@ -156,8 +156,8 @@ function ReportsInner() {
       const mesVenda = Number(dia.slice(5, 7)) - 1;
       const valor = Number(v.valor_venda) || 0;
       const o = out[v.corretor_vendedor_id];
-      if (o) { o.mensal[mesVenda] += valor; o.vendas += 1; }
-      if (v.origem_negocio === "base_hrx") { hrx.mensal[mesVenda] += valor; hrx.vendas += 1; }
+      if (o) { o.mensal[mesVenda]! += valor; o.vendas += 1; }
+      if (v.origem_negocio === "base_hrx") { hrx.mensal[mesVenda]! += valor; hrx.vendas += 1; }
     });
     return { metasVgv: out, metaHrx: hrx };
   };
@@ -184,11 +184,11 @@ function ReportsInner() {
 
   const gerarPdf = async (todos: boolean) => {
     const alvo = todos ? statsCorretores : statsVisiveis;
-    if (!alvo.length) return toast.error("Nenhum corretor para o relatório.");
+    if (!alvo.length) { toast.error("Nenhum corretor para o relatório."); return; }
     setGerandoPdf(true);
     try {
       const { metasVgv, metaHrx } = await carregarMetasVgv();
-      await gerarPdfPerformance({ corretores: alvo, periodo: label, lista, metasVgv, metaHrx: todos ? metaHrx : undefined });
+      await gerarPdfPerformance({ corretores: alvo, periodo: label, lista, metasVgv, metaHrx: (todos ? metaHrx : undefined)! });
       toast.success("PDF gerado");
     }
     catch (e: any) { toast.error("Erro ao gerar PDF: " + (e?.message ?? e)); }
@@ -200,7 +200,7 @@ function ReportsInner() {
 
   const exportLeads = async () => {
     const { data, error } = await supabase.from("leads").select("*").gte("created_at", inicioISO).lte("created_at", fimISO);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     const csv = Papa.unparse(safeRows((data ?? []) as Record<string, unknown>[]));
     const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);

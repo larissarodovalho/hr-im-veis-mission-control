@@ -1,4 +1,5 @@
-import { Navigate } from "react-router-dom";
+import type { JSX } from "react";
+import { Navigate } from "@/lib/router-compat";
 import { useAuth } from "@/contexts/AuthContext";
 import { hasActiveProfile } from "@/lib/userStatus";
 

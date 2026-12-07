@@ -350,14 +350,14 @@ export async function gerarPdfAcompanhamento({ dados, dadosDiarios, contas, peri
       doc.setTextColor(255, 255, 255);
       let x = MARGIN + 2;
       headers.forEach((header, index) => {
-        doc.text(doc.splitTextToSize(header, widths[index] - 4)[0], x, y + 5.1);
-        x += widths[index];
+        doc.text(doc.splitTextToSize(header, widths[index]! - 4)[0], x, y + 5.1);
+        x += widths[index]!;
       });
       y += headerH;
     };
     desenharHeader();
     rows.forEach((row, rowIndex) => {
-      const cells = row.map((cell, index) => doc.splitTextToSize(String(cell ?? "—"), widths[index] - 4) as string[]);
+      const cells = row.map((cell, index) => doc.splitTextToSize(String(cell ?? "—"), widths[index]! - 4) as string[]);
       const rowH = Math.max(8, Math.max(...cells.map((cell) => cell.length)) * 3.5 + 3);
       if (y + rowH > PAGE_H - 18) {
         novaPagina();
@@ -375,7 +375,7 @@ export async function gerarPdfAcompanhamento({ dados, dadosDiarios, contas, peri
       let x = MARGIN + 2;
       cells.forEach((cell, index) => {
         doc.text(cell, x, y + 4.5, { lineHeightFactor: 1.25 });
-        x += widths[index];
+        x += widths[index]!;
       });
       y += rowH;
     });
@@ -564,8 +564,8 @@ export async function gerarPdfContasSelecionadas({ contas, periodo, filtroOrigen
     const larguras = [38, 31, 34, 27, 17, 21, 22, 25, 54];
     let x = margin + 2;
     titulos.forEach((titulo, index) => {
-      doc.text(doc.splitTextToSize(titulo, larguras[index] - 4)[0], x, y + 5.7);
-      x += larguras[index];
+      doc.text(doc.splitTextToSize(titulo, larguras[index]! - 4)[0], x, y + 5.7);
+      x += larguras[index]!;
     });
     y += 9;
     return larguras;
@@ -610,7 +610,7 @@ export async function gerarPdfContasSelecionadas({ contas, periodo, filtroOrigen
       fmtDate(conta.ultima_interacao),
       [conta.observacao, conta.divergencias_responsabilidade ? `Divergência: ${conta.divergencias_responsabilidade}` : null].filter(Boolean).join(" · ") || "—",
     ];
-    const celulas = valores.map((valor, index) => doc.splitTextToSize(valor, larguras[index] - 4) as string[]);
+    const celulas = valores.map((valor, index) => doc.splitTextToSize(valor, larguras[index]! - 4) as string[]);
     const rowH = Math.max(9, Math.max(...celulas.map((celula) => celula.length)) * 3.7 + 3);
     if (y + rowH > pageH - 18) {
       novaPagina();
@@ -628,7 +628,7 @@ export async function gerarPdfContasSelecionadas({ contas, periodo, filtroOrigen
     let x = margin + 2;
     celulas.forEach((celula, index) => {
       doc.text(celula, x, y + 5, { lineHeightFactor: 1.25 });
-      x += larguras[index];
+      x += larguras[index]!;
     });
     y += rowH;
   });

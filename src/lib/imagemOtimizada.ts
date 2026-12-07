@@ -6,6 +6,8 @@ const RENDER_MARK = "/storage/v1/render/image/public/";
 
 export interface OpcoesImagem {
   width?: number;
+  /** Só para recortes de tamanho fixo (prévia de link); listas e galerias informam só a largura. */
+  height?: number;
   quality?: number;
   resize?: "cover" | "contain" | "fill";
 }
@@ -27,9 +29,10 @@ export function imagemOtimizada(
   if (url.includes(RENDER_MARK)) return url;
 
   const [base, query] = url.split("?");
-  const alvo = base.replace(PUBLIC_MARK, RENDER_MARK);
+  const alvo = base!.replace(PUBLIC_MARK, RENDER_MARK);
   const params = new URLSearchParams(query || "");
   if (opts.width) params.set("width", String(opts.width));
+  if (opts.height) params.set("height", String(opts.height));
   if (opts.quality) params.set("quality", String(opts.quality));
   // Sem "contain", o servidor mantém a altura original e corta as laterais
   // quando só a largura é informada; a foto deve chegar inteira.

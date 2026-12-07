@@ -72,19 +72,19 @@ export function calcularPerformance(p: {
     if (cd.tom === "atrasada") atrasada++; else programado++;
   });
   const acum: Record<string, number> = {};
-  for (let i = FLUXO.length - 1; i >= 0; i--) acum[FLUXO[i]] = (by[FLUXO[i]] ?? 0) + (acum[FLUXO[i + 1]] ?? 0);
+  for (let i = FLUXO.length - 1; i >= 0; i--) acum[FLUXO[i]!] = (by[FLUXO[i]!] ?? 0) + (acum[FLUXO[i + 1]!] ?? 0);
   const porEtapa = ETAPAS_PDF.map((id) => {
     const i = FLUXO.indexOf(id);
-    const conv = i >= 0 && i < FLUXO.length - 1 && acum[id] > 0 ? (acum[FLUXO[i + 1]] / acum[id]) * 100 : null;
+    const conv = i >= 0 && i < FLUXO.length - 1 && acum[id]! > 0 ? (acum[FLUXO[i + 1]!]! / acum[id]!) * 100 : null;
     return { id, label: etapaLabel(id), qtd: by[id] ?? 0, conversao: conv };
   });
   const ganhas = p.opsEncerradas.filter((o) => o.corretor_id === p.userId && o.estagio === "ganha").length;
   const perdidas = p.opsEncerradas.filter((o) => o.corretor_id === p.userId && o.estagio === "perdida").length;
-  const semRetorno = by.sem_retorno ?? 0, cancelados = by.contato_cancelado ?? 0;
+  const semRetorno = by["sem_retorno"] ?? 0, cancelados = by["contato_cancelado"] ?? 0;
   return {
     user_id: p.userId, nome: p.nome, total: base.length,
     emAndamento: base.length - semRetorno - cancelados, semRetorno, cancelados,
-    estabelecidos: by.contato_estabelecido ?? 0, programado, atrasada, porEtapa,
+    estabelecidos: by["contato_estabelecido"] ?? 0, programado, atrasada, porEtapa,
     oportunidades: p.opsGeradas.filter((o) => o.corretor_id === p.userId).length,
     ganhas, perdidas, taxaGanho: ganhas + perdidas ? (ganhas / (ganhas + perdidas)) * 100 : null,
     leads: p.leads.filter((l) => l.corretor_id === p.userId).length, temLeads: p.temLeads,
@@ -185,14 +185,14 @@ export async function gerarPdfPerformance({ corretores, periodo, lista, metasVgv
       }
       doc.setFontSize(9); doc.setFont("helvetica", "bold"); doc.setTextColor(90);
       const cols = [M, M + 30, M + 75, M + 120];
-      doc.text("Mês", cols[0], y); doc.text("VGV do mês", cols[1], y); doc.text("Acumulado", cols[2], y); doc.text("Ritmo esperado", cols[3], y);
+      doc.text("Mês", cols[0]!, y); doc.text("VGV do mês", cols[1]!, y); doc.text("Acumulado", cols[2]!, y); doc.text("Ritmo esperado", cols[3]!, y);
       y += 2; doc.line(M, y, W - M, y); y += 5;
       doc.setFont("helvetica", "normal"); doc.setTextColor(20);
       let acc = 0;
       MESES.forEach((m, i) => {
-        acc += mv.mensal[i];
-        doc.text(m, cols[0], y); doc.text(brl(mv.mensal[i]), cols[1], y); doc.text(brl(acc), cols[2], y);
-        doc.text(mv.meta > 0 ? brl((mv.meta / 12) * (i + 1)) : "—", cols[3], y);
+        acc += mv.mensal[i]!;
+        doc.text(m, cols[0]!, y); doc.text(brl(mv.mensal[i]!), cols[1]!, y); doc.text(brl(acc), cols[2]!, y);
+        doc.text(mv.meta > 0 ? brl((mv.meta / 12) * (i + 1)) : "—", cols[3]!, y);
         y += 6;
       });
       y += 4; doc.setFontSize(8); doc.setTextColor(110);
@@ -238,14 +238,14 @@ export async function gerarPdfPerformance({ corretores, periodo, lista, metasVgv
     }
     doc.setFontSize(9); doc.setFont("helvetica", "bold"); doc.setTextColor(90);
     const cols = [M, M + 30, M + 75, M + 120];
-    doc.text("Mês", cols[0], y); doc.text("VGV do mês", cols[1], y); doc.text("Acumulado", cols[2], y); doc.text("Ritmo esperado", cols[3], y);
+    doc.text("Mês", cols[0]!, y); doc.text("VGV do mês", cols[1]!, y); doc.text("Acumulado", cols[2]!, y); doc.text("Ritmo esperado", cols[3]!, y);
     y += 2; doc.line(M, y, W - M, y); y += 5;
     doc.setFont("helvetica", "normal"); doc.setTextColor(20);
     let acc = 0;
     MESES.forEach((m, i) => {
-      acc += metaHrx.mensal[i];
-      doc.text(m, cols[0], y); doc.text(brl(metaHrx.mensal[i]), cols[1], y); doc.text(brl(acc), cols[2], y);
-      doc.text(metaHrx.meta > 0 ? brl((metaHrx.meta / 12) * (i + 1)) : "—", cols[3], y);
+      acc += metaHrx.mensal[i]!;
+      doc.text(m, cols[0]!, y); doc.text(brl(metaHrx.mensal[i]!), cols[1]!, y); doc.text(brl(acc), cols[2]!, y);
+      doc.text(metaHrx.meta > 0 ? brl((metaHrx.meta / 12) * (i + 1)) : "—", cols[3]!, y);
       y += 6;
     });
     y += 4; doc.setFontSize(8); doc.setTextColor(110);
@@ -257,6 +257,6 @@ export async function gerarPdfPerformance({ corretores, periodo, lista, metasVgv
     doc.setPage(i); doc.setFontSize(8); doc.setTextColor(130);
     doc.text(`HR Imóveis · Performance · Página ${i} de ${n}`, W / 2, doc.internal.pageSize.getHeight() - 8, { align: "center" });
   }
-  const nome = corretores.length === 1 ? corretores[0].nome.toLowerCase().replace(/\s+/g, "-") : "todos";
+  const nome = corretores.length === 1 ? corretores[0]!.nome.toLowerCase().replace(/\s+/g, "-") : "todos";
   doc.save(`performance-${nome}-${periodo.replace(/\//g, "-")}.pdf`);
 }

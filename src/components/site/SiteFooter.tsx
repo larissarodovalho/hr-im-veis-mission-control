@@ -1,4 +1,4 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink } from "@/lib/router-compat";
 import { SITE_CONTATOS, SITE_MENU } from "@/lib/siteConfig";
 import SiteLogo from "./SiteLogo";
 

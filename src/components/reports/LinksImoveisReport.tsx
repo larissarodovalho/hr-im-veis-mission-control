@@ -87,7 +87,7 @@ export default function LinksImoveisReport() {
   const grupos = ((dados[comparacao] as LinksPerfGrupo[] | undefined) ?? []).map((g) => {
     if (comparacao !== "por_corretor") return g;
     const candidatos = corretores.filter((c) => c.id === g.chave || c.nome_original === g.chave);
-    return candidatos.length === 1 ? { ...g, chave: candidatos[0].nome } : g;
+    return candidatos.length === 1 ? { ...g, chave: candidatos[0]!.nome } : g;
   });
 
   const kpiCards = useMemo(() => {
@@ -118,7 +118,7 @@ export default function LinksImoveisReport() {
   }, [k]);
 
   const exportar = () => {
-    if (!grupos.length) return toast.error("Nada para exportar");
+    if (!grupos.length) { toast.error("Nada para exportar"); return; }
     const csv = Papa.unparse(safeRows(
       grupos.map((g) => ({
         Grupo: g.chave,

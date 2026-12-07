@@ -66,18 +66,18 @@ export default function ContaFluxoAtendimento({ conta, corretores, onChanged }: 
     const patch: Record<string, any> = { etapa_funil: nova, ...extra };
     // Saindo do cancelamento: limpa os campos de cancelamento
     if (etapa === "contato_cancelado" && nova !== "contato_cancelado") {
-      patch.motivo_cancelamento = null;
-      patch.cancelado_em = null;
-      patch.cancelado_por = null;
+      patch["motivo_cancelamento"] = null;
+      patch["cancelado_em"] = null;
+      patch["cancelado_por"] = null;
     }
     // Entrando em Contato estabelecido: inicia a qualificação (pendente),
     // exceto se já houver oportunidade ativa vinculada
     if (nova === "contato_estabelecido" && conta.qualificacao_status !== "oportunidade_ativa") {
-      patch.qualificacao_status = "pendente";
+      patch["qualificacao_status"] = "pendente";
     }
     const { error } = await supabase.from("contas").update(patch as any).eq("id", conta.id);
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(msg ?? `Movida para ${etapaLabel(nova)}`);
     onChanged();
     // Fluxo integrado: ao chegar em Contato estabelecido, abrir a qualificação
@@ -117,7 +117,7 @@ export default function ContaFluxoAtendimento({ conta, corretores, onChanged }: 
   const salvarContato2 = async () => {
     const tipo = form.tipo || "audio";
     const resultado = form.resultado;
-    if (!resultado) return toast.error("Selecione o resultado");
+    if (!resultado) { toast.error("Selecione o resultado"); return; }
     setSaving(true);
     await registrar(tipo === "audio" ? "audio" : "ligacao",
       `2º contato (${tipo === "audio" ? "áudio" : "ligação"}). Resultado: ${RESULTADOS_CONTATO.find(r => r.id === resultado)?.label}.${form.obs ? ` Obs: ${form.obs}` : ""}`,
@@ -143,7 +143,7 @@ export default function ContaFluxoAtendimento({ conta, corretores, onChanged }: 
   };
 
   const salvarRetorno = async () => {
-    if (!form.prazo) return toast.error("Informe a próxima data de contato");
+    if (!form.prazo) { toast.error("Informe a próxima data de contato"); return; }
     setSaving(true);
     const prazoIso = new Date(form.prazo).toISOString();
     const { error } = await supabase.from("tarefas").insert({
@@ -156,7 +156,7 @@ export default function ContaFluxoAtendimento({ conta, corretores, onChanged }: 
       responsavel_id: conta.responsavel_id ?? userId,
       created_by: userId,
     } as any);
-    if (error) { setSaving(false); return toast.error(error.message); }
+    if (error) { setSaving(false); toast.error(error.message); return; }
     await registrar("nota",
       `Tarefa de retorno criada para ${format(new Date(prazoIso), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}.${form.obs ? ` Obs: ${form.obs}` : ""}`,
       { proxima_acao: "Retorno agendado", agendado_para: prazoIso });
@@ -167,11 +167,11 @@ export default function ContaFluxoAtendimento({ conta, corretores, onChanged }: 
   };
 
   const salvarDestino = async () => {
-    if (!form.destino) return toast.error("Selecione o destino comercial");
+    if (!form.destino) { toast.error("Selecione o destino comercial"); return; }
     const label = destinoLabel(form.destino);
     setSaving(true);
     const { error } = await supabase.from("contas").update({ destino_comercial: form.destino } as any).eq("id", conta.id);
-    if (error) { setSaving(false); return toast.error(error.message); }
+    if (error) { setSaving(false); toast.error(error.message); return; }
     await registrar("nota", `Destino comercial definido: ${label}.`, { resultado: "destino_comercial" });
     setSaving(false);
     setDlg(null);

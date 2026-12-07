@@ -35,7 +35,7 @@ export default function ParceirosTab() {
     const ct = vinculos[p.id] || 0;
     if (!confirm(`Excluir parceiro "${p.nome}"?${ct ? ` ${ct} conta(s) ficarão sem vínculo.` : ""}`)) return;
     const { error } = await supabase.from("corretores_parceiros").delete().eq("id", p.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Parceiro excluído");
     load();
   };

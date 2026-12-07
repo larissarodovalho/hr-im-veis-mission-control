@@ -87,11 +87,11 @@ export default function GanhaDialog({
 
   const confirmar = async () => {
     const contaId = oportunidade.conta_id || (oportunidade.cliente_tipo === "conta" ? oportunidade.cliente_id : null);
-    if (!contaId) return toast.error("Vincule uma conta à oportunidade antes de fechar");
-    if (!form.imovel_id || form.imovel_id === "none") return toast.error("Selecione o imóvel negociado");
-    if (!form.valor_final) return toast.error("Informe o valor final");
-    if (!form.corretor_id || form.corretor_id === "none") return toast.error("Selecione o corretor responsável");
-    if (!form.data_fechamento) return toast.error("Informe a data do fechamento");
+    if (!contaId) { toast.error("Vincule uma conta à oportunidade antes de fechar"); return; }
+    if (!form.imovel_id || form.imovel_id === "none") { toast.error("Selecione o imóvel negociado"); return; }
+    if (!form.valor_final) { toast.error("Informe o valor final"); return; }
+    if (!form.corretor_id || form.corretor_id === "none") { toast.error("Selecione o corretor responsável"); return; }
+    if (!form.data_fechamento) { toast.error("Informe a data do fechamento"); return; }
     setSaving(true);
 
     const { error } = await supabase.from("oportunidades").update({
@@ -105,7 +105,7 @@ export default function GanhaDialog({
       encerrada_em: new Date().toISOString(),
       encerrada_por: user?.id,
     } as any).eq("id", oportunidade.id);
-    if (error) { setSaving(false); return toast.error(error.message); }
+    if (error) { setSaving(false); toast.error(error.message); return; }
 
     // Registro no fluxo de fechamento existente (sem sistema paralelo)
     const obsParts = [`Fechamento da oportunidade "${oportunidade.titulo}".`];

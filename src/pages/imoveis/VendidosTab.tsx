@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -119,7 +119,7 @@ export default function VendidosTab() {
   const onDelete = async (v: any) => {
     if (!confirm(`Excluir venda de "${v.cliente_nome}"?`)) return;
     const { error } = await supabase.from("vendas").delete().eq("id", v.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Venda excluída");
     load();
   };
@@ -211,7 +211,7 @@ export default function VendidosTab() {
           color="border-l-orange-500"
         >
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={sparkData(atual, "sum").map((d, i, arr) => ({ value: arr[i].value / Math.max(1, (atual.length / arr.length)) }))}>
+            <LineChart data={sparkData(atual, "sum").map((d, i, arr) => ({ value: arr[i]!.value / Math.max(1, (atual.length / arr.length)) }))}>
               <Line type="monotone" dataKey="value" stroke="#f59e0b" strokeWidth={2} dot={false} />
             </LineChart>
           </ResponsiveContainer>
@@ -307,7 +307,7 @@ export default function VendidosTab() {
         onOpenChange={(v) => { if (!v) setViewing(null); }}
         imovel={viewing}
         corretorNome={viewing ? profiles[viewing.corretor_id]?.nome : undefined}
-        proprietarioNome={viewing ? contas[viewing.proprietario_id] : undefined}
+        proprietarioNome={(viewing ? contas[viewing.proprietario_id] : undefined)!}
       />
     </div>
   );

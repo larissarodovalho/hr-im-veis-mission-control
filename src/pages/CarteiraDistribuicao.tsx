@@ -89,7 +89,7 @@ export default function CarteiraDistribuicao() {
   };
 
   useEffect(() => { if (can) recarregarElegiveis(); /* eslint-disable-next-line */ }, [can]);
-  useEffect(() => { if (lotes.length && !loteDestino) setLoteDestino(lotes[0].id); }, [lotes, loteDestino]);
+  useEffect(() => { if (lotes.length && !loteDestino) setLoteDestino(lotes[0]!.id); }, [lotes, loteDestino]);
 
   const itensPorLote = useMemo(() => {
     const m = new Map<string, typeof itens>();
@@ -114,15 +114,15 @@ export default function CarteiraDistribuicao() {
   const iniciarSelecao = async () => {
     if (!user) return;
     const validos = lotesCfg.filter((l) => l.corretor_id);
-    if (validos.length < 1) return toast.error("Selecione pelo menos um corretor.");
+    if (validos.length < 1) { toast.error("Selecione pelo menos um corretor."); return; }
     if (new Set(validos.map((l) => l.corretor_id)).size !== validos.length)
-      return toast.error("Os corretores devem ser diferentes entre si.");
+      { toast.error("Os corretores devem ser diferentes entre si."); return; }
     if (validos.some((l) => !l.quantidade || l.quantidade < 1))
-      return toast.error("Informe a quantidade de contas de cada corretor.");
+      { toast.error("Informe a quantidade de contas de cada corretor."); return; }
     if (modo !== "manual" && totalDefinido > totalElegiveis)
-      return toast.error(
+      { toast.error(
         `Foram encontradas ${totalElegiveis} contas elegíveis, mas são necessárias ${totalDefinido} para esta distribuição.`
-      );
+      ); return; }
 
     setProcessando(true);
     try {
@@ -211,9 +211,9 @@ export default function CarteiraDistribuicao() {
 
   const salvarEdicaoLote = async () => {
     if (!loteEditando) return;
-    if (!editCorretor) return toast.error("Selecione um corretor.");
-    if (editQuantidade < 1) return toast.error("A quantidade deve ser maior que zero.");
-    if (editPrazo < 1) return toast.error("O prazo deve ser maior que zero.");
+    if (!editCorretor) { toast.error("Selecione um corretor."); return; }
+    if (editQuantidade < 1) { toast.error("A quantidade deve ser maior que zero."); return; }
+    if (editPrazo < 1) { toast.error("O prazo deve ser maior que zero."); return; }
     setProcessando(true);
     try {
       const r: any = await editarLote(

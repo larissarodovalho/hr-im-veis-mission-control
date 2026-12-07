@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { imagemOtimizada, IMG_CARD } from "@/lib/imagemOtimizada";
 import { linhaAreas, localImovel, precoImovel, type ImovelSite } from "@/lib/siteImoveis";
 

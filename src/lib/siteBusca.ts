@@ -45,7 +45,7 @@ export function normalizarBusca(texto: string | null | undefined): string {
 /** "hr-0128", "HR 128" ou "0128" viram "HR-0128"; qualquer outro texto não é código. */
 export function codigoDaBusca(texto: string): string | null {
   const m = texto.trim().match(/^hr[-\s]?(\d{1,4})$/i) ?? texto.trim().match(/^(\d{4})$/);
-  return m ? `HR-${m[1].padStart(4, "0")}` : null;
+  return m ? `HR-${m[1]!.padStart(4, "0")}` : null;
 }
 
 const PALAVRAS_IGNORADAS = new Set([
@@ -89,9 +89,9 @@ export function interpretarBuscaLocal(texto: string): FiltrosBusca {
 
   const valor = /(ate|abaixo de|menos de|maximo de|acima de|a partir de|mais de|minimo de)\s*(?:r\$\s*)?(\d[\d.,]*)\s*(mil|milhao|milhoes|mi)?\b/g;
   for (const m of original.matchAll(valor)) {
-    const reais = valorEmReais(m[2].replace(/[.,]$/, ""), m[3] === "mi" ? "milhao" : m[3]);
+    const reais = valorEmReais(m[2]!.replace(/[.,]$/, ""), m[3] === "mi" ? "milhao" : m[3]);
     if (reais === null) continue;
-    if (/^(ate|abaixo|menos|maximo)/.test(m[1])) filtros.valorMax = reais;
+    if (/^(ate|abaixo|menos|maximo)/.test(m[1]!)) filtros.valorMax = reais;
     else filtros.valorMin = reais;
   }
 
@@ -199,9 +199,10 @@ function filtrosValidos(dados: unknown): FiltrosBusca | null {
 /** Interpreta o texto com IA; se ela não responder, usa a leitura simples. */
 export async function interpretarBusca(texto: string): Promise<FiltrosBusca> {
   try {
-    const { data, error } = await supabase.functions.invoke("site-busca", { body: { q: texto } });
-    if (error) throw error;
-    const filtros = filtrosValidos((data as { filtros?: unknown } | null)?.filtros);
+    // Carregado sob demanda: a interpretação com IA roda no servidor do próprio site.
+    const { interpretarBuscaSite } = await import("@/lib/siteBusca.functions");
+    const data = await interpretarBuscaSite({ data: { q: texto } });
+    const filtros = filtrosValidos(data.filtros);
     if (filtros) return filtros;
   } catch (erro) {
     console.warn("Busca inteligente indisponível; usando a leitura simples.", erro);

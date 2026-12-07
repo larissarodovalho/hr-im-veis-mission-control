@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { useAuth } from "@/contexts/AuthContext";
@@ -34,8 +34,8 @@ export default function AuthPage() {
     e.preventDefault();
     const ev = emailSchema.safeParse(email);
     const pv = passwordSchema.safeParse(password);
-    if (!ev.success) return toast.error(ev.error.errors[0].message);
-    if (!pv.success) return toast.error(pv.error.errors[0].message);
+    if (!ev.success) { toast.error(ev.error.errors[0]!.message); return; }
+    if (!pv.success) { toast.error(pv.error.errors[0]!.message); return; }
     setBusy(true);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);

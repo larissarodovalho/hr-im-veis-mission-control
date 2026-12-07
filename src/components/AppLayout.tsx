@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "@/lib/router-compat";
 import {
   LayoutDashboard,
   Users as UsersIcon,
@@ -98,7 +98,7 @@ export default function AppLayout() {
           <NavLink
             key={to}
             to={to}
-            end={end}
+            end={end!}
             onClick={onNavigate}
             className={({ isActive }) =>
               cn(

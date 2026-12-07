@@ -142,7 +142,7 @@ export default function ImovelHistoricoDrawer({ open, onOpenChange, imovel }: Pr
 
   const verDocumento = async (path: string) => {
     const { data, error } = await supabase.storage.from("propostas").createSignedUrl(path, 60 * 60);
-    if (error || !data?.signedUrl) return toast.error("Erro ao abrir o documento");
+    if (error || !data?.signedUrl) { toast.error("Erro ao abrir o documento"); return; }
     window.open(data.signedUrl, "_blank");
   };
 

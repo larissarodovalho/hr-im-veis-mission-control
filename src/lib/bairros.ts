@@ -6,7 +6,7 @@ const ABREVIACOES: Record<string, string> = { "cond.": "Condomínio", "ed.": "Ed
 export function limparBairro(texto: string | null | undefined): string {
   const limpo = String(texto ?? "").replace(/\s+/g, " ").replace(/^[\s,;]+|[\s,;]+$/g, "");
   const [primeira, ...resto] = limpo.split(" ");
-  const expandida = ABREVIACOES[primeira?.toLocaleLowerCase("pt-BR")];
+  const expandida = ABREVIACOES[primeira?.toLocaleLowerCase("pt-BR")!];
   return expandida && resto.length ? [expandida, ...resto].join(" ") : limpo;
 }
 
@@ -32,5 +32,5 @@ export function padronizarBairro(texto: string | null | undefined, existentes: s
   if (igual) return limparBairro(igual);
   if (semPrefixo(c) !== c) return limpo;
   const candidatos = [...new Set(existentes.filter((e) => semPrefixo(chave(e)) === c).map(limparBairro))];
-  return candidatos.length === 1 ? candidatos[0] : limpo;
+  return candidatos.length === 1 ? candidatos[0]! : limpo;
 }

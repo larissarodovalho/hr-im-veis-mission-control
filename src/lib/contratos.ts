@@ -134,14 +134,14 @@ function abaixoMil(n: number): string {
   if (n === 100) return "cem";
   const c = Math.floor(n / 100), d = Math.floor((n % 100) / 10), u = n % 10;
   const parts: string[] = [];
-  if (c) parts.push(CEM[c]);
+  if (c) parts.push(CEM[c]!);
   const resto = n % 100;
   if (resto) {
     if (parts.length) parts.push("e");
-    if (resto < 20) parts.push(UN[resto]);
+    if (resto < 20) parts.push(UN[resto]!);
     else {
-      parts.push(DEZ[d]);
-      if (u) parts.push("e", UN[u]);
+      parts.push(DEZ[d]!);
+      if (u) parts.push("e", UN[u]!);
     }
   }
   return parts.join(" ");
@@ -182,7 +182,7 @@ async function loadFontBase64(path: string): Promise<string> {
   const bytes = new Uint8Array(buf);
   let binary = "";
   for (let i = 0; i < bytes.byteLength; i++) {
-    binary += String.fromCharCode(bytes[i]);
+    binary += String.fromCharCode(bytes[i]!);
   }
   return btoa(binary);
 }
@@ -295,11 +295,11 @@ export async function generatePdfBlob(
         const yy = detailsY + i * lineH;
         if (c[i] !== undefined) {
           doc.setFont("Montserrat", i === 0 ? "bold" : "normal");
-          doc.text(c[i], leftX, yy);
+          doc.text(c[i]!, leftX, yy);
         }
         if (d[i] !== undefined) {
           doc.setFont("Montserrat", i === 0 ? "bold" : "normal");
-          doc.text(d[i], rightX, yy);
+          doc.text(d[i]!, rightX, yy);
         }
       }
       doc.setFont("Montserrat", "normal");

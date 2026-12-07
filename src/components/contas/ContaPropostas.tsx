@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
@@ -11,7 +12,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus, FileText, Pencil, Trash2, Save, CalendarIcon, CheckCircle2, XCircle, Clock, Building2, Target } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
@@ -129,7 +130,7 @@ export default function ContaPropostas({ contaId }: { contaId: string }) {
       valor: null,
       descricao: "",
       imovel_id: null,
-      oportunidade_id: unica.length === 1 ? unica[0].id : null,
+      oportunidade_id: unica.length === 1 ? unica[0]!.id : null,
     });
   };
   const openEdit = (p: Proposta) =>
@@ -145,7 +146,7 @@ export default function ContaPropostas({ contaId }: { contaId: string }) {
       imovel_id: editing.imovel_id || null,
       oportunidade_id: editing.oportunidade_id || null,
     });
-    if (!parsed.success) return toast.error(parsed.error.issues[0]?.message ?? "Dados inválidos");
+    if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Dados inválidos"); return; }
 
     setSaving(true);
     const payload: any = {
@@ -166,7 +167,7 @@ export default function ContaPropostas({ contaId }: { contaId: string }) {
       ({ error } = await supabase.from("conta_propostas" as any).insert(payload));
     }
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Proposta salva");
     setEditing(null);
     load();
@@ -175,7 +176,7 @@ export default function ContaPropostas({ contaId }: { contaId: string }) {
   const excluir = async (id: string) => {
     if (!confirm("Excluir esta proposta?")) return;
     const { error } = await supabase.from("conta_propostas" as any).delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Excluída");
     setItems((prev) => prev.filter((i) => i.id !== id));
   };
@@ -186,7 +187,7 @@ export default function ContaPropostas({ contaId }: { contaId: string }) {
       .from("conta_propostas" as any)
       .update({ status: novo })
       .eq("id", p.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setItems((prev) => prev.map((i) => (i.id === p.id ? { ...i, status: novo } : i)));
   };
 
@@ -299,7 +300,7 @@ export default function ContaPropostas({ contaId }: { contaId: string }) {
                     <Calendar
                       mode="single"
                       selected={editing._date}
-                      onSelect={(d) => setEditing({ ...editing, _date: d ?? undefined })}
+                      onSelect={(d) => setEditing({ ...editing, _date: (d ?? undefined)! })}
                       initialFocus
                       locale={ptBR}
                       className={cn("p-3 pointer-events-auto")}

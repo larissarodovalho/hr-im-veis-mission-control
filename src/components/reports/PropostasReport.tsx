@@ -18,7 +18,7 @@ import Papa from "papaparse";
 import * as XLSX from "xlsx";
 import { toast } from "sonner";
 import { formatBRL } from "@/lib/format";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useReportsPeriod } from "@/hooks/useReportsPeriod";
 
 type Row = {
@@ -391,9 +391,9 @@ export default function PropostasReport() {
                   <YAxis allowDecimals={false} />
                   <RTooltip />
                   <Legend />
-                  <Bar dataKey="aceita" name="Aceitas" stackId="a" fill={STATUS_COLOR.aceita} />
-                  <Bar dataKey="pendente" name="Pendentes" stackId="a" fill={STATUS_COLOR.pendente} />
-                  <Bar dataKey="recusada" name="Recusadas" stackId="a" fill={STATUS_COLOR.recusada} />
+                  <Bar dataKey="aceita" name="Aceitas" stackId="a" fill={STATUS_COLOR["aceita"]} />
+                  <Bar dataKey="pendente" name="Pendentes" stackId="a" fill={STATUS_COLOR["pendente"]} />
+                  <Bar dataKey="recusada" name="Recusadas" stackId="a" fill={STATUS_COLOR["recusada"]} />
                 </BarChart>
               </ResponsiveContainer>
             )}

@@ -49,9 +49,9 @@ export default function ContaAgendaQuickAdd({ contaId, responsavelId, onCreated 
 
   const save = async () => {
     if (!open) return;
-    if (!form.when) return toast.error("Informe data e hora");
+    if (!form.when) { toast.error("Informe data e hora"); return; }
     const imoveisVisita: string[] = form.imoveis ?? [];
-    if (open === "visita" && !imoveisVisita.length) return toast.error("Selecione o imóvel que o cliente vai visitar");
+    if (open === "visita" && !imoveisVisita.length) { toast.error("Selecione o imóvel que o cliente vai visitar"); return; }
     setSaving(true);
     const { data: { user } } = await supabase.auth.getUser();
     const uid = user?.id ?? null;
@@ -150,7 +150,7 @@ export default function ContaAgendaQuickAdd({ contaId, responsavelId, onCreated 
     }
 
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Agendado com sucesso");
 
     // Sincroniza com Google Calendar (silencioso se falhar)

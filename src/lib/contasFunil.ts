@@ -46,7 +46,7 @@ export const etapaLabel = (id: string) =>
 export const etapaColor = (id: string) =>
   ETAPAS.find((e) => e.id === id)?.color ??
   ETAPAS_LEGADO.find((e) => e.id === id)?.color ??
-  ETAPAS[0].color;
+  ETAPAS[0]!.color;
 
 // ---- Categoria principal da conta ----
 export type CategoriaConta = "carteira" | "marketing";

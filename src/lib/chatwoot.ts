@@ -46,7 +46,7 @@ export function proximoDoRodizio<T extends CorretorRodizio>(
   if (pos < 0) {
     pos = ultimaOrdem == null ? -1 : fila.filter((c) => c.ordem_rodizio != null && c.ordem_rodizio <= ultimaOrdem).length - 1;
   }
-  return fila[(pos + 1) % fila.length];
+  return fila[(pos + 1) % fila.length]!;
 }
 
 export type ResultadoSincronizacao = {
@@ -60,7 +60,7 @@ export type ResultadoSincronizacao = {
  */
 export async function sincronizarLeadChatwoot(leadId: string, corretorId?: string | null): Promise<ResultadoSincronizacao> {
   const body: Record<string, unknown> = { lead_id: leadId };
-  if (corretorId !== undefined) body.corretor_id = corretorId;
+  if (corretorId !== undefined) body["corretor_id"] = corretorId;
   const { data, error } = await supabase.functions.invoke("chatwoot-transferir-lead", { body });
   if (error) {
     let mensagem = error.message;

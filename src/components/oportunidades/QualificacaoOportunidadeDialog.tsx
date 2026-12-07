@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -175,7 +175,7 @@ export default function QualificacaoOportunidadeDialog({
       p_chave: chave,
     });
     setSaving(false);
-    if (error) return toast.error("Erro ao criar oportunidade: " + error.message);
+    if (error) { toast.error("Erro ao criar oportunidade: " + error.message); return; }
     const opId = (data as any)?.oportunidade_id as string | undefined;
     if ((data as any)?.ja_existia) {
       toast.info("Esta oportunidade já havia sido criada (reenvio detectado, sem duplicar).");
@@ -187,7 +187,7 @@ export default function QualificacaoOportunidadeDialog({
   };
 
   const salvarFutura = async () => {
-    if (!futura.proximaData) return toast.error("Informe a data/hora da próxima ação");
+    if (!futura.proximaData) { toast.error("Informe a data/hora da próxima ação"); return; }
     if (saving) return;
     setSaving(true);
     const proxIso = new Date(futura.proximaData).toISOString();
@@ -202,7 +202,7 @@ export default function QualificacaoOportunidadeDialog({
     const { error } = await supabase.from("contas").update(patch).eq("id", conta.id);
     if (error) {
       setSaving(false);
-      return toast.error("Erro ao salvar: " + error.message);
+      { toast.error("Erro ao salvar: " + error.message); return; }
     }
     await supabase.from("tarefas").insert({
       conta_id: conta.id,
@@ -227,8 +227,8 @@ export default function QualificacaoOportunidadeDialog({
   };
 
   const salvarNaoQualificado = async () => {
-    if (!nq.motivo) return toast.error("Selecione o motivo");
-    if (nq.motivo === "Outro" && !nq.outro.trim()) return toast.error("Descreva o motivo");
+    if (!nq.motivo) { toast.error("Selecione o motivo"); return; }
+    if (nq.motivo === "Outro" && !nq.outro.trim()) { toast.error("Descreva o motivo"); return; }
     if (saving) return;
     setSaving(true);
     const motivoFinal = nq.motivo === "Outro" ? `Outro: ${nq.outro.trim()}` : nq.motivo;
@@ -246,7 +246,7 @@ export default function QualificacaoOportunidadeDialog({
       .eq("id", conta.id);
     if (error) {
       setSaving(false);
-      return toast.error("Erro ao salvar: " + error.message);
+      { toast.error("Erro ao salvar: " + error.message); return; }
     }
     await supabase.from("interacoes").insert({
       conta_id: conta.id,

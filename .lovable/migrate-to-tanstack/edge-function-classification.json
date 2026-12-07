@@ -1,0 +1,250 @@
+{
+ "functions": [
+  {
+   "name": "admin-create-user",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "agenda-ai-parse",
+   "classification": "unknown",
+   "signal": "zero src/ call sites and no signature signal; default external",
+   "outcome": "left"
+  },
+  {
+   "name": "booking-confirm",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "booking-info",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "carteira-daily-digest",
+   "classification": "cron target",
+   "signal": "name *-daily-*; no src/ call sites; scheduled job created outside the repo",
+   "outcome": "left"
+  },
+  {
+   "name": "chatwoot-transferir-lead",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "chatwoot-webhook",
+   "classification": "webhook receiver",
+   "signal": "name *-webhook; verifies a shared secret/signature from the external service; verify_jwt=false",
+   "outcome": "left"
+  },
+  {
+   "name": "clicksign-cancel-document",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "clicksign-create-document",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "clicksign-download-signed",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "clicksign-resend-notification",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "clicksign-webhook",
+   "classification": "webhook receiver",
+   "signal": "name *-webhook; verifies a shared secret/signature from the external service; verify_jwt=false",
+   "outcome": "left"
+  },
+  {
+   "name": "gcal-creator-backfill",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "gcal-pull",
+   "classification": "cron target",
+   "signal": "verify_jwt=false and service-key caller path in _shared/auth.ts getCaller (cron/server); schedule lives only in the database",
+   "outcome": "left"
+  },
+  {
+   "name": "gcal-push",
+   "classification": "unknown",
+   "signal": "called by another edge function (function-to-function URL) besides 7 src/ files; verify_jwt=false; URL is load-bearing",
+   "outcome": "left"
+  },
+  {
+   "name": "gcal-shared-calendar",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "google-oauth-callback",
+   "classification": "webhook receiver",
+   "signal": "name *-callback; Google redirects the browser to this fixed URL; verify_jwt=false",
+   "outcome": "left"
+  },
+  {
+   "name": "google-oauth-disconnect",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "google-oauth-start",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "handle-email-events",
+   "classification": "unknown",
+   "signal": "zero src/ call sites and no signature signal; default external",
+   "outcome": "left"
+  },
+  {
+   "name": "hrx-export",
+   "classification": "unknown",
+   "signal": "external read-only API protected by HRX_EXPORT_KEY; no src/ call sites",
+   "outcome": "left"
+  },
+  {
+   "name": "imovel-link-publico",
+   "classification": "custom response",
+   "signal": "public endpoint with 404/429 statuses, CORS allow-list and rate limit; also called server-side by src/lib/previaLink.functions.ts",
+   "outcome": "left"
+  },
+  {
+   "name": "lead-followup-ia",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "meta-create-test-lead",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "meta-debug-subscription",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "meta-force-subscribe",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "meta-leadgen-webhook",
+   "classification": "webhook receiver",
+   "signal": "name *-webhook; verifies a shared secret/signature from the external service; verify_jwt=false",
+   "outcome": "left"
+  },
+  {
+   "name": "meta-list-pages",
+   "classification": "unknown",
+   "signal": "zero src/ call sites and no signature signal; default external",
+   "outcome": "left"
+  },
+  {
+   "name": "meta-test-token",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "meta-webhook-health",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "newsletter-request-approval",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "newsletter-send-campaign",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "newsletter-send-test",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "notify-immediate-contact",
+   "classification": "unknown",
+   "signal": "called by other edge functions that stay on Supabase (function-to-function URL)",
+   "outcome": "left"
+  },
+  {
+   "name": "notify-new-lead",
+   "classification": "cron target",
+   "signal": "referenced from supabase/migrations (database trigger via net.http_post); verify_jwt=false",
+   "outcome": "left"
+  },
+  {
+   "name": "preview-transactional-email",
+   "classification": "unknown",
+   "signal": "zero src/ call sites and no signature signal; default external",
+   "outcome": "left"
+  },
+  {
+   "name": "public-chat",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "site-busca",
+   "classification": "internal-only",
+   "signal": "called from src/lib/siteBusca.ts; public, no caller auth, no service key",
+   "outcome": "migrated"
+  },
+  {
+   "name": "whatsapp-configure-webhook",
+   "classification": "internal-only",
+   "signal": "called only from src/; not translated this turn (needs the caller session and/or service-role work wired on the app server first)",
+   "outcome": "left"
+  },
+  {
+   "name": "whatsapp-send",
+   "classification": "unknown",
+   "signal": "called by other edge functions that stay on Supabase (function-to-function URL)",
+   "outcome": "left"
+  },
+  {
+   "name": "whatsapp-webhook",
+   "classification": "webhook receiver",
+   "signal": "name *-webhook; verifies a shared secret/signature from the external service; verify_jwt=false",
+   "outcome": "left"
+  }
+ ]
+}

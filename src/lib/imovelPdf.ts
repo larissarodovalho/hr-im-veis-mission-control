@@ -377,8 +377,8 @@ export async function gerarPdfApresentacao(
 
     for (let i = 0; i < restantes.length; i++) {
       const s = slots[i];
-      const dataUrl = await imagemRecortada(restantes[i], s.w, s.h, 2.5);
-      if (dataUrl) doc.addImage(dataUrl, "JPEG", s.x, s.y, s.w, s.h);
+      const dataUrl = await imagemRecortada(restantes[i]!, s!.w, s!.h, 2.5);
+      if (dataUrl) doc.addImage(dataUrl, "JPEG", s!.x, s!.y, s!.w, s!.h);
     }
     rodape(paginaAtual, totalPaginas);
   }

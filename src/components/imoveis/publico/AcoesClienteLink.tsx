@@ -47,7 +47,7 @@ export default function AcoesClienteLink({
   const enviar = async (tipo: string, metadata?: Record<string, unknown>) => {
     if (bloqueado) { toast.error("Este link expirou. Fale com o seu corretor."); return; }
     setEnviando(true);
-    await registrarEventoLink(token, tipo, { item_id: itemId, metadata });
+    await registrarEventoLink(token, tipo, { item_id: itemId, metadata: metadata! });
     setEnviando(false);
     marcar(tipo);
   };

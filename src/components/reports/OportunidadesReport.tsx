@@ -95,7 +95,7 @@ export default function OportunidadesReport({ inicioISO, fimISO }: { inicioISO: 
     }
     const avancoPorEtapa: Record<string, number | null> = {};
     FLUXO_KEYS.forEach((k, i) => {
-      avancoPorEtapa[k] = i < FLUXO_KEYS.length - 1 && accum[i] > 0 ? (accum[i + 1] / accum[i]) * 100 : null;
+      avancoPorEtapa[k] = i < FLUXO_KEYS.length - 1 && accum[i]! > 0 ? (accum[i + 1]! / accum[i]!) * 100 : null;
     });
 
     const catCount: Record<string, number> = {};
@@ -255,7 +255,7 @@ export default function OportunidadesReport({ inicioISO, fimISO }: { inicioISO: 
           <TableBody>
             {d.porEstagio.map((e, i) => (
               <TableRow key={e.name}>
-                <TableCell>{estagioLabel(ESTAGIOS[i].key)}</TableCell>
+                <TableCell>{estagioLabel(ESTAGIOS[i]!.key)}</TableCell>
                 <TableCell className="text-right">{e.total}</TableCell>
                 <TableCell className="text-right">
                   {d.avancoPorEtapa[e.key] != null ? `${d.avancoPorEtapa[e.key]!.toFixed(1)}%` : "—"}

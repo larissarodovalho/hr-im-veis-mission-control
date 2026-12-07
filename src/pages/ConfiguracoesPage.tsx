@@ -23,7 +23,7 @@ import GoogleCalendarConnect from "@/components/configuracoes/GoogleCalendarConn
 import CarteiraConfigCard from "@/components/carteira/CarteiraConfigCard";
 import SharedCalendarCard from "@/components/configuracoes/SharedCalendarCard";
 import RodizioWhatsappTab from "@/components/configuracoes/RodizioWhatsappTab";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { toast } from "sonner";
 
 const STORAGE_KEY = "hr-system-settings";

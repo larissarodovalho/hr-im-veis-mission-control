@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
 import video1080 from "@/assets/site/home-1080.mp4.asset.json";
 import video720 from "@/assets/site/home-720.mp4.asset.json";

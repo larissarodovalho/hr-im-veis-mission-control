@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { imagemOtimizada, IMG_CARD } from "@/lib/imagemOtimizada";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -134,8 +134,8 @@ export default function AccountDetail() {
     const patch: Record<string, any> = { categoria: nova };
     const tags = new Set(((acc.tags ?? []) as string[]).filter((t) => !["carteira", "marketing"].includes(t.toLowerCase())));
     tags.add(nova);
-    patch.tags = Array.from(tags);
-    if (reiniciar) patch.etapa_funil = "a_contatar";
+    patch["tags"] = Array.from(tags);
+    if (reiniciar) patch["etapa_funil"] = "a_contatar";
     const { error } = await supabase.from("contas").update(patch as any).eq("id", acc.id);
     if (error) { toast.error(error.message); return; }
     const { data: { user } } = await supabase.auth.getUser();
@@ -151,7 +151,7 @@ export default function AccountDetail() {
   };
 
   const save = async () => {
-    if (!editing.nome.trim()) return toast.error("Nome obrigatório");
+    if (!editing.nome.trim()) { toast.error("Nome obrigatório"); return; }
     const baseTags = ((acc.tags ?? []) as string[]).filter(
       (t) => t.toLowerCase() !== "carteira" && t.toLowerCase() !== "marketing"
     );
@@ -173,7 +173,7 @@ export default function AccountDetail() {
       parceiro_origem_id: editing.parceiro_origem_id && editing.parceiro_origem_id !== "none" ? editing.parceiro_origem_id : null,
       tags,
     }).eq("id", acc.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Conta atualizada");
     setEditing(null);
     load();
@@ -200,7 +200,7 @@ export default function AccountDetail() {
       payload.created_by = user?.id;
       ({ error } = await supabase.from("conta_propriedades").insert(payload));
     }
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Propriedade salva");
     setPropEditing(null);
     load();
@@ -209,7 +209,7 @@ export default function AccountDetail() {
   const deleteProp = async (pid: string) => {
     if (!confirm("Excluir esta propriedade?")) return;
     const { error } = await supabase.from("conta_propriedades").delete().eq("id", pid);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Excluída");
     load();
   };

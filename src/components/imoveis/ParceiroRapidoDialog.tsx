@@ -21,7 +21,7 @@ export default function ParceiroRapidoDialog({
 
   const salvar = async () => {
     const nome = f.nome.trim();
-    if (!nome) return toast.error("Informe o nome do parceiro");
+    if (!nome) { toast.error("Informe o nome do parceiro"); return; }
     const dup = existentes.find((p) => p.nome.trim().toLowerCase() === nome.toLowerCase());
     if (dup) {
       toast.info("Parceiro já cadastrado — selecionado na venda");
@@ -39,7 +39,7 @@ export default function ParceiroRapidoDialog({
       created_by: user?.id ?? null,
     }).select("id,nome").single();
     setSaving(false);
-    if (error || !data) return toast.error("Erro ao cadastrar parceiro: " + (error?.message ?? ""));
+    if (error || !data) { toast.error("Erro ao cadastrar parceiro: " + (error?.message ?? "")); return; }
     toast.success("Parceiro cadastrado");
     onCreated(data, true);
     setF({ nome: "", telefone: "", creci: "", comissao: "" });

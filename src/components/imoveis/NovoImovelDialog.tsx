@@ -168,9 +168,9 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
   const isComercial = ["Galpão", "Sala comercial", "Loja", "Prédio comercial", "Ponto comercial"].includes(form.tipo);
 
   const submit = async () => {
-    if (!form.titulo.trim()) return toast.error("Título é obrigatório");
+    if (!form.titulo.trim()) { toast.error("Título é obrigatório"); return; }
     if ([form.area_total, form.area_construida, form.area_util].some((a) => a.trim() !== "" && parseNumeroBr(a) === null)) {
-      return toast.error("Confira a metragem: use o formato 1.718,30");
+      { toast.error("Confira a metragem: use o formato 1.718,30"); return; }
     }
     setSaving(true);
     try {
@@ -224,8 +224,8 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
         formas_pagamento: formasPag,
         pagamento_anual_anos: formasPag.includes("anual") ? anosAnual : null,
         fotos: urls,
-        created_by: userId,
-        corretor_id: corretorId || userId,
+        created_by: userId!,
+        corretor_id: (corretorId || userId)!,
         proprietario_id: proprietarioId || null,
         corretor_captador_id: captadorId || null,
         corretor_parceiro_id: parceiroId || null,

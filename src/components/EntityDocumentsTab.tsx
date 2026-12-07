@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -80,7 +80,7 @@ export default function EntityDocumentsTab({ leadId, contaId, defaultSigner }: P
         onOpenChange={setOpenSend}
         leadId={leadId || null}
         contaId={contaId || null}
-        defaultSigner={defaultSigner}
+        defaultSigner={defaultSigner!}
         onCreated={load}
       />
     </div>

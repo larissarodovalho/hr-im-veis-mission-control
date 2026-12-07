@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { STAGES, ETAPAS_ATIVAS_FUNIL, daysSince, slaColor, slaLabel, SOURCES } from "@/lib/leads";
 import { dayKeyCRM, todayCRM } from "@/lib/datetime";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { TrendingUp, Users, Clock, Calendar, AlertTriangle, Phone, MapPin, Globe, UserPlus, UserCheck, Activity, CheckCircle2, XCircle, Briefcase } from "lucide-react";
 import {
   ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -192,7 +192,7 @@ export default function Dashboard() {
     const [y, m, dd] = todayCRM().split("-").map(Number);
     for (let i = 29; i >= 0; i--) {
       // meio-dia UTC = 08h em Cuiabá: mesmo dia garantido para gerar a chave
-      const base = new Date(Date.UTC(y, m - 1, dd - i, 12));
+      const base = new Date(Date.UTC(y!, m! - 1, dd! - i, 12));
       const key = dayKeyCRM(base);
       days.push({ date: key, label: `${key.slice(8, 10)}/${key.slice(5, 7)}`, novos: 0 });
     }

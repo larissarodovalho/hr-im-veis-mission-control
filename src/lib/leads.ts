@@ -104,7 +104,7 @@ export function tentativaPrazo(lead: LeadPrazoRef, idx: number): Date | null {
   const base = tentativaBaseMs(lead);
   if (base === null) return null;
   const item = TENTATIVA_SEQ[Math.min(idx, TENTATIVA_SEQ.length - 1)];
-  return new Date(base + item.prazoHoras * 3600000);
+  return new Date(base + item!.prazoHoras * 3600000);
 }
 
 export function tentativaStatus(lead: LeadPrazoRef, tentativasFeitas: number, idx: number): TentativaStatus {

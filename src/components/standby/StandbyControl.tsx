@@ -54,13 +54,13 @@ export default function StandbyControl({ tipo, id, contaId, responsavelId, stand
 
   const confirmar = async () => {
     const ate = dataFinal();
-    if (!ate || ate.getTime() <= Date.now()) return toast.error("Escolha um prazo futuro");
+    if (!ate || ate.getTime() <= Date.now()) { toast.error("Escolha um prazo futuro"); return; }
     setSaving(true);
     const agora = new Date().toISOString();
     const { error } = await supabase.from(tabela).update({
       standby_ate: ate.toISOString(), standby_desde: agora, standby_motivo: motivo.trim() || null, standby_por: user?.id ?? null,
     } as any).eq("id", id);
-    if (error) { setSaving(false); return toast.error(error.message); }
+    if (error) { setSaving(false); toast.error(error.message); return; }
     if (tipo === "conta") {
       await supabase.from("contas").update({ proxima_acao_em: ate.toISOString() } as any).eq("id", id);
     } else if (contaId) {
@@ -88,7 +88,7 @@ export default function StandbyControl({ tipo, id, contaId, responsavelId, stand
 
   const retomar = async () => {
     const { error } = await supabase.from(tabela).update({ standby_ate: null, standby_desde: null, standby_motivo: null, standby_por: null } as any).eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     await supabase.from("tarefas").update({ status: "Concluída" } as any)
       .eq(tipo === "conta" ? "conta_id" : "oportunidade_id", id).eq("origem", "standby").neq("status", "Concluída");
     toast.success("Standby encerrado");

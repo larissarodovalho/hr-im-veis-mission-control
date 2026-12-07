@@ -14,7 +14,7 @@ import { SearchableSelect } from "@/components/SearchableSelect";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import {
@@ -78,7 +78,7 @@ export default function OportunidadeDetailDialog({
   const [buscandoContas, setBuscandoContas] = useState(false);
   const buscarContas = async (q: string) => {
     setBuscandoContas(true);
-    const { data } = await supabase.rpc("search_contas_min", { _q: q || null, _limit: 30 });
+    const { data } = await supabase.rpc("search_contas_min", { _q: (q || null) as unknown as string, _limit: 30 });
     setContasMin(((data ?? []) as any[]).map((r) => ({ id: r.id, nome: r.nome || "Sem nome" })));
     setBuscandoContas(false);
   };
@@ -149,7 +149,7 @@ export default function OportunidadeDetailDialog({
 
   // ---------- Diagnóstico ----------
   const salvarDiagnostico = async () => {
-    if (!form.titulo?.trim()) return toast.error("Informe um título");
+    if (!form.titulo?.trim()) { toast.error("Informe um título"); return; }
     setSaving(true);
     const { error } = await supabase.from("oportunidades").update({
       titulo: form.titulo.trim(),
@@ -169,7 +169,7 @@ export default function OportunidadeDetailDialog({
       observacoes: form.observacoes || null,
     } as any).eq("id", op.id);
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Diagnóstico salvo");
     reload(op.id);
     onSaved();
@@ -177,7 +177,7 @@ export default function OportunidadeDetailDialog({
 
   const concluirDiagnostico = async () => {
     const p = diagnosticoPendencias(form);
-    if (p.length) return toast.error(`Pendências: ${p.join(", ")}`);
+    if (p.length) { toast.error(`Pendências: ${p.join(", ")}`); return; }
     setSaving(true);
     const { error } = await supabase.from("oportunidades").update({
       data_diagnostico: new Date().toISOString(),
@@ -185,7 +185,7 @@ export default function OportunidadeDetailDialog({
       estagio: "buscando",
     } as any).eq("id", op.id);
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     await registrar("Diagnóstico da oportunidade concluído — avançou para Buscando imóvel.");
     toast.success("Diagnóstico concluído — etapa Buscando imóvel");
     reload(op.id);
@@ -197,25 +197,25 @@ export default function OportunidadeDetailDialog({
     if (novo === "perdida") { setPerdidaOpen(true); return; }
     if (op.estagio === "nova" && novo === "buscando") { concluirDiagnostico(); return; }
     const { error } = await supabase.from("oportunidades").update({ estagio: novo } as any).eq("id", op.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(`Movida para ${estagioLabel(novo)}`);
     reload(op.id);
     onSaved();
   };
 
   const vincularConta = async () => {
-    if (vincularContaId === "none") return toast.error("Selecione a conta");
+    if (vincularContaId === "none") { toast.error("Selecione a conta"); return; }
     const { data: c } = await supabase.from("contas").select("id,categoria,origem,lead_id_origem").eq("id", vincularContaId).single();
-    if (!c) return toast.error("Conta não encontrada");
+    if (!c) { toast.error("Conta não encontrada"); return; }
     const { error } = await supabase.from("oportunidades").update({
       conta_id: c.id,
       cliente_tipo: "conta",
       cliente_id: c.id,
       lead_id_origem: op.lead_id_origem ?? c.lead_id_origem ?? null,
-      categoria_origem: ["carteira", "marketing"].includes(c.categoria) ? c.categoria : null,
+      categoria_origem: ["carteira", "marketing"].includes(c.categoria ?? "") ? c.categoria : null,
       origem: op.origem ?? c.origem ?? null,
     } as any).eq("id", op.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     await registrar("Oportunidade vinculada a uma conta (revisão de vínculo legado).");
     toast.success("Conta vinculada");
     reload(op.id);
@@ -247,7 +247,7 @@ export default function OportunidadeDetailDialog({
   };
   const rejeitar = async () => {
     if (!rejeitandoId) return;
-    if (!motivoRejeicao.trim()) return toast.error("Informe o motivo da rejeição");
+    if (!motivoRejeicao.trim()) { toast.error("Informe o motivo da rejeição"); return; }
     await updateVinculo(rejeitandoId, { status: "rejeitado", motivo_rejeicao: motivoRejeicao.trim() });
     const v = vinculos.find((x) => x.id === rejeitandoId);
     const nome = imoveis.find((i) => i.id === v?.imovel_id)?.nome ?? "Imóvel";
@@ -258,7 +258,7 @@ export default function OportunidadeDetailDialog({
 
   // ---------- Visitas ----------
   const salvarVisita = async () => {
-    if (!visitaForm?.data_visita) return toast.error("Informe data e horário");
+    if (!visitaForm?.data_visita) { toast.error("Informe data e horário"); return; }
     setSaving(true);
     const { error } = await supabase.from("oportunidade_visitas").insert({
       oportunidade_id: op.id,
@@ -272,7 +272,7 @@ export default function OportunidadeDetailDialog({
       created_by: user?.id,
     } as any);
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     await registrar(`Visita agendada para ${fmtDt(new Date(visitaForm.data_visita).toISOString())}.`);
     setVisitaForm(null);
     toast.success("Visita agendada");
@@ -289,7 +289,7 @@ export default function OportunidadeDetailDialog({
     setSaving(true);
     if (patch && Object.keys(patch).length) {
       const { error } = await supabase.from("oportunidade_visitas").update(patch).eq("id", v.id);
-      if (error) { setSaving(false); return toast.error(error.message); }
+      if (error) { setSaving(false); toast.error(error.message); return; }
     }
     await registrar(`Resultado da visita de ${fmtD(v.data_visita)} registrado.`);
     setSaving(false);
@@ -323,7 +323,7 @@ export default function OportunidadeDetailDialog({
       created_by: user?.id,
     } as any);
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     await registrar(`Proposta registrada${propostaForm.valor_proposto ? ` — ${formatBRL(Number(propostaForm.valor_proposto))}` : ""}.`);
     setPropostaForm(null);
     toast.success("Proposta registrada");
@@ -338,8 +338,8 @@ export default function OportunidadeDetailDialog({
 
   // ---------- Tarefas ----------
   const salvarTarefa = async () => {
-    if (!tarefaForm?.titulo?.trim()) return toast.error("Informe o título");
-    if (!tarefaForm?.prazo) return toast.error("Informe a data");
+    if (!tarefaForm?.titulo?.trim()) { toast.error("Informe o título"); return; }
+    if (!tarefaForm?.prazo) { toast.error("Informe a data"); return; }
     const { error } = await supabase.from("tarefas").insert({
       conta_id: op.conta_id ?? null,
       oportunidade_id: op.id,
@@ -351,7 +351,7 @@ export default function OportunidadeDetailDialog({
       responsavel_id: tarefaForm.responsavel_id === "none" ? op.corretor_id ?? user?.id : tarefaForm.responsavel_id,
       created_by: user?.id,
     } as any);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setTarefaForm(null);
     toast.success("Tarefa criada");
     reload(op.id);
@@ -365,7 +365,7 @@ export default function OportunidadeDetailDialog({
     if (!confirm("Excluir esta oportunidade? O histórico vinculado também será removido.")) return;
     await supabase.from("oportunidade_imoveis").delete().eq("oportunidade_id", op.id);
     const { error } = await supabase.from("oportunidades").delete().eq("id", op.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Oportunidade excluída");
     onOpenChange(false);
     onSaved();

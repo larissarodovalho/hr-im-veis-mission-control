@@ -29,7 +29,7 @@ export default function CompartilharAcoes({ link, titulo, codigoImovel, quantida
   const podeShare = typeof navigator !== "undefined" && !!navigator.share;
 
   const texto = mensagemWhatsapp({
-    codigo: codigoImovel,
+    codigo: codigoImovel!,
     titulo,
     url,
     codigoReferencia: link.codigo_referencia,
@@ -43,14 +43,14 @@ export default function CompartilharAcoes({ link, titulo, codigoImovel, quantida
 
   const copiar = async () => {
     const ok = await copiarTexto(url);
-    if (!ok) return toast.error("Não foi possível copiar. Selecione o link e copie manualmente.");
+    if (!ok) { toast.error("Não foi possível copiar. Selecione o link e copie manualmente."); return; }
     registrarEventoInterno(link.id, "copia_link_interno");
     toast.success("Link copiado");
   };
 
   const copiarMensagem = async () => {
     const ok = await copiarTexto(texto);
-    if (!ok) return toast.error("Não foi possível copiar a mensagem.");
+    if (!ok) { toast.error("Não foi possível copiar a mensagem."); return; }
     registrarEventoInterno(link.id, "copia_link_interno", { com_mensagem: true });
     toast.success("Mensagem copiada");
   };

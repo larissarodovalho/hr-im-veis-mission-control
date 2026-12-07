@@ -23,11 +23,11 @@ export function dividirValor(total: number, n: number): number[] {
 export function gerarVencimentos(inicio: string, n: number, meses: number): string[] {
   const [y, m, d] = inicio.split("-").map(Number);
   return Array.from({ length: n }, (_, i) => {
-    const total = m - 1 + i * meses;
-    const yy = y + Math.floor(total / 12);
+    const total = m! - 1 + i * meses;
+    const yy = y! + Math.floor(total / 12);
     const mm = (total % 12) + 1;
     const last = new Date(Date.UTC(yy, mm, 0)).getUTCDate();
-    return `${yy}-${String(mm).padStart(2, "0")}-${String(Math.min(d, last)).padStart(2, "0")}`;
+    return `${yy}-${String(mm).padStart(2, "0")}-${String(Math.min(d!, last)).padStart(2, "0")}`;
   });
 }
 

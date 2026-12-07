@@ -15,7 +15,7 @@ import Papa from "papaparse";
 import * as XLSX from "xlsx";
 import { toast } from "sonner";
 import { formatBRL } from "@/lib/format";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useReportsPeriod } from "@/hooks/useReportsPeriod";
 import { listarResponsaveisFechamentos } from "@/lib/fechamentosResponsaveis";
 import { diaVenda, filtrarVendasFechadas, participaDoNegocio, type VendaFechada, type Participacao } from "@/lib/negociosFechados";

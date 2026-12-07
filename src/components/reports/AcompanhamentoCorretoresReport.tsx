@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { consultarPerfisRelatorios } from "@/lib/consultarPerfisRelatorios";
 import { criarRotuloResponsavel } from "@/lib/usuariosRelatorios";
@@ -297,7 +297,7 @@ export default function AcompanhamentoCorretoresReport() {
       { onConflict: "conta_id" }
     );
     setSalvando(false);
-    if (error) return toast.error("Erro ao salvar: " + error.message);
+    if (error) { toast.error("Erro ao salvar: " + error.message); return; }
     toast.success("Classificação atualizada");
     setEdit(null);
     carregar();
@@ -309,7 +309,7 @@ export default function AcompanhamentoCorretoresReport() {
     try {
       await gerarPdfAcompanhamento({
         dados,
-        dadosDiarios: dadosDiarios ?? undefined,
+        dadosDiarios: (dadosDiarios ?? undefined)!,
         contas: consultaAtiva ? contasFiltradas : dados.contas_detalhe,
         periodo: label,
         filtroCorretor: fCorretor === "todos" ? "Todos os corretores" : fCorretor,

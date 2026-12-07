@@ -61,7 +61,7 @@ export function UserPermissionsDialog({
         { onConflict: "user_id,menu_key" }
       );
     setSaving(null);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setOverrides((o) => ({ ...o, [key]: value }));
   }
 
@@ -69,7 +69,7 @@ export function UserPermissionsDialog({
     if (!target) return;
     if (!confirm("Remover todas as personalizações e voltar ao padrão do papel?")) return;
     const { error } = await supabase.from("user_menu_access").delete().eq("user_id", target.user_id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setOverrides({});
     toast.success("Permissões restauradas ao padrão");
   }
@@ -121,7 +121,7 @@ export function UserPermissionsDialog({
                           .update({ notify_new_leads: v } as any)
                           .eq("user_id", target.user_id);
                         setSaving(null);
-                        if (error) return toast.error(error.message);
+                        if (error) { toast.error(error.message); return; }
                         setNotifyNewLeads(v);
                       }}
                     />

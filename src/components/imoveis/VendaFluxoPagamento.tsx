@@ -55,14 +55,14 @@ export default function VendaFluxoPagamento({ vendaId, valorVenda, valorComissao
 
   const hoje = todayCRM();
   const upd = (i: number, patch: Partial<Row>) => setRows((r) => r.map((x, j) => (j === i ? { ...x, ...patch } : x)));
-  const del = (i: number) => setRows((r) => { const x = r[i]; if (x.id) setRemovidos((d) => [...d, x.id!]); return r.filter((_, j) => j !== i); });
+  const del = (i: number) => setRows((r) => { const x = r[i]; if (x!.id) setRemovidos((d) => [...d, x!.id!]); return r.filter((_, j) => j !== i); });
   const add = (fluxo: Fluxo) => setRows((r) => [...r, {
     fluxo, beneficiario: fluxo === "comissao" ? "hr" : null, numero: r.filter((x) => x.fluxo === fluxo).length + 1,
     vencimento: hoje, valor: 0, forma: null, status: "pendente", pago_em: null, observacao: null,
   }]);
 
   const gerar = (fluxo: Fluxo, n: number, meses: number, inicio: string, total: number, benef: string | null) => {
-    if (!n || n < 1 || !inicio) return toast.error("Informe quantidade e primeira data");
+    if (!n || n < 1 || !inicio) { toast.error("Informe quantidade e primeira data"); return; }
     const valores = dividirValor(total, n);
     const datas = gerarVencimentos(inicio, n, meses);
     setRows((r) => {
@@ -70,7 +70,7 @@ export default function VendaFluxoPagamento({ vendaId, valorVenda, valorComissao
       antigos.forEach((x) => x.id && setRemovidos((d) => [...d, x.id!]));
       const resto = r.filter((x) => !antigos.includes(x));
       return [...resto, ...valores.map((v, i) => ({
-        fluxo, beneficiario: benef, numero: i + 1, vencimento: datas[i], valor: v, forma: null,
+        fluxo, beneficiario: benef, numero: i + 1, vencimento: datas[i]!, valor: v, forma: null,
         status: "pendente", pago_em: null, observacao: null,
       }))];
     });

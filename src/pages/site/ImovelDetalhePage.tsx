@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { getRouteApi } from "@tanstack/react-router";
+import { Link, useParams } from "@/lib/router-compat";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import ContatoWhatsapp from "@/components/site/ContatoWhatsapp";
@@ -11,6 +12,8 @@ import { imagemOtimizada, srcSetOtimizado, IMG_GALERIA, IMG_HERO } from "@/lib/i
 import { linkWhatsApp } from "@/lib/siteConfig";
 import { buscarImovel, fichaImovel, localImovel, precoImovel } from "@/lib/siteImoveis";
 
+const rota = getRouteApi("/_publico/imovel/$id");
+
 /** Página de um imóvel do CRM: capa, apresentação, galeria e contato. */
 export default function ImovelDetalhePage() {
   const { id } = useParams<{ id: string }>();
@@ -19,10 +22,13 @@ export default function ImovelDetalhePage() {
   const [reproduzindo, setReproduzindo] = useState(false);
   const [ampliada, setAmpliada] = useState<number | null>(null);
 
+  // O servidor já entrega o imóvel com a página; aqui ele só é mantido atualizado.
+  const inicial = rota.useLoaderData();
   const consulta = useQuery({
     queryKey: ["site", "imovel", id],
     queryFn: () => id ? buscarImovel(id) : Promise.resolve(null),
     enabled: Boolean(id),
+    ...(inicial && inicial.id === id ? { initialData: inicial } : {}),
   });
   const imovel = consulta.data ?? null;
 

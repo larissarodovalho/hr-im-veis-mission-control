@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { Badge } from "@/components/ui/badge";
@@ -30,7 +30,7 @@ const prioridadeBadge = (p?: string | null) => {
     media: "bg-amber-500/10 text-amber-600 border-amber-500/30",
     baixa: "bg-muted text-muted-foreground",
   };
-  return map[p ?? "media"] ?? map.media;
+  return map[p ?? "media"] ?? map["media"];
 };
 
 function OpCard({
@@ -284,7 +284,7 @@ export default function Oportunidades() {
       o={o}
       cli={clienteDe(o)}
       vincs={imoveisPorOp[o.id] ?? []}
-      lastActionIso={lastAction[o.id]}
+      lastActionIso={lastAction[o.id]!}
       corretorNome={o.corretor_id ? corretores[o.corretor_id] ?? "—" : "—"}
       duplicada={duplicadasIds.has(o.id)}
       onClick={() => setSelected(o)}
@@ -429,7 +429,7 @@ export default function Oportunidades() {
           <div className="hidden md:flex gap-3 overflow-x-auto pb-4 flex-1 min-h-0">
             {ESTAGIOS.map((col) => {
               const cards = porEstagio(col.key);
-              const Icon = ESTAGIO_ICONS[col.key];
+              const Icon = ESTAGIO_ICONS[col.key]!;
               return (
                 <div key={col.key} className="w-[280px] shrink-0 flex flex-col min-h-0">
                   <div className="flex items-center gap-2 px-2 py-2">
@@ -451,7 +451,7 @@ export default function Oportunidades() {
             <div className="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4">
               {ESTAGIOS.map((col) => {
                 const count = porEstagio(col.key).length;
-                const Icon = ESTAGIO_ICONS[col.key];
+                const Icon = ESTAGIO_ICONS[col.key]!;
                 const active = mobileEstagio === col.key;
                 return (
                   <button

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { safeRows, safeCell } from "@/lib/csvSafe";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
@@ -462,7 +462,7 @@ export default function Accounts() {
     if (contactFilter !== "todos") {
       const days = parseInt(contactFilter, 10);
       const last = lastContactMap[a.id];
-      const tarefaFutura = nextTaskMap[a.id]?.prazo && new Date(nextTaskMap[a.id].prazo).getTime() >= Date.now();
+      const tarefaFutura = nextTaskMap[a.id]?.prazo && new Date(nextTaskMap[a.id]!.prazo).getTime() >= Date.now();
       if (!tarefaFutura) {
         if (!last) return false;
         const diffDays = (Date.now() - new Date(last).getTime()) / 86400000;
@@ -572,8 +572,8 @@ export default function Accounts() {
   };
 
   const runExport = () => {
-    if (!filtered.length) return toast.error("Nenhuma conta para exportar");
-    if (!exportCols.length) return toast.error("Selecione ao menos uma coluna");
+    if (!filtered.length) { toast.error("Nenhuma conta para exportar"); return; }
+    if (!exportCols.length) { toast.error("Selecione ao menos uma coluna"); return; }
     try { localStorage.setItem(COLS_KEY, JSON.stringify(exportCols)); } catch {}
     try { localStorage.setItem(FMT_KEY, exportFormat); } catch {}
     const rows = safeRows(buildExportRows(exportCols));
@@ -634,14 +634,14 @@ export default function Accounts() {
     const patch: Record<string, any> = { etapa_funil: etapa };
     // Saindo do cancelamento: limpa os campos de cancelamento
     if (conta?.etapa_funil === "contato_cancelado") {
-      patch.motivo_cancelamento = null;
-      patch.cancelado_em = null;
-      patch.cancelado_por = null;
+      patch["motivo_cancelamento"] = null;
+      patch["cancelado_em"] = null;
+      patch["cancelado_por"] = null;
     }
     // Entrando em Contato estabelecido: inicia a qualificação (pendente),
     // exceto se já houver oportunidade ativa vinculada
     if (etapa === "contato_estabelecido" && conta?.qualificacao_status !== "oportunidade_ativa") {
-      patch.qualificacao_status = "pendente";
+      patch["qualificacao_status"] = "pendente";
     }
     setAccounts((cur) => cur.map((a) => (a.id === id ? ({ ...a, ...patch } as Account) : a)));
     const { error } = await supabase.from("contas").update(patch as any).eq("id", id);
@@ -694,8 +694,8 @@ export default function Accounts() {
     const patch: Record<string, any> = { categoria: nova };
     const tags = new Set((catTarget.tags ?? []).filter((t) => !["carteira", "marketing"].includes(t.toLowerCase())));
     tags.add(nova);
-    patch.tags = Array.from(tags);
-    if (reiniciar) patch.etapa_funil = "a_contatar";
+    patch["tags"] = Array.from(tags);
+    if (reiniciar) patch["etapa_funil"] = "a_contatar";
     const { error } = await supabase.from("contas").update(patch as any).eq("id", id);
     if (error) {
       toast.error("Não foi possível transferir: " + error.message);
@@ -714,7 +714,7 @@ export default function Accounts() {
 
   const remove = async (id: string, name: string) => {
     const { error } = await supabase.from("contas").delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(`Conta "${name}" excluída`);
     setAccounts((prev) => prev.filter((a) => a.id !== id));
   };
@@ -918,7 +918,7 @@ export default function Accounts() {
       <AlterarCategoriaDialog
         open={!!catTarget}
         onOpenChange={(o) => { if (!o) setCatTarget(null); }}
-        contaNome={catTarget?.nome}
+        contaNome={catTarget?.nome!}
         categoriaAtual={catTarget ? categoriaDe(catTarget) : null}
         onConfirm={confirmarCategoria}
       />

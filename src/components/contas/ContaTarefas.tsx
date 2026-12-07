@@ -110,7 +110,7 @@ export default function ContaTarefas({ contaId, leadId, responsavelId }: Props) 
   };
 
   const salvar = async () => {
-    if (!form.titulo?.trim()) return toast.error("Informe um título");
+    if (!form.titulo?.trim()) { toast.error("Informe um título"); return; }
     setSaving(true);
     const payload = {
       titulo: form.titulo.trim(),
@@ -124,7 +124,7 @@ export default function ContaTarefas({ contaId, leadId, responsavelId }: Props) 
       ? await supabase.from("tarefas").update(payload).eq("id", editingId).select("id").maybeSingle()
       : await supabase.from("tarefas").insert({ ...payload, [entityCol]: entityId, status: "A fazer", created_by: userId }).select("id").maybeSingle();
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     if (saved?.id) {
       const trocouResp = anterior && (anterior.responsavel_id ?? null) !== payload.responsavel_id;
       (async () => {
@@ -141,14 +141,14 @@ export default function ContaTarefas({ contaId, leadId, responsavelId }: Props) 
   const toggle = async (t: Tarefa) => {
     const novo = t.status === "Concluída" ? "A fazer" : "Concluída";
     const { error } = await supabase.from("tarefas").update({ status: novo }).eq("id", t.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     if (t.prazo) pushAgenda(t.id, "update");
   };
 
   const excluir = async (id: string) => {
     if (!confirm("Excluir esta tarefa?")) return;
     const { error } = await supabase.from("tarefas").delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     pushAgenda(id, "delete");
   };
 
@@ -164,7 +164,7 @@ export default function ContaTarefas({ contaId, leadId, responsavelId }: Props) 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span className={`font-medium ${t.status === "Concluída" ? "line-through text-muted-foreground" : ""}`}>{t.titulo}</span>
-            <Badge variant="outline" className={PRIO_COLOR[t.prioridade] ?? PRIO_COLOR.Média}>{t.prioridade}</Badge>
+            <Badge variant="outline" className={PRIO_COLOR[t.prioridade] ?? PRIO_COLOR["Média"]}>{t.prioridade}</Badge>
             {t.oportunidade_id && t.conta_id && <Badge variant="outline" className="text-[10px]">Sincronizada com a oportunidade</Badge>}
             {atrasada && <Badge variant="outline" className="bg-rose-500/15 text-rose-700 border-rose-500/30"><AlertCircle className="h-3 w-3 mr-1" />Atrasada</Badge>}
           </div>

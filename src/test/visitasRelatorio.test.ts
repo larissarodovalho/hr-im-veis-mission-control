@@ -39,10 +39,10 @@ describe("relatório de visitas", () => {
       visita(null, "casa-3", "Realizada", { lead_id: "lead-1" }),
     ]);
     expect(r).toHaveLength(3);
-    expect(r[0].chave).toBe("conta:bia");
+    expect(r[0]!.chave).toBe("conta:bia");
     expect(r.map((c) => c.chave)).toContain("lead:lead-1");
     expect(r[0]).toMatchObject({ id: "bia", tipo: "conta", corretores: ["jorge", "douglas"] });
-    expect(r[0].imoveisVisitados).toHaveLength(2);
+    expect(r[0]!.imoveisVisitados).toHaveLength(2);
   });
 
   it("por imóvel, conta visitas válidas e clientes diferentes", () => {

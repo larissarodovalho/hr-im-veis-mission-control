@@ -16,7 +16,7 @@ import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
 import { Calendar as CalendarIcon, Phone, Video, MapPin, MessageCircle, Plus, Ban, Sparkles, Trash2, Pencil, Save, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { SearchableSelect } from "@/components/SearchableSelect";
 
 type Compromisso = {
@@ -461,17 +461,17 @@ export default function Schedule() {
 
   const criarCompromisso = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!novo.titulo || !novo.agendada_para) return toast.error("Preencha título e data/hora");
+    if (!novo.titulo || !novo.agendada_para) { toast.error("Preencha título e data/hora"); return; }
     const start = new Date(novo.agendada_para);
 
     // Calcular ocorrências (única ou recorrente)
     let datas: Date[] = [start];
     if (novo.recorrencia !== "nenhuma") {
-      if (!novo.recorrencia_ate) return toast.error("Informe a data final da repetição");
+      if (!novo.recorrencia_ate) { toast.error("Informe a data final da repetição"); return; }
       const ate = new Date(novo.recorrencia_ate + "T23:59:59");
-      if (ate < start) return toast.error("A data final deve ser posterior à inicial");
+      if (ate < start) { toast.error("A data final deve ser posterior à inicial"); return; }
       datas = gerarOcorrencias(start, novo.recorrencia, ate);
-      if (datas.length === 0) return toast.error("Nenhuma ocorrência gerada no intervalo");
+      if (datas.length === 0) { toast.error("Nenhuma ocorrência gerada no intervalo"); return; }
     }
 
     // Conflitos
@@ -481,7 +481,7 @@ export default function Schedule() {
       const c = checkConflito(d, e2);
       if (c.conflito) conflitos.push(`${format(d, "dd/MM HH:mm", { locale: ptBR })} — ${c.razao}`);
     }
-    if (conflitos.length === datas.length) return toast.error("Todas as ocorrências conflitam: " + conflitos[0]);
+    if (conflitos.length === datas.length) { toast.error("Todas as ocorrências conflitam: " + conflitos[0]); return; }
     const datasOk = datas.filter((d) => {
       const e2 = new Date(d.getTime() + novo.duracao_min * 60000);
       return !checkConflito(d, e2).conflito;
@@ -507,7 +507,7 @@ export default function Schedule() {
     }));
 
     const { data: inserted, error } = await supabase.from("reunioes").insert(rows as any).select("id");
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
 
     // Push para Google Calendar (pessoal + compartilhada). Silencioso se falhar.
     for (const row of inserted ?? []) {
@@ -532,10 +532,10 @@ export default function Schedule() {
 
   const criarBloqueio = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!bloq.inicio || !bloq.fim) return toast.error("Informe início e fim");
+    if (!bloq.inicio || !bloq.fim) { toast.error("Informe início e fim"); return; }
     const inicio = new Date(bloq.inicio);
     const fim = new Date(bloq.fim);
-    if (fim <= inicio) return toast.error("Fim deve ser posterior ao início");
+    if (fim <= inicio) { toast.error("Fim deve ser posterior ao início"); return; }
     const { error } = await supabase.from("agenda_bloqueios" as any).insert({
       inicio: inicio.toISOString(),
       fim: fim.toISOString(),
@@ -543,7 +543,7 @@ export default function Schedule() {
       dia_inteiro: bloq.dia_inteiro,
       created_by: user?.id,
     });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Bloqueio criado");
     setBloq({ inicio: "", fim: "", motivo: "", dia_inteiro: false });
     setOpenBloqueio(false);
@@ -552,7 +552,7 @@ export default function Schedule() {
 
   const removerBloqueio = async (id: string) => {
     const { error } = await supabase.from("agenda_bloqueios" as any).delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Bloqueio removido");
     load();
   };
@@ -588,7 +588,7 @@ export default function Schedule() {
 
   const salvarEdicao = async () => {
     if (!editing) return;
-    if (!editForm.when) return toast.error("Informe data e hora");
+    if (!editForm.when) { toast.error("Informe data e hora"); return; }
     setSavingEdit(true);
     const { table, realId, entity } = parseId(editing.id);
     const whenISO = new Date(editForm.when).toISOString();
@@ -638,7 +638,7 @@ export default function Schedule() {
       error = res.error;
     }
     setSavingEdit(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Compromisso atualizado");
     supabase.functions.invoke("gcal-push", {
       body: { entity_type: entity, entity_id: realId, action: "update" },
@@ -655,7 +655,7 @@ export default function Schedule() {
     else if (table === "visitas") res = await supabase.from("visitas").update({ status: "Realizada" } as any).eq("id", realId);
     else if (table === "tarefas") res = await supabase.from("tarefas").update({ status: "Concluída" } as any).eq("id", realId);
     else res = await supabase.from("captacoes_imovel").update({ estagio: "concluido" } as any).eq("id", realId);
-    if (res?.error) return toast.error(res.error.message);
+    if (res?.error) { toast.error(res.error.message); return; }
     toast.success("Marcado como concluído");
     supabase.functions.invoke("gcal-push", { body: { entity_type: entity, entity_id: realId, action: "update" } }).catch(() => {});
     load();
@@ -672,7 +672,7 @@ export default function Schedule() {
     setSavingEdit(true);
     const { error } = await supabase.from(table).delete().eq("id", realId);
     setSavingEdit(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Compromisso excluído");
     supabase.functions.invoke("gcal-push", {
       body: { entity_type: entity, entity_id: realId, action: "delete" },
@@ -687,7 +687,7 @@ export default function Schedule() {
     setSavingEdit(true);
     const { error } = await supabase.from("reunioes").delete().eq("recorrencia_id", editing.recorrencia_id);
     setSavingEdit(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Série excluída");
     setEditing(null);
     load();

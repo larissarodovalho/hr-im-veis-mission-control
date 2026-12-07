@@ -26,12 +26,12 @@ export default function ImoveisMultiSelect({
         <PopoverTrigger asChild>
           <Button type="button" variant="outline" role="combobox" aria-expanded={open} aria-label="Imóveis da visita" className="w-full justify-between font-normal">
             <span className={cn("truncate", !value.length && "text-muted-foreground")}>
-              {value.length === 0 ? "Selecionar imóveis..." : value.length === 1 ? nome(value[0]) : `${value.length} imóveis selecionados`}
+              {value.length === 0 ? "Selecionar imóveis..." : value.length === 1 ? nome(value[0]!) : `${value.length} imóveis selecionados`}
             </span>
             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
+        <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" align="start">
           <Command>
             <CommandInput placeholder="Buscar por código ou nome..." />
             <CommandList>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
@@ -30,7 +30,7 @@ function colorFromName(name: string): string {
   const s = (name || "").trim();
   let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  return AVATAR_PALETTE[h % AVATAR_PALETTE.length];
+  return AVATAR_PALETTE[h % AVATAR_PALETTE.length]!;
 }
 
 type Conv = {
@@ -216,9 +216,9 @@ export default function WhatsApp() {
   const saveEditConv = async () => {
     if (!active || !editConv) return;
     const phone = normalizePhone(editConv.phone);
-    if (phone.length < 12) return toast.error("Telefone inválido");
+    if (phone.length < 12) { toast.error("Telefone inválido"); return; }
     const { error } = await supabase.from("whatsapp_conversations").update({ phone }).eq("id", active.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setActive({ ...active, phone });
     setConvs((items) => items.map((i) => i.id === active.id ? { ...i, phone } : i));
     setEditConv(null);
@@ -229,9 +229,9 @@ export default function WhatsApp() {
     if (!active) return;
     const id = active.id;
     const { error: msgErr } = await supabase.from("whatsapp_messages").delete().eq("conversation_id", id);
-    if (msgErr) return toast.error(msgErr.message);
+    if (msgErr) { toast.error(msgErr.message); return; }
     const { error } = await supabase.from("whatsapp_conversations").delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setConfirmDelete(false);
     setActive(null);
     setConvs((items) => items.filter((i) => i.id !== id));

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -26,7 +26,7 @@ export default function DocumentDetail() {
     setBusy(true);
     const { error } = await (supabase.from("signed_documents" as any) as any).delete().eq("id", id);
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Documento excluído");
     navigate("/crm/documentos");
   };
@@ -59,7 +59,7 @@ export default function DocumentDetail() {
   }, [id]);
 
   const downloadAsBlob = async (url: string | null, filename: string) => {
-    if (!url) return toast.error("Arquivo não disponível");
+    if (!url) { toast.error("Arquivo não disponível"); return; }
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error("Falha ao baixar PDF");
@@ -81,7 +81,7 @@ export default function DocumentDetail() {
     setBusy(true);
     const { error } = await supabase.functions.invoke("clicksign-resend-notification", { body: { signer_id: signerId } });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Notificação reenviada");
   };
 
@@ -90,7 +90,7 @@ export default function DocumentDetail() {
     setBusy(true);
     const { error } = await supabase.functions.invoke("clicksign-cancel-document", { body: { document_id: id } });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Documento cancelado");
     load();
   };
@@ -99,7 +99,7 @@ export default function DocumentDetail() {
     setBusy(true);
     const { data, error } = await supabase.functions.invoke("clicksign-download-signed", { body: { document_id: id } });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     const url = (data as any)?.url;
     await downloadAsBlob(url, `${doc?.name || "documento"}-assinado.pdf`);
   };
@@ -107,7 +107,7 @@ export default function DocumentDetail() {
   const downloadOriginal = async () => {
     if (!doc?.file_url) return;
     const { data, error } = await supabase.storage.from("signed-documents").createSignedUrl(doc.file_url, 3600);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     const raw = (data as any)?.signedUrl ?? (data as any)?.signedURL;
     const full = raw ? (raw.startsWith("http") ? raw : `${import.meta.env.VITE_SUPABASE_URL}/storage/v1${raw}`) : null;
     await downloadAsBlob(full, `${doc?.name || "documento"}.pdf`);

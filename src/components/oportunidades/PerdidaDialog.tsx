@@ -49,11 +49,11 @@ export default function PerdidaDialog({
   const set = (k: string, v: any) => setForm({ ...form, [k]: v });
 
   const confirmar = async () => {
-    if (!form.motivo) return toast.error("Selecione o motivo da perda");
-    if (form.motivo === "Outro" && !form.obs?.trim()) return toast.error("Descreva o motivo em Observação");
-    if (form.destino === "oportunidade_futura" && !form.proxima_data) return toast.error("Informe a data do próximo contato");
-    if (form.destino === "continuar_relacionamento" && !form.proxima_data) return toast.error("Informe a data da próxima ação");
-    if (form.destino === "contato_cancelado" && !form.motivo_cancelamento?.trim()) return toast.error("Informe o motivo do cancelamento da conta");
+    if (!form.motivo) { toast.error("Selecione o motivo da perda"); return; }
+    if (form.motivo === "Outro" && !form.obs?.trim()) { toast.error("Descreva o motivo em Observação"); return; }
+    if (form.destino === "oportunidade_futura" && !form.proxima_data) { toast.error("Informe a data do próximo contato"); return; }
+    if (form.destino === "continuar_relacionamento" && !form.proxima_data) { toast.error("Informe a data da próxima ação"); return; }
+    if (form.destino === "contato_cancelado" && !form.motivo_cancelamento?.trim()) { toast.error("Informe o motivo do cancelamento da conta"); return; }
     setSaving(true);
 
     const contaId = oportunidade.conta_id || (oportunidade.cliente_tipo === "conta" ? oportunidade.cliente_id : null);
@@ -66,7 +66,7 @@ export default function PerdidaDialog({
       encerrada_em: new Date().toISOString(),
       encerrada_por: user?.id,
     } as any).eq("id", oportunidade.id);
-    if (error) { setSaving(false); return toast.error(error.message); }
+    if (error) { setSaving(false); toast.error(error.message); return; }
 
     // Destino da conta (categoria original preservada em todos os casos)
     if (contaId) {

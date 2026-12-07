@@ -35,8 +35,8 @@ export default function ContaCancelarDialog({ open, onOpenChange, contaNome, onC
   }, [open]);
 
   const confirm = async () => {
-    if (!motivo) return toast.error("Selecione o motivo do cancelamento");
-    if (motivo === "Outro" && !outro.trim()) return toast.error("Descreva o motivo");
+    if (!motivo) { toast.error("Selecione o motivo do cancelamento"); return; }
+    if (motivo === "Outro" && !outro.trim()) { toast.error("Descreva o motivo"); return; }
     const motivoFinal = motivo === "Outro" ? `Outro: ${outro.trim()}` : motivo;
     setSaving(true);
     try {

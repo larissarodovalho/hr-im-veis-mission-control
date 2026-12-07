@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -136,8 +136,8 @@ export default function ContaAgendamentosList({ contaId, refreshKey = 0 }: { con
   const excluirVisita = async (it: Item) => {
     if (!window.confirm("Excluir esta visita? Ela sai do histórico do cliente, da agenda e dos relatórios. Esta ação não pode ser desfeita.")) return;
     const { data, error } = await supabase.from("visitas").delete().eq("id", it.id).select("id");
-    if (error) return toast.error(error.message);
-    if (!data?.length) return toast.error("Você não tem permissão para excluir esta visita.");
+    if (error) { toast.error(error.message); return; }
+    if (!data?.length) { toast.error("Você não tem permissão para excluir esta visita."); return; }
     toast.success("Visita excluída");
     supabase.functions.invoke("gcal-push", {
       body: { entity_type: "visita", entity_id: it.id, action: "delete" },
@@ -147,10 +147,10 @@ export default function ContaAgendamentosList({ contaId, refreshKey = 0 }: { con
 
   const saveEdit = async () => {
     if (!editing) return;
-    if (!form.when) return toast.error("Informe data e hora");
+    if (!form.when) { toast.error("Informe data e hora"); return; }
     if (editing.kind === "visita") {
       const quando = fromCuiabaInputValue(form.when);
-      if (!quando) return toast.error("Informe data e hora");
+      if (!quando) { toast.error("Informe data e hora"); return; }
       setSaving(true);
       const { error } = await supabase
         .from("visitas")
@@ -162,7 +162,7 @@ export default function ContaAgendamentosList({ contaId, refreshKey = 0 }: { con
         })
         .eq("id", editing.id);
       setSaving(false);
-      if (error) return toast.error(error.message);
+      if (error) { toast.error(error.message); return; }
       toast.success("Visita atualizada");
       supabase.functions.invoke("gcal-push", {
         body: { entity_type: "visita", entity_id: editing.id, action: "update" },
@@ -182,7 +182,7 @@ export default function ContaAgendamentosList({ contaId, refreshKey = 0 }: { con
       })
       .eq("id", editing.id);
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Captação atualizada");
     supabase.functions.invoke("gcal-push", {
       body: { entity_type: "captacao", entity_id: editing.id, action: "update" },
@@ -259,8 +259,8 @@ export default function ContaAgendamentosList({ contaId, refreshKey = 0 }: { con
                     <div className="flex items-center gap-3 mt-2" data-testid="visita-imovel">
                       {dadosImoveis[it.imovelId]?.foto ? (
                         <img
-                          src={imagemOtimizada(dadosImoveis[it.imovelId].foto, { width: 240, quality: 70 })}
-                          alt={dadosImoveis[it.imovelId].rotulo}
+                          src={imagemOtimizada(dadosImoveis[it.imovelId]!.foto, { width: 240, quality: 70 })}
+                          alt={dadosImoveis[it.imovelId]!.rotulo}
                           loading="lazy"
                           decoding="async"
                           className="h-16 w-24 shrink-0 rounded-md border bg-muted object-cover"
@@ -273,7 +273,7 @@ export default function ContaAgendamentosList({ contaId, refreshKey = 0 }: { con
                       <div className="min-w-0 text-sm">
                         <p className="font-medium">{dadosImoveis[it.imovelId]?.rotulo ?? "Imóvel"}</p>
                         <p className="text-muted-foreground">
-                          {dadosImoveis[it.imovelId]?.valor ? formatBRL(dadosImoveis[it.imovelId].valor) : "Valor não informado"}
+                          {dadosImoveis[it.imovelId]?.valor ? formatBRL(dadosImoveis[it.imovelId]!.valor) : "Valor não informado"}
                         </p>
                       </div>
                     </div>

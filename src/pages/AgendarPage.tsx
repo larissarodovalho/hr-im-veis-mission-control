@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Calendar } from "@/components/ui/calendar";
 import { ptBR } from "date-fns/locale";
@@ -126,8 +126,8 @@ export default function AgendarPage() {
 
   useEffect(() => {
     if (!selectedDay && availableDays.length > 0) {
-      const [y, m, d] = availableDays[0].split("-").map(Number);
-      setSelectedDay(new Date(y, m - 1, d));
+      const [y, m, d] = availableDays[0]!.split("-").map(Number);
+      setSelectedDay(new Date(y!, m! - 1, d));
     }
   }, [availableDays, selectedDay]);
 

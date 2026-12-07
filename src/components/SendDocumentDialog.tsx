@@ -63,14 +63,14 @@ export default function SendDocumentDialog({ open, onOpenChange, leadId, contaId
   });
 
   const submit = async () => {
-    if (!name.trim()) return toast.error("Informe o nome do documento");
-    if (!file) return toast.error("Selecione o PDF");
-    if (file.type !== "application/pdf") return toast.error("Apenas PDF é aceito");
-    if (file.size > 15 * 1024 * 1024) return toast.error("PDF deve ter no máximo 15MB");
+    if (!name.trim()) { toast.error("Informe o nome do documento"); return; }
+    if (!file) { toast.error("Selecione o PDF"); return; }
+    if (file.type !== "application/pdf") { toast.error("Apenas PDF é aceito"); return; }
+    if (file.size > 15 * 1024 * 1024) { toast.error("PDF deve ter no máximo 15MB"); return; }
     for (const s of signers) {
-      if (!s.name.trim() || !s.email.trim()) return toast.error("Todos os signatários precisam de nome e e-mail");
+      if (!s.name.trim() || !s.email.trim()) { toast.error("Todos os signatários precisam de nome e e-mail"); return; }
       const parts = s.name.trim().split(/\s+/).filter((p) => p.length >= 2);
-      if (parts.length < 2) return toast.error(`"${s.name}" precisa ter nome e sobrenome (ex: João Silva)`);
+      if (parts.length < 2) { toast.error(`"${s.name}" precisa ter nome e sobrenome (ex: João Silva)`); return; }
     }
     setLoading(true);
     try {

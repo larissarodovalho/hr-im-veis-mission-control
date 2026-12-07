@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { imagemOtimizada, IMG_CARD } from "@/lib/imagemOtimizada";
 import { formatBRL } from "@/lib/format";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -80,7 +80,7 @@ export default function Imoveis() {
     setPdfId(i.id);
     try {
       const cfg = await carregarConfigApresentacao(i.id);
-      await gerarPdfApresentacao(i, cfg, { nome: profile?.nome, telefone: profile?.telefone, email: profile?.email });
+      await gerarPdfApresentacao(i, cfg, { nome: profile?.nome!, telefone: profile?.telefone!, email: profile?.email! });
     } catch (e: any) {
       toast.error(e?.message || "Erro ao gerar o PDF");
     } finally {
@@ -805,8 +805,8 @@ export default function Imoveis() {
         open={!!viewing}
         onOpenChange={(v) => { if (!v) setViewing(null); }}
         imovel={viewing}
-        corretorNome={viewing ? profiles[viewing.corretor_id] : undefined}
-        proprietarioNome={viewing ? contas[viewing.proprietario_id] : undefined}
+        corretorNome={(viewing ? profiles[viewing.corretor_id] : undefined)!}
+        proprietarioNome={(viewing ? contas[viewing.proprietario_id] : undefined)!}
       />
     </div>
   );

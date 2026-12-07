@@ -47,7 +47,7 @@ export default function ApresentacaoImovelDialog({ open, onOpenChange, imovel, o
           exibir_valor_padrao: exibirValor,
           localizacao_padrao: localizacao,
         },
-        { nome: profile?.nome, telefone: profile?.telefone, email: profile?.email },
+        { nome: profile?.nome!, telefone: profile?.telefone!, email: profile?.email! },
       );
     } catch (e: any) {
       toast.error(e?.message || "Erro ao gerar o PDF");
