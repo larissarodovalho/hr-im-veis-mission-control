@@ -72,7 +72,7 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
           </div>
         )}
         {categoria === "lancamentos" && (
-          <GaleriasEmpreendimentos ampliar itens={LANCAMENTOS_SINOP} contato={contatoLancamento}
+          <GaleriasEmpreendimentos itens={LANCAMENTOS_SINOP} contato={contatoLancamento}
             origem="Fotos e imagens ilustrativas dos empreendimentos: Athenas Empreendimentos, Raízes, Expand Construtora, PZ Empreendimentos, Maison Monet e Gran Incorporadora. Disponibilidade e valores sob consulta." />
         )}
         {!soVitrine && (<>
