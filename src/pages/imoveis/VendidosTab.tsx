@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
+import { consultarProprietariosImoveis, type ProprietarioImovel } from "@/lib/imovelProprietarios";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -39,22 +40,25 @@ export default function VendidosTab() {
   const [openDialog, setOpenDialog] = useState(false);
   const [editing, setEditing] = useState<any | null>(null);
   const [viewing, setViewing] = useState<any | null>(null);
-  const [contas, setContas] = useState<Record<string, string>>({});
+  const [proprietarios, setProprietarios] = useState<Record<string, ProprietarioImovel>>({});
 
   const load = async () => {
-    const [vRes, iRes, pRes, cRes] = await Promise.all([
+    const [vRes, iRes, pRes] = await Promise.all([
       supabase.from("vendas").select("*").order("data_venda", { ascending: false }),
       supabase.from("imoveis").select("*"),
       supabase.from("profiles").select("user_id,nome,avatar_url"),
-      supabase.from("contas").select("id,nome"),
     ]);
     setVendas(vRes.data ?? []);
     const im: Record<string, any> = {}; (iRes.data ?? []).forEach((i: any) => { im[i.id] = i; });
     setImoveis(im);
     const pm: Record<string, any> = {}; (pRes.data ?? []).forEach((p: any) => { pm[p.user_id] = p; });
     setProfiles(pm);
-    const cm: Record<string, string> = {}; (cRes.data ?? []).forEach((c: any) => { cm[c.id] = c.nome; });
-    setContas(cm);
+    try {
+      setProprietarios(await consultarProprietariosImoveis((iRes.data ?? []).map(i => i.id)));
+    } catch {
+      setProprietarios({});
+      toast.error("Não foi possível consultar os proprietários dos imóveis.");
+    }
   };
   useEffect(() => {
     load();
@@ -307,7 +311,7 @@ export default function VendidosTab() {
         onOpenChange={(v) => { if (!v) setViewing(null); }}
         imovel={viewing}
         corretorNome={viewing ? profiles[viewing.corretor_id]?.nome : undefined}
-        proprietarioNome={(viewing ? contas[viewing.proprietario_id] : undefined)!}
+        proprietario={viewing ? proprietarios[viewing.id] : undefined}
       />
     </div>
   );

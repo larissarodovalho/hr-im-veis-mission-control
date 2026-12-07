@@ -1,5 +1,11 @@
 # Roadmap
 
+## Proprietários para corretores
+
+- [x] Consulta restrita de nome e telefone para todos os corretores ativos sem ampliar acesso às contas.
+- [x] Mostrar proprietário e telefone clicável nos cartões e detalhes do CRM.
+- [ ] Testar permissões e conferir o fluxo com corretor autenticado.
+
 ## Vitrine de terrenos de Sinop
 
 - [x] Exibir oito empreendimentos entregues da JMD em galerias, sem criar imóveis no CRM.

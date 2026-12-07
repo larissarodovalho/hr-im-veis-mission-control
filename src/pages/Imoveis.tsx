@@ -10,6 +10,8 @@ import { imagemOtimizada, IMG_CARD } from "@/lib/imagemOtimizada";
 import { formatBRL } from "@/lib/format";
 import { Link, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
+import { consultarProprietariosImoveis, type ProprietarioImovel } from "@/lib/imovelProprietarios";
+import ProprietarioContato from "@/components/imoveis/ProprietarioContato";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -74,7 +76,7 @@ export default function Imoveis() {
   };
 
   const [profiles, setProfiles] = useState<Record<string, string>>({});
-  const [contas, setContas] = useState<Record<string, string>>({});
+  const [proprietarios, setProprietarios] = useState<Record<string, ProprietarioImovel>>({});
   const [pdfId, setPdfId] = useState<string | null>(null);
   const baixarPdf = async (i: Imovel) => {
     setPdfId(i.id);
@@ -113,13 +115,12 @@ export default function Imoveis() {
     const lm: Record<string, Lead> = {};
     (ldRes.data ?? []).forEach((l: any) => { lm[l.id] = l; });
     setLeads(lm);
-    const ids = Array.from(new Set((imRes.data ?? []).map((i: any) => i.proprietario_id).filter(Boolean)));
-    const cmap: Record<string, string> = {};
-    for (let k = 0; k < ids.length; k += 200) {
-      const { data } = await supabase.from("contas").select("id,nome").in("id", ids.slice(k, k + 200));
-      (data ?? []).forEach((c: any) => { cmap[c.id] = c.nome; });
+    try {
+      setProprietarios(await consultarProprietariosImoveis((imRes.data ?? []).map(i => i.id)));
+    } catch {
+      setProprietarios({});
+      toast.error("Não foi possível consultar os proprietários dos imóveis.");
     }
-    setContas(cmap);
   };
 
   useEffect(() => {
@@ -393,7 +394,7 @@ export default function Imoveis() {
         <Title i={i} />
         <div className="text-[11px] text-muted-foreground space-y-0.5">
           <div>Corretor: <span className="text-foreground">{profiles[i.corretor_id] || "—"}</span></div>
-          <div>Proprietário: <span className="text-foreground">{contas[i.proprietario_id] || "—"}</span></div>
+          <ProprietarioContato proprietario={proprietarios[i.id]} vinculado={Boolean(i.proprietario_id)} />
         </div>
         <div className="flex items-center justify-between pt-1">
           <Badge variant="secondary" className="text-[10px]">{i.finalidade} · {i.tipo}</Badge>
@@ -417,7 +418,7 @@ export default function Imoveis() {
         <Title i={i} />
         <div className="text-[11px] text-muted-foreground space-y-0.5">
           <div>Corretor: <span className="text-foreground">{profiles[i.corretor_id] || "—"}</span></div>
-          <div>Proprietário: <span className="text-foreground">{contas[i.proprietario_id] || "—"}</span></div>
+          <ProprietarioContato proprietario={proprietarios[i.id]} vinculado={Boolean(i.proprietario_id)} />
         </div>
         <div className="flex items-center justify-between pt-1">
           <Badge variant="secondary" className="text-[10px]">{i.finalidade} · {i.tipo}</Badge>
@@ -805,8 +806,8 @@ export default function Imoveis() {
         open={!!viewing}
         onOpenChange={(v) => { if (!v) setViewing(null); }}
         imovel={viewing}
-        corretorNome={(viewing ? profiles[viewing.corretor_id] : undefined)!}
-        proprietarioNome={(viewing ? contas[viewing.proprietario_id] : undefined)!}
+        corretorNome={viewing ? profiles[viewing.corretor_id] : undefined}
+        proprietario={viewing ? proprietarios[viewing.id] : undefined}
       />
     </div>
   );

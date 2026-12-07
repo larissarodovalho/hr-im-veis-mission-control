@@ -1,4 +1,6 @@
 import { formaPagamentoLabelComAnos } from "./FormasPagamento";
+import ProprietarioContato from "./ProprietarioContato";
+import type { ProprietarioImovel } from "@/lib/imovelProprietarios";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { imagemOtimizada, IMG_THUMB } from "@/lib/imagemOtimizada";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +14,7 @@ type Props = {
   onOpenChange: (v: boolean) => void;
   imovel: any | null;
   corretorNome?: string;
-  proprietarioNome?: string;
+  proprietario?: ProprietarioImovel;
 };
 
 const Field = ({ label, value }: { label: string; value: React.ReactNode }) => (
@@ -22,7 +24,7 @@ const Field = ({ label, value }: { label: string; value: React.ReactNode }) => (
   </div>
 );
 
-export default function DetalhesImovelDialog({ open, onOpenChange, imovel, corretorNome, proprietarioNome }: Props) {
+export default function DetalhesImovelDialog({ open, onOpenChange, imovel, corretorNome, proprietario }: Props) {
   if (!imovel) return null;
   const i = imovel;
   const endereco = [i.endereco, i.numero, i.complemento].filter(Boolean).join(", ");
@@ -131,7 +133,7 @@ export default function DetalhesImovelDialog({ open, onOpenChange, imovel, corre
 
           <div className="grid grid-cols-2 gap-3 pt-2 border-t">
             <Field label="Corretor" value={corretorNome} />
-            <Field label="Proprietário" value={proprietarioNome} />
+            <div className="text-sm"><ProprietarioContato proprietario={proprietario} vinculado={Boolean(i.proprietario_id)} /></div>
           </div>
         </div>
 

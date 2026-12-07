@@ -5313,6 +5313,14 @@ export type Database = {
           responsavel_nome: string
         }[]
       }
+      consultar_proprietarios_imoveis: {
+        Args: { p_imovel_ids: string[] }
+        Returns: {
+          imovel_id: string
+          nome: string
+          telefone: string
+        }[]
+      }
       conta_da_oportunidade: { Args: { _op_id: string }; Returns: string }
       conta_tem_captacao: { Args: { _conta_id: string }; Returns: boolean }
       criar_notificacao: {
