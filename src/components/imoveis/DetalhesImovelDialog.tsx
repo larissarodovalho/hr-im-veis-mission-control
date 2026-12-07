@@ -13,8 +13,8 @@ type Props = {
   open: boolean;
   onOpenChange: (v: boolean) => void;
   imovel: any | null;
-  corretorNome?: string;
-  proprietario?: ProprietarioImovel;
+  corretorNome: string | undefined;
+  proprietario: ProprietarioImovel | undefined;
 };
 
 const Field = ({ label, value }: { label: string; value: React.ReactNode }) => (
