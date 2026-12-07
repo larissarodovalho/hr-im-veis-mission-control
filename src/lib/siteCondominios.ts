@@ -1,4 +1,16 @@
 import { linkWhatsApp } from "@/lib/siteConfig";
+import blend_1 from "@/assets/lancamentos/blend-1.webp.asset.json";
+import blend_2 from "@/assets/lancamentos/blend-2.webp.asset.json";
+import blend_3 from "@/assets/lancamentos/blend-3.webp.asset.json";
+import blend_4 from "@/assets/lancamentos/blend-4.webp.asset.json";
+import blend_5 from "@/assets/lancamentos/blend-5.webp.asset.json";
+import blend_6 from "@/assets/lancamentos/blend-6.webp.asset.json";
+import blend_7 from "@/assets/lancamentos/blend-7.webp.asset.json";
+import blend_8 from "@/assets/lancamentos/blend-8.webp.asset.json";
+import blend_9 from "@/assets/lancamentos/blend-9.webp.asset.json";
+import blend_10 from "@/assets/lancamentos/blend-10.webp.asset.json";
+import blend_11 from "@/assets/lancamentos/blend-11.webp.asset.json";
+import blend_12 from "@/assets/lancamentos/blend-12.webp.asset.json";
 import carpe_diem_1 from "@/assets/condominios/carpe-diem-1.webp.asset.json";
 import carpe_diem_2 from "@/assets/condominios/carpe-diem-2.webp.asset.json";
 import carpe_diem_3 from "@/assets/condominios/carpe-diem-3.webp.asset.json";
@@ -225,6 +237,7 @@ export const LANCAMENTOS_SINOP = [
   { nome: "Parque Sinop", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_parque_sinop_1.url, l_parque_sinop_2.url, l_parque_sinop_3.url], fotosExtras: [l_parque_sinop_x1.url, l_parque_sinop_x2.url, l_parque_sinop_x3.url] },
   { nome: "Maison Monet", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_maison_monet_1.url, l_maison_monet_2.url, l_maison_monet_3.url], fotosExtras: [l_maison_monet_x1.url, l_maison_monet_x2.url, l_maison_monet_x3.url, l_maison_monet_x4.url, l_maison_monet_x5.url, l_maison_monet_x6.url, l_maison_monet_x7.url, l_maison_monet_x8.url, l_maison_monet_x9.url] },
   { nome: "Duottori Residence", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [l_duottori_1.url, l_duottori_2.url, l_duottori_3.url], fotosExtras: [l_duottori_x1.url, l_duottori_x2.url] },
+  { nome: "Edifício Blend Home & Business", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [blend_1.url, blend_2.url, blend_3.url], fotosExtras: [blend_4.url, blend_5.url, blend_6.url, blend_7.url, blend_8.url, blend_9.url, blend_10.url, blend_11.url, blend_12.url] },
 ] as const;
 
 export function contatoLancamento(nome: string): string {

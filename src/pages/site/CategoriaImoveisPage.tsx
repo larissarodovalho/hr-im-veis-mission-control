@@ -73,7 +73,7 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
         )}
         {categoria === "lancamentos" && (
           <GaleriasEmpreendimentos itens={LANCAMENTOS_SINOP} contato={contatoLancamento}
-            origem="Fotos e imagens ilustrativas dos empreendimentos: Athenas Empreendimentos, Raízes, Expand Construtora, PZ Empreendimentos, Maison Monet e Gran Incorporadora. Disponibilidade e valores sob consulta." />
+            origem="Fotos e imagens ilustrativas dos empreendimentos: Athenas Empreendimentos, Raízes, Expand Construtora, PZ Empreendimentos, Maison Monet, Gran Incorporadora e Accion / Tigre Investimentos (Blend). Disponibilidade e valores sob consulta." />
         )}
         {!soVitrine && (<>
         <div className="site-filtros" role="group" aria-label="Filtros de imóveis">

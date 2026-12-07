@@ -1,5 +1,10 @@
 # Roadmap
 
+## Edifício Blend em Lançamentos
+
+- [x] Adicionar doze imagens oficiais do Blend na vitrine, com foto ampliada e WhatsApp.
+- [x] Conferir todas as imagens, galeria e contato no computador e celular; cinco testes passaram.
+
 ## Uatumã em Terrenos
 
 - [x] Adicionar o Condomínio Praia Uatumã com fotos oficiais, galeria ampliada e WhatsApp, sem alterar Maison Monet.
