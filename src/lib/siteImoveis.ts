@@ -61,7 +61,7 @@ export type FiltroCategoria =
 
 /** Categorias por tipo seguem o tipo cadastrado; as demais, só a classificação marcada no CRM, nunca preço ou destaque. */
 const FILTROS_CATEGORIA: Record<CategoriaSite, FiltroCategoria> = {
-  casas: { coluna: "tipo", valores: ["Casa", "Sobrado"] },
+  casas: { coluna: "tipo", valores: ["Casa", "Sobrado", "Em obras"] },
   apartamentos: { coluna: "tipo", valores: ["Apartamento"] },
   lotes: { coluna: "tipo", valores: ["Terreno", "Lote"] },
   oportunidades: { coluna: "oportunidade", valor: true },

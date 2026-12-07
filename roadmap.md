@@ -1,5 +1,10 @@
 # Roadmap
 
+## Em obras
+
+- [x] Adicionar Em obras após Sobrado nas abas de Casas e nos tipos do cadastro/edição do CRM.
+- [x] Validar o filtro do site e a seleção no cadastro/edição do CRM; 30 testes passaram, sem alterar imóveis reais.
+
 ## WhatsApp do site — chatbot
 
 - [x] Unificar botões do site para a central oficial e corrigir Solicitar visita.

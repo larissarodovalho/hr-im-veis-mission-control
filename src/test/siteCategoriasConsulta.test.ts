@@ -46,7 +46,7 @@ describe("consulta de oportunidades do site", () => {
   });
   it("mantém busca de casas pelo tipo sem depender da classificação", async () => {
     await buscarImoveisCategoria("casas");
-    expect(banco.consulta.in).toHaveBeenCalledWith("tipo", ["Casa", "Sobrado"]);
+    expect(banco.consulta.in).toHaveBeenCalledWith("tipo", ["Casa", "Sobrado", "Em obras"]);
     expect(banco.consulta.eq).not.toHaveBeenCalled();
   });
   it("busca oportunidades além do primeiro lote sem perder imóveis", async () => {

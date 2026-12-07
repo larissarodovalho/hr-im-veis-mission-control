@@ -31,3 +31,4 @@
 - Build link previews in route `head()` from loader data (`src/lib/siteImovelPrevia.ts` for `/imovel/$id`, `previaLink.functions.ts` for `/l/$token`, bots only), with the cover photo at 1200x630; the root keeps the default image, because WhatsApp reads only server HTML and a temporary link must not count a preview as a visit.
 - Style with Tailwind v4 in `src/styles.css` (tokens stay HSL triplets read as `hsl(var(--x))`; v3 shadow/blur/ring defaults are pinned in `@theme`), because the CRM was designed on v3 values.
 - Keep `react-day-picker` on v8, because `calendar.tsx` and its call sites use the v8 API.
+- Represent the houses subfilter for construction listings with the shared CRM property type option, included in the public houses query, so create/edit and public filtering use the same stored value without changing availability.

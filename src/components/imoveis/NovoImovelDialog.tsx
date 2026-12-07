@@ -27,6 +27,7 @@ interface Props {
 export const TIPOS_IMOVEL = [
   "Casa",
   "Sobrado",
+  "Em obras",
   "Apartamento",
   "Cobertura",
   "Kitnet/Studio",

@@ -75,8 +75,17 @@ describe("categorias públicas do CRM", () => {
     expect(pertenceCategoria("Apartamento", "apartamentos", false, true)).toBe(true);
     expect(pertenceCategoria("Apartamento", "oportunidades", false, true)).toBe(false);
   });
-  it("casas inclui Casa e Sobrado, nunca Apartamento ou Terreno", () => {
-    expect(["Casa", "Sobrado", "Apartamento", "Terreno"].filter(tipo => pertenceCategoria(tipo, "casas"))).toEqual(["Casa", "Sobrado"]);
+  it("casas inclui Casa, Sobrado e Em obras, nunca Apartamento ou Terreno", () => {
+    expect(["Casa", "Sobrado", "Em obras", "Apartamento", "Terreno"].filter(tipo => pertenceCategoria(tipo, "casas"))).toEqual(["Casa", "Sobrado", "Em obras"]);
+  });
+  it("Em obras filtra somente imóveis cadastrados com esse tipo no CRM", () => {
+    const itens = [
+      { id: "obra", tipo: "Em obras", bairro: "Centro", valor: 1500000 },
+      { id: "casa", tipo: "Casa", bairro: "Centro", valor: 1500000 },
+      { id: "sobrado", tipo: "Sobrado", bairro: "Centro", valor: 1500000 },
+    ];
+    expect(filtrarImoveisSite(itens, "Centro", 1000000, 2000000, "Em obras").map(i => i.id)).toEqual(["obra"]);
+    expect(filtrarImoveisSite(itens, "", null, null).map(i => i.id)).toEqual(["obra", "casa", "sobrado"]);
   });
   it("apartamentos inclui apenas Apartamento", () => {
     expect(["Casa", "Sobrado", "Apartamento", "Terreno"].filter(tipo => pertenceCategoria(tipo, "apartamentos"))).toEqual(["Apartamento"]);

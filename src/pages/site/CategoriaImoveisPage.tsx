@@ -12,7 +12,7 @@ import { linkWhatsApp, SITE_MENU } from "@/lib/siteConfig";
 /** Só Casas tem subtipos; as demais seções trocam de página pela fileira do menu. */
 function abasDaCategoria(categoria: CategoriaSite) {
   return categoria === "casas"
-    ? [{ valor: "Todos", rotulo: "todos" }, { valor: "Casa", rotulo: "casa" }, { valor: "Sobrado", rotulo: "sobrado" }]
+    ? [{ valor: "Todos", rotulo: "todos" }, { valor: "Casa", rotulo: "casa" }, { valor: "Sobrado", rotulo: "sobrado" }, { valor: "Em obras", rotulo: "em obras" }]
     : [];
 }
 
