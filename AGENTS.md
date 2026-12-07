@@ -4,7 +4,7 @@
 
 - Read owner name and phone through consultar_proprietarios_imoveis, keyed by property ID and restricted to active staff matching the property SELECT roles; never broaden contas RLS or return owners in public payloads, because property consultation must not expose full client records.
 
-- Keep the delivered-development showcase separate from CRM property records, with CDN asset pointers and native WhatsApp links derived from siteConfig, because informative galleries do not establish lot availability or prices.
+- Keep the development showcase on Terrenos (delivered or not, flagged by `entregue`) separate from CRM property records, with CDN asset pointers and native WhatsApp links derived from siteConfig, because informative galleries do not establish lot availability or prices.
 
 - Share slideshow timing through `ControleFotos` for the property cover and enlarged viewer; start only on explicit play and clean up timers on pause/unmount so photos never advance without consent.
 

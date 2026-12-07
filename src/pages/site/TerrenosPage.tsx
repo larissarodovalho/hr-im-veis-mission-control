@@ -10,7 +10,7 @@ export default function TerrenosPage() {
     <>
       <section className="site-secao site-topo-interno">
         <h1 className="site-titulo">terrenos</h1>
-        <p className="site-abertura">Condomínios e bairros planejados entregues em Sinop.</p>
+        <p className="site-abertura">Condomínios e bairros planejados em Sinop e região.</p>
         <nav className="mt-10 flex justify-center gap-x-8 gap-y-3 flex-wrap" aria-label="Seções de imóveis">
           {SITE_MENU.map(({ rotulo, para }) => (
             <NavLink key={para} to={para} className="site-link border-b-transparent aria-[current=page]:border-current">{rotulo}</NavLink>
@@ -21,7 +21,7 @@ export default function TerrenosPage() {
             <article key={condominio.nome} className="site-condominio" aria-label={condominio.nome}>
               <header className="site-condominio-titulo">
                 <h2>{condominio.nome}</h2>
-                <p>Sinop · MT — entregue</p>
+                <p>{condominio.local}{condominio.entregue ? " — entregue" : ""}</p>
               </header>
               <div className="site-condominio-fotos" aria-label={`Galeria de ${condominio.nome}`}>
                 {condominio.fotos.map((foto, n) => (
@@ -36,7 +36,7 @@ export default function TerrenosPage() {
             </article>
           ))}
         </div>
-        <p className="site-condominios-origem">Fotos dos empreendimentos: JMD Hamoa Urbanismo. Disponibilidade de terrenos sob consulta.</p>
+        <p className="site-condominios-origem">Fotos e imagens ilustrativas dos empreendimentos: JMD Hamoa Urbanismo, Bravante Urbanismo, Oásis da Amazônia, Bussolaro e Dilceu Dal Bosco. Disponibilidade de terrenos sob consulta.</p>
       </section>
       <section className="site-secao site-secao-branca" id="contato">
         <h2 className="site-titulo">fale conosco</h2>
