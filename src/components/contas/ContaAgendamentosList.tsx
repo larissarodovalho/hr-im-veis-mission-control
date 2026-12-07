@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { CalendarClock, Calendar, Phone, MapPin, ExternalLink, Camera, Pencil, Save, Trash2 } from "lucide-react";
+import { CalendarClock, Calendar, Phone, MapPin, ExternalLink, Camera, Pencil, Save, Trash2, Home } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
@@ -16,6 +16,8 @@ import { useRole } from "@/hooks/useRole";
 import { SearchableSelect } from "@/components/SearchableSelect";
 import { useImoveisOpcoes, rotuloImovel } from "@/hooks/useImoveisOpcoes";
 import { contarVisitas, STATUS_VISITA } from "@/lib/visitasRelatorio";
+import { imagemOtimizada } from "@/lib/imagemOtimizada";
+import { formatBRL } from "@/lib/format";
 import { toCuiabaInputValue, fromCuiabaInputValue } from "@/lib/datetime";
 
 type Item = {
@@ -46,7 +48,7 @@ export default function ContaAgendamentosList({ contaId, refreshKey = 0 }: { con
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<Item | null>(null);
   const [form, setForm] = useState<{ when: string; notas: string; estagio: string; imovelId: string }>({ when: "", notas: "", estagio: "agendada", imovelId: "none" });
-  const [nomesImoveis, setNomesImoveis] = useState<Record<string, string>>({});
+  const [dadosImoveis, setDadosImoveis] = useState<Record<string, { rotulo: string; valor: number | null; foto: string | null }>>({});
   const imoveis = useImoveisOpcoes(editing?.kind === "visita");
   const [saving, setSaving] = useState(false);
   const { isAdmin, isGestor } = useRole();
@@ -98,8 +100,8 @@ export default function ContaAgendamentosList({ contaId, refreshKey = 0 }: { con
 
     const imovelIds = [...new Set(((visitas as any[]) ?? []).map((v) => v.imovel_id).filter(Boolean))];
     if (imovelIds.length) {
-      const { data: ims } = await supabase.from("imoveis").select("id, codigo, titulo").in("id", imovelIds);
-      setNomesImoveis(Object.fromEntries((ims ?? []).map((i) => [i.id, rotuloImovel(i)])));
+      const { data: ims } = await supabase.from("imoveis").select("id, codigo, titulo, valor, fotos").in("id", imovelIds);
+      setDadosImoveis(Object.fromEntries((ims ?? []).map((i) => [i.id, { rotulo: rotuloImovel(i), valor: i.valor ?? null, foto: i.fotos?.[0] ?? null }])));
     }
 
     setItems(all);
@@ -253,11 +255,31 @@ export default function ContaAgendamentosList({ contaId, refreshKey = 0 }: { con
                   </div>
                 </div>
                 {it.kind === "visita" && (
-                  <p className="text-sm mt-1">
-                    {it.imovelId
-                      ? <span className="font-medium">{nomesImoveis[it.imovelId] ?? "Imóvel"}</span>
-                      : <span className="text-amber-700">Imóvel não informado — clique em Editar para vincular</span>}
-                  </p>
+                  it.imovelId ? (
+                    <div className="flex items-center gap-3 mt-2" data-testid="visita-imovel">
+                      {dadosImoveis[it.imovelId]?.foto ? (
+                        <img
+                          src={imagemOtimizada(dadosImoveis[it.imovelId].foto, { width: 240, quality: 70 })}
+                          alt={dadosImoveis[it.imovelId].rotulo}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-16 w-24 shrink-0 rounded-md border bg-muted object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-16 w-24 shrink-0 items-center justify-center rounded-md border bg-muted text-muted-foreground">
+                          <Home className="h-5 w-5" />
+                        </div>
+                      )}
+                      <div className="min-w-0 text-sm">
+                        <p className="font-medium">{dadosImoveis[it.imovelId]?.rotulo ?? "Imóvel"}</p>
+                        <p className="text-muted-foreground">
+                          {dadosImoveis[it.imovelId]?.valor ? formatBRL(dadosImoveis[it.imovelId].valor) : "Valor não informado"}
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-sm mt-1 text-amber-700">Imóvel não informado — clique em Editar para vincular</p>
+                  )
                 )}
                 {it.subtitle && <p className="text-xs text-muted-foreground mt-1">{it.subtitle}</p>}
                 {it.notes && <p className="text-sm mt-1 whitespace-pre-wrap">{it.notes}</p>}
