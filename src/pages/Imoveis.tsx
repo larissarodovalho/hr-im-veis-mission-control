@@ -12,6 +12,7 @@ import { Link, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { consultarProprietariosImoveis, type ProprietarioImovel } from "@/lib/imovelProprietarios";
 import ProprietarioContato from "@/components/imoveis/ProprietarioContato";
+import PrecoImovel from "@/components/imoveis/PrecoImovel";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -396,9 +397,9 @@ export default function Imoveis() {
           <div>Corretor: <span className="text-foreground">{profiles[i.corretor_id] || "—"}</span></div>
           <ProprietarioContato proprietario={proprietarios[i.id]} vinculado={Boolean(i.proprietario_id)} />
         </div>
-        <div className="flex items-center justify-between pt-1">
+        <div className="flex flex-wrap items-start justify-between gap-2 pt-1">
           <Badge variant="secondary" className="text-[10px]">{i.finalidade} · {i.tipo}</Badge>
-          <span className="font-semibold text-primary">{fmt(i.valor)}</span>
+          <PrecoImovel imovel={i} />
         </div>
         <Button size="sm" className="w-full mt-2" onClick={() => setPropostaFor(i)}>
           <Handshake className="h-3.5 w-3.5 mr-1.5" /> Iniciar proposta
@@ -420,9 +421,9 @@ export default function Imoveis() {
           <div>Corretor: <span className="text-foreground">{profiles[i.corretor_id] || "—"}</span></div>
           <ProprietarioContato proprietario={proprietarios[i.id]} vinculado={Boolean(i.proprietario_id)} />
         </div>
-        <div className="flex items-center justify-between pt-1">
+        <div className="flex flex-wrap items-start justify-between gap-2 pt-1">
           <Badge variant="secondary" className="text-[10px]">{i.finalidade} · {i.tipo}</Badge>
-          <span className="font-semibold text-primary">{fmt(i.valor)}</span>
+          <PrecoImovel imovel={i} />
         </div>
         {!naoPublicado && !isVendido(i) && (
           <p className="text-[11px] text-muted-foreground">

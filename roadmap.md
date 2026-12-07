@@ -1,5 +1,11 @@
 # Roadmap
 
+## Valor de oportunidade
+
+- [x] Guardar valor original sem alterar preços atuais e permissões.
+- [x] Adicionar campos com moeda brasileira no cadastro/edição e comparação nos cartões e detalhes do CRM/site.
+- [x] Testar regras e conferir edição, gravação e leitura nos cartões/detalhes do CRM e site, com conta e imóvel temporários removidos ao final.
+
 ## Proprietários para corretores
 
 - [x] Consulta restrita de nome e telefone para todos os corretores ativos sem ampliar acesso às contas.

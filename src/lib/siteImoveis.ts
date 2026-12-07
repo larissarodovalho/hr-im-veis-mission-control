@@ -9,6 +9,7 @@ export interface ImovelSite {
   bairro: string | null;
   cidade: string | null;
   valor: number | null;
+  valor_original?: number | null;
   area_total: number | null;
   area_construida: number | null;
   fotos: string[] | null;
@@ -17,7 +18,7 @@ export interface ImovelSite {
   gestao_inteligente?: boolean;
 }
 
-const COLUNAS = "id, codigo, titulo, tipo, bairro, cidade, valor, area_total, area_construida, fotos, oportunidade, lancamento, gestao_inteligente";
+const COLUNAS = "id, codigo, titulo, tipo, bairro, cidade, valor, valor_original, area_total, area_construida, fotos, oportunidade, lancamento, gestao_inteligente";
 
 export const FAIXAS_VALOR_SITE = [
   { id: "500mil-1mi", minimo: 500000, maximo: 1000000, rotulo: "R$ 500 mil a R$ 1 milhão" },

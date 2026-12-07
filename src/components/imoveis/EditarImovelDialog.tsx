@@ -1,6 +1,8 @@
 import { FormasPagamentoSection } from "./FormasPagamento";
 import { BairroInput } from "./BairroInput";
 import { limparBairro } from "@/lib/bairros";
+import ValoresImovel from "./ValoresImovel";
+import { validarPrecoOportunidade } from "@/lib/imovelPreco";
 import { useEffect, useState } from "react";
 import { imagemOtimizada, IMG_THUMB } from "@/lib/imagemOtimizada";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
@@ -34,7 +36,7 @@ interface Props {
 
 const empty = {
   titulo: "", descricao: "", tipo: "Casa", finalidade: "Venda", status: "Disponível",
-  valor: "", valor_condominio: "", valor_iptu: "",
+  valor: "", valor_original: "", valor_condominio: "", valor_iptu: "",
   area_total: "", area_construida: "", area_util: "",
   quartos: "", suites: "", banheiros: "", vagas: "",
   cep: "", endereco: "", numero: "", complemento: "", bairro: "", cidade: "", estado: "",
@@ -74,6 +76,7 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
       titulo: s(imovel.titulo), descricao: s(imovel.descricao),
       tipo: imovel.tipo || "Casa", finalidade: imovel.finalidade || "Venda", status: imovel.status || "Disponível",
       valor: s(imovel.valor), valor_condominio: s(imovel.valor_condominio), valor_iptu: s(imovel.valor_iptu),
+      valor_original: s(imovel.valor_original),
       area_total: formatarNumeroBr(imovel.area_total), area_construida: formatarNumeroBr(imovel.area_construida), area_util: formatarNumeroBr(imovel.area_util),
       quartos: s(imovel.quartos), suites: s(imovel.suites), banheiros: s(imovel.banheiros), vagas: s(imovel.vagas),
       cep: s(imovel.cep), endereco: s(imovel.endereco), numero: s(imovel.numero),
@@ -184,6 +187,8 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
   const submit = async () => {
     if (!imovel?.id) return;
     if (!form.titulo.trim()) { toast.error("Título é obrigatório"); return; }
+    const erroPreco = validarPrecoOportunidade(form.valor, form.valor_original, form.oportunidade);
+    if (erroPreco) { toast.error(erroPreco); return; }
     if ([form.area_total, form.area_construida, form.area_util].some((a) => a.trim() !== "" && parseNumeroBr(a) === null)) {
       { toast.error("Confira a metragem: use o formato 1.718,30"); return; }
     }
@@ -191,11 +196,12 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
     try {
       const { data: auth } = await supabase.auth.getUser();
       const userId = auth.user?.id;
+      if (!userId) throw new Error("Entre novamente para editar o imóvel.");
 
       // upload novas fotos: original (privado) + com marca d'água (público)
       const novasUrls: string[] = [];
       for (const original of novasFotos) {
-        const res = await uploadFotoImovel(original, userId!);
+        const res = await uploadFotoImovel(original, userId);
         if (!res) {
           toast.error(`Falha ao enviar foto: ${original.name}`);
           continue;
@@ -221,6 +227,7 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
         finalidade: form.finalidade,
         status: form.status,
         valor: num(form.valor),
+        valor_original: form.oportunidade ? num(form.valor_original) : null,
         valor_condominio: num(form.valor_condominio),
         valor_iptu: num(form.valor_iptu),
         area_total: parseNumeroBr(form.area_total),
@@ -371,8 +378,9 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
 
           <section className="space-y-3">
             <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Valores</h3>
-            <div className="grid grid-cols-3 gap-3">
-              <div><Label>Valor (R$)</Label><Input type="number" inputMode="decimal" value={form.valor} onChange={(e) => upd("valor", e.target.value)} /></div>
+            <ValoresImovel prefixo="editar" oportunidade={form.oportunidade} valor={form.valor} original={form.valor_original}
+              aoAlterarValor={(v) => upd("valor", v)} aoAlterarOriginal={(v) => upd("valor_original", v)} />
+            <div className="grid grid-cols-2 gap-3">
               <div><Label>Condomínio (R$)</Label><Input type="number" inputMode="decimal" value={form.valor_condominio} onChange={(e) => upd("valor_condominio", e.target.value)} /></div>
               <div><Label>IPTU (R$)</Label><Input type="number" inputMode="decimal" value={form.valor_iptu} onChange={(e) => upd("valor_iptu", e.target.value)} /></div>
             </div>

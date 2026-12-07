@@ -1,0 +1,4 @@
+ALTER TABLE public.imoveis ADD COLUMN valor_original numeric;
+ALTER TABLE public.imoveis ADD CONSTRAINT imoveis_valor_original_valido CHECK (valor_original IS NULL OR (valor_original > 0 AND valor IS NOT NULL AND valor > 0 AND valor_original > valor));
+COMMENT ON COLUMN public.imoveis.valor_original IS 'Preço anterior de referência; valor continua sendo o preço atual, inclusive de oportunidade.';
+CREATE OR REPLACE VIEW public.imoveis_public AS SELECT id,codigo,titulo,descricao,tipo,finalidade,status,valor,valor_condominio,valor_iptu,quartos,suites,banheiros,vagas,area_total,area_util,area_construida,caracteristicas,fotos,destaque,endereco,numero,complemento,bairro,cidade,estado,cep,created_at,updated_at,oportunidade,lancamento,gestao_inteligente,valor_original FROM public.imoveis WHERE status = 'Disponível' AND publicado = true;

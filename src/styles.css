@@ -844,6 +844,9 @@
     white-space: nowrap;
   }
   .site-card-meta { margin-top: 6px; font-size: 16px; font-weight: 300; letter-spacing: 1.5px; }
+  .site-preco-valores { display: flex; flex-direction: column; gap: 6px; letter-spacing: 0; overflow-wrap: anywhere; }
+  .site-preco-anterior { font-size: 16px; font-weight: 300; color: hsl(var(--site-texto-suave)); }
+  .site-preco-atual { font-weight: 300; }
   .site-card-preco {
     margin-top: 8px;
     font-size: 21px;

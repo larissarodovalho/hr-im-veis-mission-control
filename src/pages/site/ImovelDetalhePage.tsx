@@ -10,7 +10,8 @@ import Revelar from "@/components/site/Revelar";
 import { useTituloPagina } from "@/hooks/useTituloPagina";
 import { imagemOtimizada, srcSetOtimizado, IMG_GALERIA, IMG_HERO } from "@/lib/imagemOtimizada";
 import { linkWhatsApp } from "@/lib/siteConfig";
-import { buscarImovel, fichaImovel, localImovel, precoImovel } from "@/lib/siteImoveis";
+import { buscarImovel, fichaImovel, localImovel } from "@/lib/siteImoveis";
+import PrecoImovel from "@/components/imoveis/PrecoImovel";
 
 const rota = getRouteApi("/_publico/imovel/$id");
 
@@ -136,7 +137,7 @@ export default function ImovelDetalhePage() {
           <Revelar>
             <h2>{nome}</h2>
             {referencia && <p className="site-apresentacao-meta">{referencia}</p>}
-            <p className="site-apresentacao-preco">{precoImovel(imovel.valor)}</p>
+            <p className="site-apresentacao-preco"><PrecoImovel imovel={imovel} site /></p>
             <div className="site-mais-linha">
               <a
                 href={linkWhatsApp(`Olá! Tenho interesse no imóvel ${identificacao}.`)}

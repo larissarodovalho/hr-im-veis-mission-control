@@ -302,6 +302,13 @@
       "when": 1796665941384,
       "tag": "0042_consulta_proprietarios_imoveis",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796666607149,
+      "tag": "0043_imovel_valor_original_oportunidade",
+      "breakpoints": true
     }
   ]
 }

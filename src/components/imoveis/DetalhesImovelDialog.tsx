@@ -1,5 +1,6 @@
 import { formaPagamentoLabelComAnos } from "./FormasPagamento";
 import ProprietarioContato from "./ProprietarioContato";
+import PrecoImovel from "./PrecoImovel";
 import type { ProprietarioImovel } from "@/lib/imovelProprietarios";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { imagemOtimizada, IMG_THUMB } from "@/lib/imagemOtimizada";
@@ -64,7 +65,7 @@ export default function DetalhesImovelDialog({ open, onOpenChange, imovel, corre
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <Field label="Valor" value={<span className="font-semibold text-primary">{formatBRL(i.valor)}</span>} />
+            <Field label="Valor" value={<PrecoImovel imovel={i} />} />
             <Field label="Condomínio" value={i.valor_condominio != null ? formatBRL(i.valor_condominio) : "—"} />
             <Field label="IPTU" value={i.valor_iptu != null ? formatBRL(i.valor_iptu) : "—"} />
           </div>

@@ -163,7 +163,7 @@ export function resumoFiltros(filtros: FiltrosBusca): string {
 }
 
 const COLUNAS_BUSCA =
-  "id, codigo, titulo, descricao, tipo, bairro, cidade, valor, area_total, area_construida, quartos, suites, banheiros, vagas, caracteristicas, fotos, oportunidade, lancamento";
+  "id, codigo, titulo, descricao, tipo, bairro, cidade, valor, valor_original, area_total, area_construida, quartos, suites, banheiros, vagas, caracteristicas, fotos, oportunidade, lancamento";
 
 /** Todos os imóveis publicados e disponíveis; a paginação evita truncar a lista. */
 export async function buscarImoveisBusca(): Promise<ImovelBusca[]> {

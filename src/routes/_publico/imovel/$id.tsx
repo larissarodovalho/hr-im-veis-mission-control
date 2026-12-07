@@ -9,7 +9,14 @@ export const Route = createFileRoute("/_publico/imovel/$id")({
   head: ({ loaderData, params }) => {
     const url = `${SITE_ORIGEM}/imovel/${params.id}`;
     if (!loaderData) {
-      return { meta: [{ title: "Imóvel · HR Imóveis" }], links: [{ rel: "canonical", href: url }] };
+      return { meta: [
+        { title: "Imóvel não encontrado · HR Imóveis" },
+        { name: "description", content: "Este imóvel não está disponível no site da HR Imóveis." },
+        { property: "og:title", content: "Imóvel não encontrado · HR Imóveis" },
+        { property: "og:description", content: "Consulte os imóveis disponíveis com a HR Imóveis." },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
+      ], links: [{ rel: "canonical", href: url }] };
     }
     const previa = previaImovel(loaderData);
     return {
@@ -19,6 +26,8 @@ export const Route = createFileRoute("/_publico/imovel/$id")({
         { property: "og:title", content: previa.titulo },
         { property: "og:description", content: previa.descricao },
         { property: "og:url", content: url },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: previa.titulo },
         { name: "twitter:description", content: previa.descricao },
         ...(previa.imagem

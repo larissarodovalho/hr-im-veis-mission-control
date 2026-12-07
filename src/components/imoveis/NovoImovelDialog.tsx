@@ -1,6 +1,8 @@
 import { FormasPagamentoSection } from "./FormasPagamento";
 import { BairroInput } from "./BairroInput";
 import { limparBairro } from "@/lib/bairros";
+import ValoresImovel from "./ValoresImovel";
+import { validarPrecoOportunidade } from "@/lib/imovelPreco";
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -98,6 +100,7 @@ const empty = {
   finalidade: "Venda" as string,
   status: "Disponível" as string,
   valor: "",
+  valor_original: "",
   valor_condominio: "",
   valor_iptu: "",
   area_total: "",
@@ -170,6 +173,8 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
 
   const submit = async () => {
     if (!form.titulo.trim()) { toast.error("Título é obrigatório"); return; }
+    const erroPreco = validarPrecoOportunidade(form.valor, form.valor_original, form.oportunidade);
+    if (erroPreco) { toast.error(erroPreco); return; }
     if ([form.area_total, form.area_construida, form.area_util].some((a) => a.trim() !== "" && parseNumeroBr(a) === null)) {
       { toast.error("Confira a metragem: use o formato 1.718,30"); return; }
     }
@@ -177,11 +182,12 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
     try {
       const { data: auth } = await supabase.auth.getUser();
       const userId = auth.user?.id;
+      if (!userId) throw new Error("Entre novamente para cadastrar o imóvel.");
 
       // Upload das fotos: salva original (privado) + versão com marca d'água (pública)
       const urls: string[] = [];
       for (const original of fotos) {
-        const res = await uploadFotoImovel(original, userId!);
+        const res = await uploadFotoImovel(original, userId);
         if (!res) {
           toast.error(`Falha ao enviar foto: ${original.name}`);
           continue;
@@ -199,6 +205,7 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
         finalidade: form.finalidade,
         status: form.status,
         valor: num(form.valor),
+        valor_original: form.oportunidade ? num(form.valor_original) : null,
         valor_condominio: num(form.valor_condominio),
         valor_iptu: num(form.valor_iptu),
         area_total: parseNumeroBr(form.area_total),
@@ -225,8 +232,8 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
         formas_pagamento: formasPag,
         pagamento_anual_anos: formasPag.includes("anual") ? anosAnual : null,
         fotos: urls,
-        created_by: userId!,
-        corretor_id: (corretorId || userId)!,
+        created_by: userId,
+        corretor_id: corretorId || userId,
         proprietario_id: proprietarioId || null,
         corretor_captador_id: captadorId || null,
         corretor_parceiro_id: parceiroId || null,
@@ -339,11 +346,9 @@ export default function NovoImovelDialog({ open, onOpenChange, onCreated }: Prop
           {/* Valores */}
           <section className="space-y-3">
             <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Valores</h3>
-            <div className="grid grid-cols-3 gap-3">
-              <div>
-                <Label>Valor (R$) *</Label>
-                <Input type="number" inputMode="decimal" value={form.valor} onChange={(e) => upd("valor", e.target.value)} />
-              </div>
+            <ValoresImovel prefixo="novo" oportunidade={form.oportunidade} valor={form.valor} original={form.valor_original}
+              aoAlterarValor={(v) => upd("valor", v)} aoAlterarOriginal={(v) => upd("valor_original", v)} />
+            <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label>Condomínio (R$)</Label>
                 <Input type="number" inputMode="decimal" value={form.valor_condominio} onChange={(e) => upd("valor_condominio", e.target.value)} />

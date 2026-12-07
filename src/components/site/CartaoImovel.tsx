@@ -1,6 +1,7 @@
 import { Link } from "@/lib/router-compat";
 import { imagemOtimizada, IMG_CARD } from "@/lib/imagemOtimizada";
-import { linhaAreas, localImovel, precoImovel, type ImovelSite } from "@/lib/siteImoveis";
+import { linhaAreas, localImovel, type ImovelSite } from "@/lib/siteImoveis";
+import PrecoImovel from "@/components/imoveis/PrecoImovel";
 
 /** Cartão de imóvel: foto em quadro 3:2, nome, local, áreas e preço. */
 export default function CartaoImovel({ imovel }: { imovel: ImovelSite }) {
@@ -27,7 +28,7 @@ export default function CartaoImovel({ imovel }: { imovel: ImovelSite }) {
       </div>
       {local && <p className="site-card-meta">{local}</p>}
       {areas && <p className="site-card-meta">{areas}</p>}
-      <p className="site-card-preco">{precoImovel(imovel.valor)}</p>
+      <p className="site-card-preco"><PrecoImovel imovel={imovel} site /></p>
     </Link>
   );
 }

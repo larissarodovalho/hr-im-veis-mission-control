@@ -1896,6 +1896,7 @@ export type Database = {
           valor: number | null
           valor_condominio: number | null
           valor_iptu: number | null
+          valor_original: number | null
         }
         ComputedFields: never
         Insert: {
@@ -1943,6 +1944,7 @@ export type Database = {
           valor?: number | null
           valor_condominio?: number | null
           valor_iptu?: number | null
+          valor_original?: number | null
         }
         Update: {
           area_construida?: number | null
@@ -1989,6 +1991,7 @@ export type Database = {
           valor?: number | null
           valor_condominio?: number | null
           valor_iptu?: number | null
+          valor_original?: number | null
         }
         Relationships: []
       }
@@ -4730,6 +4733,7 @@ export type Database = {
           valor: number | null
           valor_condominio: number | null
           valor_iptu: number | null
+          valor_original: number | null
         }
         ComputedFields: never
         Insert: {
@@ -4765,6 +4769,7 @@ export type Database = {
           valor?: number | null
           valor_condominio?: number | null
           valor_iptu?: number | null
+          valor_original?: number | null
         }
         Update: {
           area_construida?: number | null
@@ -4799,6 +4804,7 @@ export type Database = {
           valor?: number | null
           valor_condominio?: number | null
           valor_iptu?: number | null
+          valor_original?: number | null
         }
         Relationships: []
       }
