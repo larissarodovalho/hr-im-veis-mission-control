@@ -1,5 +1,10 @@
 # Roadmap
 
+## Uatumã em Terrenos
+
+- [x] Adicionar o Condomínio Praia Uatumã com fotos oficiais, galeria ampliada e WhatsApp, sem alterar Maison Monet.
+- [x] Conferir as doze fotos, navegação e contato no computador e celular; cinco testes passaram.
+
 ## Valor de oportunidade
 
 - [x] Guardar valor original sem alterar preços atuais e permissões.

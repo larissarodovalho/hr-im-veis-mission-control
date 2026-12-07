@@ -184,6 +184,18 @@ import l_maison_monet_x8 from "@/assets/lancamentos/maison-monet-extra-8.webp.as
 import l_maison_monet_x9 from "@/assets/lancamentos/maison-monet-extra-9.webp.asset.json";
 import l_duottori_x1 from "@/assets/lancamentos/duottori-residence-extra-1.webp.asset.json";
 import l_duottori_x2 from "@/assets/lancamentos/duottori-residence-extra-2.webp.asset.json";
+import uatuma_1 from "@/assets/condominios/uatuma-1.webp.asset.json";
+import uatuma_2 from "@/assets/condominios/uatuma-2.webp.asset.json";
+import uatuma_3 from "@/assets/condominios/uatuma-3.webp.asset.json";
+import uatuma_4 from "@/assets/condominios/uatuma-4.webp.asset.json";
+import uatuma_5 from "@/assets/condominios/uatuma-5.webp.asset.json";
+import uatuma_6 from "@/assets/condominios/uatuma-6.webp.asset.json";
+import uatuma_7 from "@/assets/condominios/uatuma-7.webp.asset.json";
+import uatuma_8 from "@/assets/condominios/uatuma-8.webp.asset.json";
+import uatuma_9 from "@/assets/condominios/uatuma-9.webp.asset.json";
+import uatuma_10 from "@/assets/condominios/uatuma-10.webp.asset.json";
+import uatuma_11 from "@/assets/condominios/uatuma-11.webp.asset.json";
+import uatuma_12 from "@/assets/condominios/uatuma-12.webp.asset.json";
 
 export const CONDOMINIOS_SINOP = [
   { nome: "Carpe Diem", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [carpe_diem_1.url, carpe_diem_2.url, carpe_diem_3.url], fotosExtras: [carpe_diem_x1.url, carpe_diem_x2.url, carpe_diem_x3.url, carpe_diem_x4.url, carpe_diem_x5.url, carpe_diem_x6.url, carpe_diem_x7.url, carpe_diem_x8.url, carpe_diem_x9.url] },
@@ -198,6 +210,7 @@ export const CONDOMINIOS_SINOP = [
   { nome: "Oásis da Amazônia", cidade: "Sinop", estado: "MT", local: "região de Sinop · MT", entregue: false, fotos: [oasis_da_amazonia_1.url, oasis_da_amazonia_2.url, oasis_da_amazonia_3.url], fotosExtras: [oasis_da_amazonia_x1.url, oasis_da_amazonia_x2.url, oasis_da_amazonia_x3.url, oasis_da_amazonia_x4.url, oasis_da_amazonia_x5.url, oasis_da_amazonia_x6.url, oasis_da_amazonia_x7.url, oasis_da_amazonia_x8.url, oasis_da_amazonia_x9.url] },
   { nome: "Tuim Residencial", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [tuim_residencial_1.url, tuim_residencial_2.url, tuim_residencial_3.url], fotosExtras: [tuim_residencial_x1.url, tuim_residencial_x2.url, tuim_residencial_x3.url, tuim_residencial_x4.url, tuim_residencial_x5.url, tuim_residencial_x6.url, tuim_residencial_x7.url, tuim_residencial_x8.url, tuim_residencial_x9.url] },
   { nome: "Premier Aero Náutico Residencial", cidade: "Sinop", estado: "MT", local: "região de Sinop · MT", entregue: false, fotos: [premier_1.url, premier_2.url, premier_3.url], fotosExtras: [premier_x1.url, premier_x2.url, premier_x3.url, premier_x4.url, premier_x5.url] },
+  { nome: "Condomínio Praia Uatumã", cidade: "Sinop", estado: "MT", local: "Oásis da Amazônia · região de Sinop · MT", entregue: true, fotos: [uatuma_1.url, uatuma_2.url, uatuma_3.url], fotosExtras: [uatuma_4.url, uatuma_5.url, uatuma_6.url, uatuma_7.url, uatuma_8.url, uatuma_9.url, uatuma_10.url, uatuma_11.url, uatuma_12.url] },
 ] as const;
 
 export function contatoCondominio(nome: string): string {

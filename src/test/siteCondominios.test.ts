@@ -3,18 +3,27 @@ import { CONDOMINIOS_SINOP, LANCAMENTOS_SINOP, contatoCondominio, contatoLancame
 import { SITE_CONTATOS } from "@/lib/siteConfig";
 
 describe("vitrine de empreendimentos entregues de Sinop", () => {
-  it("lista os oito entregues da JMD e os quatro condomínios pedidos em 07/12/2026", () => {
+  it("lista os oito entregues da JMD, os quatro condomínios e o Uatumã pedidos em 07/12/2026", () => {
     expect(CONDOMINIOS_SINOP.map(c => c.nome)).toEqual([
       "Carpe Diem", "Aquarela da Mata", "Aquarela dos Poemas", "Alameda das Cores",
       "Portal da Mata", "Mondrian", "Aquarela das Artes", "Aquarela Brasil",
       "Platini Urban Park", "Oásis da Amazônia", "Tuim Residencial", "Premier Aero Náutico Residencial",
+      "Condomínio Praia Uatumã",
     ]);
     for (const condominio of CONDOMINIOS_SINOP) {
       expect(condominio.cidade).toBe("Sinop");
       expect(condominio.estado).toBe("MT");
       expect(condominio.fotos).toHaveLength(3);
     }
-    expect(CONDOMINIOS_SINOP.filter(c => c.entregue).length).toBe(8);
+    expect(CONDOMINIOS_SINOP.filter(c => c.entregue).length).toBe(9);
+  });
+  it("inclui o Praia Uatumã entregue dentro do Oásis, com três fotos e nove extras", () => {
+    const uatuma = CONDOMINIOS_SINOP.find(c => c.nome === "Condomínio Praia Uatumã");
+    expect(uatuma).toBeDefined();
+    expect(uatuma?.entregue).toBe(true);
+    expect(uatuma?.local).toBe("Oásis da Amazônia · região de Sinop · MT");
+    expect(uatuma?.fotos).toHaveLength(3);
+    expect(uatuma?.fotosExtras).toHaveLength(9);
   });
   it("encaminha o interesse ao chatbot com o condomínio identificado", () => {
     for (const condominio of CONDOMINIOS_SINOP) {
