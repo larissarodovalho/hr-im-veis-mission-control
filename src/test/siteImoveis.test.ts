@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { atendeFiltroCategoria, fichaImovel, filtrarImoveisSite, filtroCategoria, linhaAreas, localImovel, precoImovel, pertenceCategoria } from "@/lib/siteImoveis";
+import { REGIOES_INVISTA_FORA, atendeFiltroCategoria, fichaImovel, filtrarImoveisSite, filtroCategoria, linhaAreas, localImovel, precoImovel, pertenceCategoria } from "@/lib/siteImoveis";
 import { montarLeadDoSite } from "@/lib/siteConfig";
 
 describe("cartão de imóvel do site", () => {
@@ -115,5 +115,16 @@ describe("categorias públicas do CRM", () => {
     const carpeDiem = { tipo: "Casa", oportunidade: true, gestao_inteligente: false };
     expect(atendeFiltroCategoria(carpeDiem, filtroCategoria("oportunidades"))).toBe(true);
     expect(atendeFiltroCategoria(carpeDiem, filtroCategoria("gi"))).toBe(false);
+  });
+  it("Invista Fora depende só da marcação do CRM e filtra pela região escolhida", () => {
+    expect(atendeFiltroCategoria({ tipo: "Apartamento", invista_fora: true }, filtroCategoria("invista"))).toBe(true);
+    expect(atendeFiltroCategoria({ tipo: "Apartamento", gestao_inteligente: true }, filtroCategoria("invista"))).toBe(false);
+    expect([...REGIOES_INVISTA_FORA]).toEqual(["Estados Unidos", "São Paulo", "Santa Catarina", "Nordeste"]);
+    const itens = [
+      { bairro: null, valor: 1, tipo: "Casa", invista_fora_regiao: "Estados Unidos" },
+      { bairro: null, valor: 1, tipo: "Apartamento", invista_fora_regiao: "Nordeste" },
+    ];
+    expect(filtrarImoveisSite(itens, "", null, null, "Todos", "Nordeste")).toEqual([itens[1]]);
+    expect(filtrarImoveisSite(itens, "", null, null, "Todos", "Todos")).toHaveLength(2);
   });
 });

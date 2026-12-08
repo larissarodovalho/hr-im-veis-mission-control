@@ -1,3 +1,4 @@
+import { REGIOES_INVISTA_FORA } from "@/lib/siteImoveis";
 import { FormasPagamentoSection } from "./FormasPagamento";
 import { BairroInput } from "./BairroInput";
 import { limparBairro } from "@/lib/bairros";
@@ -40,7 +41,7 @@ const empty = {
   area_total: "", area_construida: "", area_util: "",
   quartos: "", suites: "", banheiros: "", vagas: "",
   cep: "", endereco: "", numero: "", complemento: "", bairro: "", cidade: "", estado: "",
-  destaque: false, oportunidade: false, lancamento: false, gestao_inteligente: false, publicado: true, matricula: "",
+  destaque: false, oportunidade: false, lancamento: false, gestao_inteligente: false, invista_fora: false, invista_fora_regiao: "", publicado: true, matricula: "",
   exclusividade_inicio: "", exclusividade_fim: "", exclusividade_observacoes: "",
 };
 
@@ -81,7 +82,7 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
       quartos: s(imovel.quartos), suites: s(imovel.suites), banheiros: s(imovel.banheiros), vagas: s(imovel.vagas),
       cep: s(imovel.cep), endereco: s(imovel.endereco), numero: s(imovel.numero),
       complemento: s(imovel.complemento), bairro: s(imovel.bairro), cidade: s(imovel.cidade), estado: s(imovel.estado),
-      destaque: !!imovel.destaque, oportunidade: !!imovel.oportunidade, lancamento: !!imovel.lancamento, gestao_inteligente: !!imovel.gestao_inteligente, publicado: imovel.publicado ?? true, matricula: s(imovel.matricula),
+      destaque: !!imovel.destaque, oportunidade: !!imovel.oportunidade, lancamento: !!imovel.lancamento, gestao_inteligente: !!imovel.gestao_inteligente, invista_fora: !!imovel.invista_fora, invista_fora_regiao: s(imovel.invista_fora_regiao), publicado: imovel.publicado ?? true, matricula: s(imovel.matricula),
       exclusividade_inicio: s(imovel.exclusividade_inicio),
       exclusividade_fim: s(imovel.exclusividade_fim),
       exclusividade_observacoes: s(imovel.exclusividade_observacoes),
@@ -187,6 +188,10 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
   const submit = async () => {
     if (!imovel?.id) return;
     if (!form.titulo.trim()) { toast.error("Título é obrigatório"); return; }
+    if (form.invista_fora && !form.invista_fora_regiao) {
+      toast.error("Selecione a região do Invista Fora");
+      return;
+    }
     const erroPreco = validarPrecoOportunidade(form.valor, form.valor_original, form.oportunidade);
     if (erroPreco) { toast.error(erroPreco); return; }
     if ([form.area_total, form.area_construida, form.area_util].some((a) => a.trim() !== "" && parseNumeroBr(a) === null)) {
@@ -248,6 +253,8 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
         oportunidade: form.oportunidade,
         lancamento: form.lancamento,
         gestao_inteligente: form.gestao_inteligente,
+        invista_fora: form.invista_fora,
+        invista_fora_regiao: form.invista_fora ? form.invista_fora_regiao || null : null,
         publicado: form.publicado,
         matricula: form.matricula || null,
         caracteristicas: caracs,
@@ -350,6 +357,21 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
                 <Switch id="edit-gestao-inteligente" checked={form.gestao_inteligente} onCheckedChange={(v) => upd("gestao_inteligente", v)} />
                 <Label htmlFor="edit-gestao-inteligente" className="cursor-pointer">GI - Gestão Inteligente</Label>
               </div>
+              <div className="flex items-center gap-2">
+                <Switch id="edit-invista-fora" checked={form.invista_fora} onCheckedChange={(v) => upd("invista_fora", v)} />
+                <Label htmlFor="edit-invista-fora" className="cursor-pointer">Invista Fora</Label>
+              </div>
+              {form.invista_fora && (
+                <div className="flex items-center gap-2">
+                  <Label htmlFor="edit-invista-fora-regiao">Região</Label>
+                  <Select value={form.invista_fora_regiao} onValueChange={(v) => upd("invista_fora_regiao", v)}>
+                    <SelectTrigger id="edit-invista-fora-regiao" className="w-44"><SelectValue placeholder="Selecione" /></SelectTrigger>
+                    <SelectContent>
+                      {REGIOES_INVISTA_FORA.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
               <div className="flex items-center gap-2">
                 <Switch id="edit-destaque" checked={form.destaque} onCheckedChange={(v) => upd("destaque", v)} />
                 <Label htmlFor="edit-destaque" className="cursor-pointer">Imóvel em destaque</Label>

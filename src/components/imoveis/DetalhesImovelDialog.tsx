@@ -60,6 +60,7 @@ export default function DetalhesImovelDialog({ open, onOpenChange, imovel, corre
             {i.oportunidade && <Badge variant="outline">Oportunidade</Badge>}
             {i.lancamento && <Badge variant="outline">Lançamento</Badge>}
             {i.gestao_inteligente && <Badge variant="outline">GI - Gestão Inteligente</Badge>}
+            {i.invista_fora && <Badge variant="outline">Invista Fora{i.invista_fora_regiao ? ` · ${i.invista_fora_regiao}` : ""}</Badge>}
             {i.destaque && <Badge className="bg-amber-500 text-white border-0">Destaque</Badge>}
             {i.publicado === false && <Badge variant="outline">Não publicado</Badge>}
           </div>

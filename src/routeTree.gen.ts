@@ -24,6 +24,7 @@ import { Route as PublicoCasasRouteImport } from './routes/_publico/casas'
 import { Route as PublicoContatoRouteImport } from './routes/_publico/contato'
 import { Route as PublicoGestaoInteligenteRouteImport } from './routes/_publico/gestao-inteligente'
 import { Route as PublicoImoveisRouteImport } from './routes/_publico/imoveis'
+import { Route as PublicoInvistaForaRouteImport } from './routes/_publico/invista-fora'
 import { Route as PublicoLancamentosRouteImport } from './routes/_publico/lancamentos'
 import { Route as PublicoLotesRouteImport } from './routes/_publico/lotes'
 import { Route as PublicoOportunidadesRouteImport } from './routes/_publico/oportunidades'
@@ -137,6 +138,11 @@ const PublicoGestaoInteligenteRoute =
 const PublicoImoveisRoute = PublicoImoveisRouteImport.update({
   id: '/imoveis',
   path: '/imoveis',
+  getParentRoute: () => PublicoRoute,
+} as any)
+const PublicoInvistaForaRoute = PublicoInvistaForaRouteImport.update({
+  id: '/invista-fora',
+  path: '/invista-fora',
   getParentRoute: () => PublicoRoute,
 } as any)
 const PublicoLancamentosRoute = PublicoLancamentosRouteImport.update({
@@ -350,6 +356,7 @@ export interface FileRoutesByFullPath {
   '/contato': typeof PublicoContatoRoute
   '/gestao-inteligente': typeof PublicoGestaoInteligenteRoute
   '/imoveis': typeof PublicoImoveisRoute
+  '/invista-fora': typeof PublicoInvistaForaRoute
   '/lancamentos': typeof PublicoLancamentosRoute
   '/lotes': typeof PublicoLotesRoute
   '/oportunidades': typeof PublicoOportunidadesRoute
@@ -403,6 +410,7 @@ export interface FileRoutesByTo {
   '/contato': typeof PublicoContatoRoute
   '/gestao-inteligente': typeof PublicoGestaoInteligenteRoute
   '/imoveis': typeof PublicoImoveisRoute
+  '/invista-fora': typeof PublicoInvistaForaRoute
   '/lancamentos': typeof PublicoLancamentosRoute
   '/lotes': typeof PublicoLotesRoute
   '/oportunidades': typeof PublicoOportunidadesRoute
@@ -460,6 +468,7 @@ export interface FileRoutesById {
   '/_publico/contato': typeof PublicoContatoRoute
   '/_publico/gestao-inteligente': typeof PublicoGestaoInteligenteRoute
   '/_publico/imoveis': typeof PublicoImoveisRoute
+  '/_publico/invista-fora': typeof PublicoInvistaForaRoute
   '/_publico/lancamentos': typeof PublicoLancamentosRoute
   '/_publico/lotes': typeof PublicoLotesRoute
   '/_publico/oportunidades': typeof PublicoOportunidadesRoute
@@ -518,6 +527,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/gestao-inteligente'
     | '/imoveis'
+    | '/invista-fora'
     | '/lancamentos'
     | '/lotes'
     | '/oportunidades'
@@ -571,6 +581,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/gestao-inteligente'
     | '/imoveis'
+    | '/invista-fora'
     | '/lancamentos'
     | '/lotes'
     | '/oportunidades'
@@ -627,6 +638,7 @@ export interface FileRouteTypes {
     | '/_publico/contato'
     | '/_publico/gestao-inteligente'
     | '/_publico/imoveis'
+    | '/_publico/invista-fora'
     | '/_publico/lancamentos'
     | '/_publico/lotes'
     | '/_publico/oportunidades'
@@ -794,6 +806,13 @@ declare module '@tanstack/react-router' {
       path: '/imoveis'
       fullPath: '/imoveis'
       preLoaderRoute: typeof PublicoImoveisRouteImport
+      parentRoute: typeof PublicoRoute
+    }
+    '/_publico/invista-fora': {
+      id: '/_publico/invista-fora'
+      path: '/invista-fora'
+      fullPath: '/invista-fora'
+      preLoaderRoute: typeof PublicoInvistaForaRouteImport
       parentRoute: typeof PublicoRoute
     }
     '/_publico/lancamentos': {
@@ -1137,6 +1156,7 @@ interface PublicoRouteChildren {
   PublicoContatoRoute: typeof PublicoContatoRoute
   PublicoGestaoInteligenteRoute: typeof PublicoGestaoInteligenteRoute
   PublicoImoveisRoute: typeof PublicoImoveisRoute
+  PublicoInvistaForaRoute: typeof PublicoInvistaForaRoute
   PublicoLancamentosRoute: typeof PublicoLancamentosRoute
   PublicoLotesRoute: typeof PublicoLotesRoute
   PublicoOportunidadesRoute: typeof PublicoOportunidadesRoute
@@ -1153,6 +1173,7 @@ const PublicoRouteChildren: PublicoRouteChildren = {
   PublicoContatoRoute: PublicoContatoRoute,
   PublicoGestaoInteligenteRoute: PublicoGestaoInteligenteRoute,
   PublicoImoveisRoute: PublicoImoveisRoute,
+  PublicoInvistaForaRoute: PublicoInvistaForaRoute,
   PublicoLancamentosRoute: PublicoLancamentosRoute,
   PublicoLotesRoute: PublicoLotesRoute,
   PublicoOportunidadesRoute: PublicoOportunidadesRoute,

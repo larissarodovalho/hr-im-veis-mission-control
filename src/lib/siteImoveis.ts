@@ -16,9 +16,14 @@ export interface ImovelSite {
   oportunidade?: boolean;
   lancamento?: boolean;
   gestao_inteligente?: boolean;
+  invista_fora?: boolean;
+  invista_fora_regiao?: string | null;
 }
 
-const COLUNAS = "id, codigo, titulo, tipo, bairro, cidade, valor, valor_original, area_total, area_construida, fotos, oportunidade, lancamento, gestao_inteligente";
+/** Regiões da classificação Invista Fora: as mesmas opções no cadastro do CRM e no filtro do site. */
+export const REGIOES_INVISTA_FORA = ["Estados Unidos", "São Paulo", "Santa Catarina", "Nordeste"] as const;
+
+const COLUNAS = "id, codigo, titulo, tipo, bairro, cidade, valor, valor_original, area_total, area_construida, fotos, oportunidade, lancamento, gestao_inteligente, invista_fora, invista_fora_regiao";
 
 export const FAIXAS_VALOR_SITE = [
   { id: "500mil-1mi", minimo: 500000, maximo: 1000000, rotulo: "R$ 500 mil a R$ 1 milhão" },
@@ -29,11 +34,12 @@ export const FAIXAS_VALOR_SITE = [
 ];
 
 /** Filtros locais sobre todos os imóveis publicados da categoria, sem novas consultas. */
-export function filtrarImoveisSite<T extends Pick<ImovelSite, "bairro" | "valor" | "tipo">>(
-  itens: T[], bairro: string, minimo: number | null, maximo: number | null, tipo = "Todos",
+export function filtrarImoveisSite<T extends Pick<ImovelSite, "bairro" | "valor" | "tipo"> & { invista_fora_regiao?: string | null }>(
+  itens: T[], bairro: string, minimo: number | null, maximo: number | null, tipo = "Todos", regiao = "Todos",
 ): T[] {
   return itens.filter(i => {
     if (tipo !== "Todos" && i.tipo !== tipo) return false;
+    if (regiao !== "Todos" && i.invista_fora_regiao !== regiao) return false;
     if (bairro && i.bairro?.trim().toLocaleLowerCase("pt-BR") !== bairro.trim().toLocaleLowerCase("pt-BR")) return false;
     if (minimo === null && maximo === null) return true;
     if (i.valor === null || !Number.isFinite(i.valor) || i.valor <= 0) return false;
@@ -51,9 +57,9 @@ export function formatarValorFiltroSite(texto: string): string {
   return valor === null ? "" : valor.toLocaleString("pt-BR");
 }
 
-export type CategoriaSite = "casas" | "apartamentos" | "lotes" | "oportunidades" | "lancamentos" | "gi";
+export type CategoriaSite = "casas" | "apartamentos" | "lotes" | "oportunidades" | "lancamentos" | "gi" | "invista";
 
-type Classificacao = "oportunidade" | "lancamento" | "gestao_inteligente";
+type Classificacao = "oportunidade" | "lancamento" | "gestao_inteligente" | "invista_fora";
 
 /** Regra única de cada categoria: a consulta ao banco e a conferência local leem a mesma descrição. */
 export type FiltroCategoria =
@@ -68,6 +74,7 @@ const FILTROS_CATEGORIA: Record<CategoriaSite, FiltroCategoria> = {
   oportunidades: { coluna: "oportunidade", valor: true },
   lancamentos: { coluna: "lancamento", valor: true },
   gi: { coluna: "gestao_inteligente", valor: true },
+  invista: { coluna: "invista_fora", valor: true },
 };
 
 export function filtroCategoria(categoria: CategoriaSite): FiltroCategoria {

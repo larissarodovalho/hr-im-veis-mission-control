@@ -1879,6 +1879,8 @@ export type Database = {
           fotos: string[] | null
           gestao_inteligente: boolean
           id: string
+          invista_fora: boolean
+          invista_fora_regiao: string | null
           lancamento: boolean
           matricula: string | null
           numero: string | null
@@ -1927,6 +1929,8 @@ export type Database = {
           fotos?: string[] | null
           gestao_inteligente?: boolean
           id?: string
+          invista_fora?: boolean
+          invista_fora_regiao?: string | null
           lancamento?: boolean
           matricula?: string | null
           numero?: string | null
@@ -1974,6 +1978,8 @@ export type Database = {
           fotos?: string[] | null
           gestao_inteligente?: boolean
           id?: string
+          invista_fora?: boolean
+          invista_fora_regiao?: string | null
           lancamento?: boolean
           matricula?: string | null
           numero?: string | null
@@ -4734,6 +4740,8 @@ export type Database = {
           fotos: string[] | null
           gestao_inteligente: boolean | null
           id: string | null
+          invista_fora: boolean | null
+          invista_fora_regiao: string | null
           lancamento: boolean | null
           numero: string | null
           oportunidade: boolean | null
@@ -4770,6 +4778,8 @@ export type Database = {
           fotos?: string[] | null
           gestao_inteligente?: boolean | null
           id?: string | null
+          invista_fora?: boolean | null
+          invista_fora_regiao?: string | null
           lancamento?: boolean | null
           numero?: string | null
           oportunidade?: boolean | null
@@ -4805,6 +4815,8 @@ export type Database = {
           fotos?: string[] | null
           gestao_inteligente?: boolean | null
           id?: string | null
+          invista_fora?: boolean | null
+          invista_fora_regiao?: string | null
           lancamento?: boolean | null
           numero?: string | null
           oportunidade?: boolean | null

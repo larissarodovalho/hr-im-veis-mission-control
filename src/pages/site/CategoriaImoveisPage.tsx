@@ -8,14 +8,14 @@ import CartaoImovel from "@/components/site/CartaoImovel";
 import GaleriasEmpreendimentos from "@/components/site/GaleriasEmpreendimentos";
 import { LANCAMENTOS_SINOP, contatoLancamento } from "@/lib/siteCondominios";
 import ContatoWhatsapp from "@/components/site/ContatoWhatsapp";
-import { buscarImoveisCategoria, filtrarImoveisSite, FAIXAS_VALOR_SITE, type CategoriaSite } from "@/lib/siteImoveis";
+import { buscarImoveisCategoria, filtrarImoveisSite, FAIXAS_VALOR_SITE, REGIOES_INVISTA_FORA, type CategoriaSite } from "@/lib/siteImoveis";
 import { linkWhatsApp, SITE_MENU } from "@/lib/siteConfig";
 
-/** Só Casas tem subtipos; as demais seções trocam de página pela fileira do menu. */
+/** Casas tem subtipos e Invista Fora tem regiões; as demais seções trocam de página pela fileira do menu. */
 function abasDaCategoria(categoria: CategoriaSite) {
-  return categoria === "casas"
-    ? [{ valor: "Todos", rotulo: "todos" }, { valor: "Casa", rotulo: "casa" }, { valor: "Sobrado", rotulo: "sobrado" }, { valor: "Em obras", rotulo: "em obras" }]
-    : [];
+  if (categoria === "casas") return [{ valor: "Todos", rotulo: "todos" }, { valor: "Casa", rotulo: "casa" }, { valor: "Sobrado", rotulo: "sobrado" }, { valor: "Em obras", rotulo: "em obras" }];
+  if (categoria === "invista") return [{ valor: "Todos", rotulo: "todos" }, ...REGIOES_INVISTA_FORA.map(r => ({ valor: r as string, rotulo: r.toLocaleLowerCase("pt-BR") }))];
+  return [];
 }
 
 const SECOES: Record<CategoriaSite, { titulo?: string; subtitulo: string; vazio: string }> = {
@@ -24,6 +24,7 @@ const SECOES: Record<CategoriaSite, { titulo?: string; subtitulo: string; vazio:
   lotes: { titulo: "terrenos", subtitulo: "Terrenos e lotes para construir ou investir.", vazio: "Os terrenos disponíveis serão publicados aqui. Fale com a HR para saber o que temos hoje." },
   oportunidades: { subtitulo: "Imóveis com condições especiais de negociação.", vazio: "Novas oportunidades serão publicadas aqui. Fale com a HR para receber as opções em primeira mão." },
   lancamentos: { titulo: "lançamentos", subtitulo: "Lançamentos imobiliários em Sinop.", vazio: "Nenhum lançamento publicado no momento." },
+  invista: { titulo: "invista fora", subtitulo: "Imóveis para investir nos Estados Unidos, em São Paulo, em Santa Catarina e no Nordeste.", vazio: "Os imóveis para investir fora serão publicados aqui. Fale com a HR para saber o que temos hoje." },
   gi: { titulo: "gestão inteligente", subtitulo: "A forma mais precisa de vender um imóvel de alto padrão", vazio: "Os imóveis em Gestão Inteligente serão publicados aqui. Fale com a HR para saber o que temos hoje." },
 };
 
@@ -46,7 +47,8 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
   const filtrosAtivos = Boolean(bairro || faixa !== "todas" || tipo !== "Todos");
   // Lançamentos: a vitrine de galerias vem primeiro; filtros e lista do CRM só aparecem quando há imóvel marcado como lançamento.
   const soVitrine = categoria === "lancamentos" && !consulta.isError && !(consulta.data?.length);
-  const imoveis = filtrarImoveisSite(consulta.data ?? [], bairro, faixaSelecionada?.minimo ?? null, faixaSelecionada?.maximo ?? null, abas.length ? tipo : "Todos");
+  const imoveis = filtrarImoveisSite(consulta.data ?? [], bairro, faixaSelecionada?.minimo ?? null, faixaSelecionada?.maximo ?? null,
+    categoria === "casas" ? tipo : "Todos", categoria === "invista" ? tipo : "Todos");
 
   return (
     <>
@@ -62,7 +64,7 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
           ))}
         </nav>
         {abas.length > 0 && (
-          <div className="mt-8 flex justify-center gap-6 flex-wrap" role="group" aria-label="Tipo de imóvel">
+          <div className="mt-8 flex justify-center gap-6 flex-wrap" role="group" aria-label={categoria === "invista" ? "Região" : "Tipo de imóvel"}>
             {abas.map(({ valor, rotulo }) => (
               <Button key={valor} variant="link" aria-pressed={tipo === valor} onClick={() => setTipo(valor)}
                 className="site-link h-auto rounded-none px-0 py-2 text-base font-extralight tracking-normal text-inherit no-underline hover:no-underline border-b-transparent aria-pressed:border-current">
