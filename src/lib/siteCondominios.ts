@@ -1,5 +1,5 @@
 import { linkWhatsApp } from "@/lib/siteConfig";
-import kairos_1 from "@/assets/lancamentos/kairos-1.webp.asset.json";
+import kairos_1 from "@/assets/lancamentos/kairos-capa.png.asset.json";
 import kairos_2 from "@/assets/lancamentos/kairos-2.webp.asset.json";
 import kairos_3 from "@/assets/lancamentos/kairos-3.webp.asset.json";
 import kairos_4 from "@/assets/lancamentos/kairos-4.webp.asset.json";
