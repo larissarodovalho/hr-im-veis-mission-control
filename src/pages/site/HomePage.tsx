@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import video1080 from "@/assets/site/home-1080.mp4.asset.json";
 import video720 from "@/assets/site/home-720.mp4.asset.json";
 import capa from "@/assets/site/home-capa.jpg.asset.json";
-import fotoEscritorio from "@/assets/site/sobre-escritorio.jpg.asset.json";
+import fotoEscritorio from "@/assets/site/sobre-fachada-entrada.jpg.asset.json";
 import CartaoImovel from "@/components/site/CartaoImovel";
 import ContatoWhatsapp from "@/components/site/ContatoWhatsapp";
 import Revelar from "@/components/site/Revelar";
@@ -83,7 +83,7 @@ export default function HomePage() {
       <section className="site-secao site-secao-branca" id="sobre">
         <div className="site-sobre">
           <Revelar className="site-sobre-foto">
-            <img src={fotoEscritorio.url} alt="Fachada do escritório da HR Imóveis" loading="lazy" width={1200} height={1620} />
+            <img src={fotoEscritorio.url} alt="Fachada do escritório da HR Imóveis" loading="lazy" width={1280} height={1920} />
           </Revelar>
           <Revelar>
             <h2 className="site-titulo">sobre nós</h2>
