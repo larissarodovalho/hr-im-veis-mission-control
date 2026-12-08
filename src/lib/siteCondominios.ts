@@ -1,4 +1,16 @@
 import { linkWhatsApp } from "@/lib/siteConfig";
+import gran_hall_1 from "@/assets/lancamentos/gran-hall-1.webp.asset.json";
+import gran_hall_2 from "@/assets/lancamentos/gran-hall-2.webp.asset.json";
+import gran_hall_3 from "@/assets/lancamentos/gran-hall-3.webp.asset.json";
+import gran_hall_4 from "@/assets/lancamentos/gran-hall-4.webp.asset.json";
+import gran_hall_5 from "@/assets/lancamentos/gran-hall-5.webp.asset.json";
+import gran_hall_6 from "@/assets/lancamentos/gran-hall-6.webp.asset.json";
+import gran_hall_7 from "@/assets/lancamentos/gran-hall-7.webp.asset.json";
+import gran_hall_8 from "@/assets/lancamentos/gran-hall-8.webp.asset.json";
+import gran_hall_9 from "@/assets/lancamentos/gran-hall-9.webp.asset.json";
+import gran_hall_10 from "@/assets/lancamentos/gran-hall-10.webp.asset.json";
+import gran_hall_11 from "@/assets/lancamentos/gran-hall-11.webp.asset.json";
+import gran_hall_12 from "@/assets/lancamentos/gran-hall-12.webp.asset.json";
 import blend_1 from "@/assets/lancamentos/blend-1.webp.asset.json";
 import blend_2 from "@/assets/lancamentos/blend-2.webp.asset.json";
 import blend_3 from "@/assets/lancamentos/blend-3.webp.asset.json";
@@ -238,6 +250,7 @@ export const LANCAMENTOS_SINOP = [
   { nome: "Maison Monet", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_maison_monet_1.url, l_maison_monet_2.url, l_maison_monet_3.url], fotosExtras: [l_maison_monet_x1.url, l_maison_monet_x2.url, l_maison_monet_x3.url, l_maison_monet_x4.url, l_maison_monet_x5.url, l_maison_monet_x6.url, l_maison_monet_x7.url, l_maison_monet_x8.url, l_maison_monet_x9.url] },
   { nome: "Duottori Residence", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: true, fotos: [l_duottori_1.url, l_duottori_2.url, l_duottori_3.url], fotosExtras: [l_duottori_x1.url, l_duottori_x2.url] },
   { nome: "Edifício Blend Home & Business", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [blend_1.url, blend_2.url, blend_3.url], fotosExtras: [blend_4.url, blend_5.url, blend_6.url, blend_7.url, blend_8.url, blend_9.url, blend_10.url, blend_11.url, blend_12.url] },
+  { nome: "Gran Hall Work + Live", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [gran_hall_1.url, gran_hall_2.url, gran_hall_3.url], fotosExtras: [gran_hall_4.url, gran_hall_5.url, gran_hall_6.url, gran_hall_7.url, gran_hall_8.url, gran_hall_9.url, gran_hall_10.url, gran_hall_11.url, gran_hall_12.url] },
 ] as const;
 
 export function contatoLancamento(nome: string): string {
