@@ -42,3 +42,5 @@
 - Represent the houses subfilter for construction listings with the shared CRM property type option, included in the public houses query, so create/edit and public filtering use the same stored value without changing availability.
 - Handle stale-chunk load failures through `src/lib/versaoNova.ts` (root `vite:preloadError` listener, root error component and CRM `ErrorBoundary`), reloading at most once per minute, because tabs left open across an update otherwise show a blank screen.
 - Keep the Invista Fora regions in `REGIOES_INVISTA_FORA` (`src/lib/siteImoveis.ts`), read by the CRM property forms, the site region row and mirrored by the `imoveis.invista_fora_regiao` check constraint, because a region added in only one place would be unselectable or unfilterable.
+
+- Scope full-building cover fitting through `fotoPrincipalInteira` on launch showcases only, because portrait towers must remain uncropped without changing property cards or land galleries.

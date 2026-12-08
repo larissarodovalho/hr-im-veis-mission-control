@@ -121,3 +121,8 @@
 
 - [x] Retirar ruas e bairros de todos os lançamentos, incluindo Kairós e Raízes; deixar apenas Sinop, conforme a nova escolha da Larissa.
 - [x] Conferir Sinop nos nove lançamentos; seis testes das galerias passaram.
+
+## Fotos principais dos prédios em Lançamentos
+
+- [x] Selecionar vistas completas de todos os prédios, preservando as demais fotos e localização só por cidade.
+- [x] Conferir nove capas sem corte no computador/celular, Van Gogh ampliado e seis testes das galerias.

@@ -3,10 +3,11 @@ import FotosAmpliadas from "@/components/site/FotosAmpliadas";
 import type { EmpreendimentoVitrine } from "@/lib/siteCondominios";
 
 /** Galerias (1 foto grande + 2 menores): a foto abre ampliada e só o link de baixo leva ao WhatsApp do chatbot (pedido da Larissa); usadas em Terrenos e Lançamentos. */
-export default function GaleriasEmpreendimentos({ itens, contato, origem }: {
+export default function GaleriasEmpreendimentos({ itens, contato, origem, fotoPrincipalInteira = false }: {
   itens: readonly EmpreendimentoVitrine[];
   contato: (nome: string) => string;
   origem: string;
+  fotoPrincipalInteira?: boolean;
 }) {
   const [aberta, setAberta] = useState<{ item: number; foto: number } | null>(null);
   const itemAberto = aberta ? itens[aberta.item] : undefined;
@@ -19,7 +20,7 @@ export default function GaleriasEmpreendimentos({ itens, contato, origem }: {
               <h2>{item.nome}</h2>
               <p>{item.local}{item.entregue ? " — entregue" : ""}</p>
             </header>
-            <div className="site-condominio-fotos" aria-label={`Galeria de ${item.nome}`}>
+            <div className={`site-condominio-fotos${fotoPrincipalInteira ? " site-condominio-capa-inteira" : ""}`} aria-label={`Galeria de ${item.nome}`}>
               {item.fotos.map((foto, n) => {
                 const imagem = (
                   <img src={foto} alt={`${item.nome}, Sinop — foto ${n + 1}`} width={1400} height={933}

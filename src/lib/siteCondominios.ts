@@ -1,4 +1,5 @@
 import { linkWhatsApp } from "@/lib/siteConfig";
+import van_gogh_torres from "@/assets/lancamentos/van-gogh-torres-completas.webp.asset.json";
 import kairos_1 from "@/assets/lancamentos/kairos-capa.png.asset.json";
 import kairos_2 from "@/assets/lancamentos/kairos-2.webp.asset.json";
 import kairos_3 from "@/assets/lancamentos/kairos-3.webp.asset.json";
@@ -75,7 +76,6 @@ import l_oikos_bella_suica_3 from "@/assets/lancamentos/oikos-bella-suica-3.webp
 import l_raizes_1 from "@/assets/lancamentos/raizes-1.webp.asset.json";
 import l_raizes_2 from "@/assets/lancamentos/raizes-2.webp.asset.json";
 import l_raizes_3 from "@/assets/lancamentos/raizes-3.webp.asset.json";
-import l_van_gogh_1 from "@/assets/lancamentos/van-gogh-1.webp.asset.json";
 import l_van_gogh_2 from "@/assets/lancamentos/van-gogh-2.webp.asset.json";
 import l_van_gogh_3 from "@/assets/lancamentos/van-gogh-3.webp.asset.json";
 import l_parque_sinop_1 from "@/assets/lancamentos/parque-sinop-1.webp.asset.json";
@@ -261,14 +261,14 @@ export function contatoCondominio(nome: string): string {
 
 /** Vitrine informativa da aba Lançamentos; não substitui os imóveis marcados como lançamento no CRM. */
 export const LANCAMENTOS_SINOP = [
-  { nome: "Kairós Residence", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: false, fotos: [kairos_1.url, kairos_2.url, kairos_3.url], fotosExtras: [kairos_4.url, kairos_5.url, kairos_6.url, kairos_7.url, kairos_8.url, kairos_9.url, kairos_10.url] },
-  { nome: "Oikos Bella Suíça", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: false, fotos: [l_oikos_bella_suica_1.url, l_oikos_bella_suica_2.url, l_oikos_bella_suica_3.url], fotosExtras: [l_oikos_bella_suica_x1.url, l_oikos_bella_suica_x2.url, l_oikos_bella_suica_x3.url, l_oikos_bella_suica_x4.url, l_oikos_bella_suica_x5.url, l_oikos_bella_suica_x6.url, l_oikos_bella_suica_x7.url, l_oikos_bella_suica_x8.url, l_oikos_bella_suica_x9.url] },
+  { nome: "Kairós Residence", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: false, fotos: [kairos_5.url, kairos_2.url, kairos_3.url], fotosExtras: [kairos_4.url, kairos_1.url, kairos_6.url, kairos_7.url, kairos_8.url, kairos_9.url, kairos_10.url] },
+  { nome: "Oikos Bella Suíça", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: false, fotos: [l_oikos_bella_suica_x6.url, l_oikos_bella_suica_2.url, l_oikos_bella_suica_3.url], fotosExtras: [l_oikos_bella_suica_x1.url, l_oikos_bella_suica_x2.url, l_oikos_bella_suica_x3.url, l_oikos_bella_suica_x4.url, l_oikos_bella_suica_x5.url, l_oikos_bella_suica_1.url, l_oikos_bella_suica_x7.url, l_oikos_bella_suica_x8.url, l_oikos_bella_suica_x9.url] },
   { nome: "Raízes", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: false, fotos: [raizes_oficial_2.url, l_raizes_2.url, l_raizes_3.url], fotosExtras: [l_raizes_x1.url, raizes_oficial_1.url, l_raizes_1.url, raizes_oficial_3.url, raizes_oficial_4.url, raizes_oficial_5.url, raizes_oficial_6.url, raizes_oficial_7.url, raizes_oficial_8.url] },
-  { nome: "Edifício Van Gogh", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: false, fotos: [l_van_gogh_1.url, l_van_gogh_2.url, l_van_gogh_3.url], fotosExtras: [l_van_gogh_x1.url, l_van_gogh_x2.url, l_van_gogh_x3.url, l_van_gogh_x4.url, l_van_gogh_x5.url, l_van_gogh_x6.url, l_van_gogh_x7.url, l_van_gogh_x8.url, l_van_gogh_x9.url] },
+  { nome: "Edifício Van Gogh", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: false, fotos: [van_gogh_torres.url, l_van_gogh_2.url, l_van_gogh_3.url], fotosExtras: [l_van_gogh_x1.url, l_van_gogh_x2.url, l_van_gogh_x3.url, l_van_gogh_x4.url, l_van_gogh_x5.url, l_van_gogh_x6.url, l_van_gogh_x7.url, l_van_gogh_x8.url, l_van_gogh_x9.url] },
   { nome: "Parque Sinop", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: false, fotos: [l_parque_sinop_1.url, l_parque_sinop_2.url, l_parque_sinop_3.url], fotosExtras: [l_parque_sinop_x1.url, l_parque_sinop_x2.url, l_parque_sinop_x3.url] },
   { nome: "Maison Monet", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: false, fotos: [l_maison_monet_1.url, l_maison_monet_2.url, l_maison_monet_3.url], fotosExtras: [l_maison_monet_x1.url, l_maison_monet_x2.url, l_maison_monet_x3.url, l_maison_monet_x4.url, l_maison_monet_x5.url, l_maison_monet_x6.url, l_maison_monet_x7.url, l_maison_monet_x8.url, l_maison_monet_x9.url] },
-  { nome: "Duottori Residence", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: true, fotos: [l_duottori_1.url, l_duottori_2.url, l_duottori_3.url], fotosExtras: [l_duottori_x1.url, l_duottori_x2.url] },
-  { nome: "Edifício Blend Home & Business", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: false, fotos: [blend_1.url, blend_2.url, blend_3.url], fotosExtras: [blend_4.url, blend_5.url, blend_6.url, blend_7.url, blend_8.url, blend_9.url, blend_10.url, blend_11.url, blend_12.url] },
+  { nome: "Duottori Residence", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: true, fotos: [l_duottori_x1.url, l_duottori_2.url, l_duottori_3.url], fotosExtras: [l_duottori_1.url, l_duottori_x2.url] },
+  { nome: "Edifício Blend Home & Business", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: false, fotos: [blend_4.url, blend_2.url, blend_3.url], fotosExtras: [blend_1.url, blend_5.url, blend_6.url, blend_7.url, blend_8.url, blend_9.url, blend_10.url, blend_11.url, blend_12.url] },
   { nome: "Gran Hall Work + Live", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: false, fotos: [gran_hall_1.url, gran_hall_2.url, gran_hall_3.url], fotosExtras: [gran_hall_4.url, gran_hall_5.url, gran_hall_6.url, gran_hall_7.url, gran_hall_8.url, gran_hall_9.url, gran_hall_10.url, gran_hall_11.url, gran_hall_12.url] },
 ] as const;
 
