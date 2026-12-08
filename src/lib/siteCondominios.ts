@@ -1,4 +1,14 @@
 import { linkWhatsApp } from "@/lib/siteConfig";
+import kairos_1 from "@/assets/lancamentos/kairos-1.webp.asset.json";
+import kairos_2 from "@/assets/lancamentos/kairos-2.webp.asset.json";
+import kairos_3 from "@/assets/lancamentos/kairos-3.webp.asset.json";
+import kairos_4 from "@/assets/lancamentos/kairos-4.webp.asset.json";
+import kairos_5 from "@/assets/lancamentos/kairos-5.webp.asset.json";
+import kairos_6 from "@/assets/lancamentos/kairos-6.webp.asset.json";
+import kairos_7 from "@/assets/lancamentos/kairos-7.webp.asset.json";
+import kairos_8 from "@/assets/lancamentos/kairos-8.webp.asset.json";
+import kairos_9 from "@/assets/lancamentos/kairos-9.webp.asset.json";
+import kairos_10 from "@/assets/lancamentos/kairos-10.webp.asset.json";
 import gran_hall_1 from "@/assets/lancamentos/gran-hall-1.webp.asset.json";
 import gran_hall_2 from "@/assets/lancamentos/gran-hall-2.webp.asset.json";
 import gran_hall_3 from "@/assets/lancamentos/gran-hall-3.webp.asset.json";
@@ -243,6 +253,7 @@ export function contatoCondominio(nome: string): string {
 
 /** Vitrine informativa da aba Lançamentos; não substitui os imóveis marcados como lançamento no CRM. */
 export const LANCAMENTOS_SINOP = [
+  { nome: "Kairós Residence", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [kairos_1.url, kairos_2.url, kairos_3.url], fotosExtras: [kairos_4.url, kairos_5.url, kairos_6.url, kairos_7.url, kairos_8.url, kairos_9.url, kairos_10.url] },
   { nome: "Oikos Bella Suíça", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_oikos_bella_suica_1.url, l_oikos_bella_suica_2.url, l_oikos_bella_suica_3.url], fotosExtras: [l_oikos_bella_suica_x1.url, l_oikos_bella_suica_x2.url, l_oikos_bella_suica_x3.url, l_oikos_bella_suica_x4.url, l_oikos_bella_suica_x5.url, l_oikos_bella_suica_x6.url, l_oikos_bella_suica_x7.url, l_oikos_bella_suica_x8.url, l_oikos_bella_suica_x9.url] },
   { nome: "Raízes", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_raizes_1.url, l_raizes_2.url, l_raizes_3.url], fotosExtras: [l_raizes_x1.url] },
   { nome: "Edifício Van Gogh", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_van_gogh_1.url, l_van_gogh_2.url, l_van_gogh_3.url], fotosExtras: [l_van_gogh_x1.url, l_van_gogh_x2.url, l_van_gogh_x3.url, l_van_gogh_x4.url, l_van_gogh_x5.url, l_van_gogh_x6.url, l_van_gogh_x7.url, l_van_gogh_x8.url, l_van_gogh_x9.url] },

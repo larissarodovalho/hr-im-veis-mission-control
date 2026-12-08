@@ -1,5 +1,10 @@
 # Roadmap
 
+## Kairós Residence em Lançamentos
+
+- [x] Incluir em primeiro com dez imagens da apresentação, sem plantas ou textos, preservando os demais empreendimentos.
+- [x] Conferir dez fotos, galeria ampliada e mensagem do WhatsApp no computador e celular; seis testes passaram.
+
 ## Edifício Blend em Lançamentos
 
 - [x] Adicionar doze imagens oficiais do Blend na vitrine, com foto ampliada e WhatsApp.

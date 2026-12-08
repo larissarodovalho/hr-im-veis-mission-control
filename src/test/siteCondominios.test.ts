@@ -34,13 +34,20 @@ describe("vitrine de empreendimentos entregues de Sinop", () => {
     }
   });
   it("lista os empreendimentos da vitrine de Lançamentos e leva cada um ao chatbot", () => {
-    expect(LANCAMENTOS_SINOP.map(l => l.nome)).toEqual(["Oikos Bella Suíça", "Raízes", "Edifício Van Gogh", "Parque Sinop", "Maison Monet", "Duottori Residence", "Edifício Blend Home & Business", "Gran Hall Work + Live"]);
+    expect(LANCAMENTOS_SINOP.map(l => l.nome)).toEqual(["Kairós Residence", "Oikos Bella Suíça", "Raízes", "Edifício Van Gogh", "Parque Sinop", "Maison Monet", "Duottori Residence", "Edifício Blend Home & Business", "Gran Hall Work + Live"]);
     for (const lancamento of LANCAMENTOS_SINOP) {
       expect(lancamento.fotos).toHaveLength(3);
       const url = new URL(contatoLancamento(lancamento.nome));
       expect(url.origin + url.pathname).toBe(SITE_CONTATOS.whatsappUrl);
       expect(url.searchParams.get("text")).toContain(lancamento.nome);
     }
+  });
+  it("coloca Kairós Residence em primeiro, com dez imagens e sem marcar como entregue", () => {
+    const kairos = LANCAMENTOS_SINOP[0];
+    expect(kairos?.nome).toBe("Kairós Residence");
+    expect(kairos?.entregue).toBe(false);
+    expect(kairos?.fotos).toHaveLength(3);
+    expect(kairos?.fotosExtras).toHaveLength(7);
   });
   it("mantém três fotos na página e guarda as demais para a foto ampliada", () => {
     for (const item of [...CONDOMINIOS_SINOP, ...LANCAMENTOS_SINOP]) {
