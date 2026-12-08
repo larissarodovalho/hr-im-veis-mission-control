@@ -79,6 +79,19 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
         )}
         {!soVitrine && (<>
         <div className="site-filtros" role="group" aria-label="Filtros de imóveis">
+          {categoria === "invista" ? (
+          <div>
+            {/* Invista Fora filtra por região, não por bairro (pedido da Larissa); usa o mesmo estado da fileira de regiões. */}
+            <label htmlFor="regiao-filtro">região</label>
+            <Select value={tipo} onValueChange={setTipo}>
+              <SelectTrigger id="regiao-filtro" className="site-filtro-campo"><SelectValue /></SelectTrigger>
+              <SelectContent className="site site-filtro-opcoes">
+                <SelectItem value="Todos">todas as regiões</SelectItem>
+                {REGIOES_INVISTA_FORA.map(r => <SelectItem key={r} value={r}>{r}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+          ) : (
           <div>
             <label htmlFor="bairro-filtro">bairro</label>
             <Select value={bairro || "todos"} onValueChange={v => setBairro(v === "todos" ? "" : v)}>
@@ -89,6 +102,7 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
               </SelectContent>
             </Select>
           </div>
+          )}
           <div>
             <label htmlFor="faixa-valor">valor</label>
             <Select value={faixa} onValueChange={setFaixa}>
