@@ -5294,7 +5294,9 @@ export type Database = {
         Args: {
           p_contact_id: number
           p_conversation_id: number
+          p_imovel?: string
           p_nome: string
+          p_origem?: string
           p_telefone: string
         }
         Returns: Json

@@ -11,7 +11,7 @@ describe("webhook do Chatwoot", () => {
 
   it("lê conversation_created da caixa do WhatsApp", () => {
     const r = lerEventoChatwoot({ event: "conversation_created", id: 15, inbox_id: 162798, account: { id: 200290 }, meta: { sender } });
-    expect(r).toEqual({ ok: true, conversa: { conversationId: 15, contactId: 77, telefone: "+556692752065", nome: "Maria Silva" } });
+    expect(r).toEqual({ ok: true, conversa: { conversationId: 15, contactId: 77, telefone: "+556692752065", nome: "Maria Silva", origem: null, imovel: null } });
   });
 
   it("ignora conversas de outra caixa de entrada", () => {

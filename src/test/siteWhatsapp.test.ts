@@ -77,3 +77,24 @@ describe("origem do contato na mensagem do WhatsApp", () => {
       .toBe("Olá! Meu nome é Maria Silva.\nOrigem: site HR Imóveis, página do imóvel HR-0191 · Casa Carpe Diem");
   });
 });
+
+
+describe("origem lida pelo CRM", () => {
+  it("lê a página e o imóvel da mensagem montada pelo site", async () => {
+    const { linkWhatsAppComNome, origemContato } = await import("@/lib/siteConfig");
+    const { lerEventoChatwoot, origemDoSite } = await import("../../supabase/functions/_shared/chatwoot-payload");
+    const texto = (href: string) => new URL(href).searchParams.get("text");
+    const imovel = texto(linkWhatsAppComNome(linkWhatsApp("Olá! Tenho interesse no imóvel HR-0191 · Casa Carpe Diem."), "Maria Silva",
+      origemContato("/imovel/abc", "HR-0191 · Casa Carpe Diem")));
+    const r = lerEventoChatwoot({
+      event: "message_created", message_type: "incoming", content: imovel, account: { id: 200290 },
+      conversation: { id: 30, inbox_id: 162798, meta: { sender: { id: 5, name: "Mari", phone_number: "+5566999990002" } } },
+    });
+    expect(r).toMatchObject({ ok: true, conversa: {
+      nome: "Maria Silva", origem: "página do imóvel HR-0191 · Casa Carpe Diem", imovel: "HR-0191 · Casa Carpe Diem",
+    } });
+    const casas = texto(linkWhatsAppComNome(SITE_CONTATOS.whatsappUrl, "Maria Silva", origemContato("/casas")));
+    expect(origemDoSite(casas)).toEqual({ origem: "página Casas", imovel: null });
+    expect(origemDoSite("Oi, quero falar com um corretor")).toEqual({ origem: null, imovel: null });
+  });
+});

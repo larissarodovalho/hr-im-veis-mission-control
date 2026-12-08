@@ -27,7 +27,7 @@ Deno.serve(async (req) => {
 
   const leitura = lerEventoChatwoot(payload);
   if (!leitura.ok) return json({ ok: true, ignorado: leitura.motivo });
-  const { conversationId, contactId, telefone, nome } = leitura.conversa;
+  const { conversationId, contactId, telefone, nome, origem, imovel } = leitura.conversa;
 
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
@@ -37,6 +37,8 @@ Deno.serve(async (req) => {
     p_contact_id: contactId,
     p_telefone: telefone,
     p_nome: nome,
+    p_origem: origem,
+    p_imovel: imovel,
   });
   const r = data as {
     lead_id: string; corretor_id: string | null; chatwoot_agent_id: number | null;

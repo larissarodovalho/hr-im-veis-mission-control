@@ -8,6 +8,10 @@ export type ConversaChatwoot = {
   contactId: number | null;
   telefone: string | null;
   nome: string | null;
+  /** Página do site de onde o contato veio ("página Casas", "página do imóvel HR-0191 · Casa X"). */
+  origem: string | null;
+  /** Imóvel (código · nome) quando o contato veio da página de um imóvel. */
+  imovel: string | null;
 };
 
 export type LeituraEvento =
@@ -26,6 +30,14 @@ export function nomeDoSite(conteudo: unknown): string | null {
   if (typeof conteudo !== "string") return null;
   const achado = /\bmeu nome (?:é|e) ([^.\n]{2,80})\./i.exec(conteudo);
   return texto(achado?.[1]);
+}
+
+/** Última linha da mensagem pronta do site: "Origem: site HR Imóveis, página …". */
+export function origemDoSite(conteudo: unknown): { origem: string | null; imovel: string | null } {
+  const achado = typeof conteudo === "string" ? /^\s*Origem: site HR Imóveis, (.+)$/im.exec(conteudo) : null;
+  const origem = texto(achado?.[1]?.slice(0, 300));
+  const imovel = origem ? texto(/^página do imóvel (.+)$/i.exec(origem)?.[1]?.slice(0, 200)) : null;
+  return { origem, imovel };
 }
 
 /**
@@ -69,6 +81,7 @@ export function lerEventoChatwoot(payload: any): LeituraEvento {
       telefone: texto(sender.phone_number) ?? texto(conversa.contact_inbox?.source_id),
       // O nome digitado no site vale mais que o do perfil do WhatsApp (muitas vezes apelido ou vazio).
       nome: nomeDoSite(conteudo) ?? texto(sender.name),
+      ...origemDoSite(conteudo),
     },
   };
 }
