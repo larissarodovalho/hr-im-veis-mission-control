@@ -116,3 +116,9 @@
 - [x] Jardim Monet → Jardim de Monet.
 - [x] Zurique Residencial → Edifício Zurique.
 - [x] Aquarela das Artes fica sem "Condomínio" (decisão da Larissa).
+
+## Endereços das vitrines de Lançamentos
+
+- [x] Completar seis endereços confirmados nos materiais oficiais, preservando fotos e ordem.
+- [x] Conferir seis endereços no computador/celular, sem transbordamento; seis testes das galerias passaram.
+- [ ] Completar a rua do Oikos Bella Suíça: aguarda confirmação da Larissa; site oficial informa Bella Suíça, mas a rua publicada pertence ao showroom.
