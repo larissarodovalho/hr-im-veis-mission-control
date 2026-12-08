@@ -121,4 +121,5 @@
 
 - [x] Completar seis endereços confirmados nos materiais oficiais, preservando fotos e ordem.
 - [x] Conferir seis endereços no computador/celular, sem transbordamento; seis testes das galerias passaram.
-- [ ] Completar a rua do Oikos Bella Suíça: aguarda confirmação da Larissa; site oficial informa Bella Suíça, mas a rua publicada pertence ao showroom.
+- [x] Exibir Bella Suíça · Sinop-MT no Oikos, conforme a localização oficial.
+- [ ] Completar a rua do Oikos Bella Suíça: depende de endereço confirmado do prédio; o link reenviado informa apenas Bella Suíça, e a rua publicada pertence ao showroom.
