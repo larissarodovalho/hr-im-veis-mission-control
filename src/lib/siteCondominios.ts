@@ -253,7 +253,7 @@ export function contatoCondominio(nome: string): string {
 
 /** Vitrine informativa da aba Lançamentos; não substitui os imóveis marcados como lançamento no CRM. */
 export const LANCAMENTOS_SINOP = [
-  { nome: "Kairós Residence", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [kairos_1.url, kairos_2.url, kairos_3.url], fotosExtras: [kairos_4.url, kairos_5.url, kairos_6.url, kairos_7.url, kairos_8.url, kairos_9.url, kairos_10.url] },
+  { nome: "Kairós Residence", cidade: "Sinop", estado: "MT", local: "Avenida dos Ingás, Centro · Sinop-MT", entregue: false, fotos: [kairos_1.url, kairos_2.url, kairos_3.url], fotosExtras: [kairos_4.url, kairos_5.url, kairos_6.url, kairos_7.url, kairos_8.url, kairos_9.url, kairos_10.url] },
   { nome: "Oikos Bella Suíça", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_oikos_bella_suica_1.url, l_oikos_bella_suica_2.url, l_oikos_bella_suica_3.url], fotosExtras: [l_oikos_bella_suica_x1.url, l_oikos_bella_suica_x2.url, l_oikos_bella_suica_x3.url, l_oikos_bella_suica_x4.url, l_oikos_bella_suica_x5.url, l_oikos_bella_suica_x6.url, l_oikos_bella_suica_x7.url, l_oikos_bella_suica_x8.url, l_oikos_bella_suica_x9.url] },
   { nome: "Raízes", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_raizes_1.url, l_raizes_2.url, l_raizes_3.url], fotosExtras: [l_raizes_x1.url] },
   { nome: "Edifício Van Gogh", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [l_van_gogh_1.url, l_van_gogh_2.url, l_van_gogh_3.url], fotosExtras: [l_van_gogh_x1.url, l_van_gogh_x2.url, l_van_gogh_x3.url, l_van_gogh_x4.url, l_van_gogh_x5.url, l_van_gogh_x6.url, l_van_gogh_x7.url, l_van_gogh_x8.url, l_van_gogh_x9.url] },
