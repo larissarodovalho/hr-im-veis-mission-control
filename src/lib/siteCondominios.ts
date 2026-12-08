@@ -1,5 +1,5 @@
 import { linkWhatsApp } from "@/lib/siteConfig";
-import van_gogh_torres from "@/assets/lancamentos/van-gogh-torres-completas.webp.asset.json";
+import van_gogh_torres from "@/assets/lancamentos/van-gogh-capa-enviada.png.asset.json";
 import kairos_1 from "@/assets/lancamentos/kairos-capa.png.asset.json";
 import kairos_2 from "@/assets/lancamentos/kairos-2.webp.asset.json";
 import kairos_3 from "@/assets/lancamentos/kairos-3.webp.asset.json";
