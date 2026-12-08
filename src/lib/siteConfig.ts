@@ -13,7 +13,7 @@ export const SITE_MENU = [
 export const SITE_CONTATOS = {
   whatsappRotulo: "(66) 99275-2065",
   whatsappUrl: "https://wa.me/5566992752065",
-  instagramUrl: "https://www.instagram.com/hansrodovalho/",
+  instagramUrl: "https://www.instagram.com/hrimoveissinop/",
   youtubeUrl: "https://www.youtube.com/@HRIm%C3%B3veis-j5q",
   privacidadeUrl: "https://hansrodovalho.com.br/politica-de-privacidade",
   creci: "J-18050",
