@@ -1,12 +1,13 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type MouseEvent } from "react";
 import { Link, Outlet, useLocation } from "@/lib/router-compat";
 import IconeLupa from "./IconeLupa";
+import PedirNomeWhatsapp, { nomeLembrado } from "./PedirNomeWhatsapp";
 import ScrollToTop from "./ScrollToTop";
 import SiteLogo from "./SiteLogo";
 import SiteMenu from "./SiteMenu";
 import SiteFooter from "./SiteFooter";
 import { useTrackPageview } from "@/lib/siteAnalytics";
-import { ehPaginaLegada, linkWhatsApp, temCapa, temFormulario } from "@/lib/siteConfig";
+import { ehPaginaLegada, linkWhatsApp, SITE_CONTATOS, temCapa, temFormulario } from "@/lib/siteConfig";
 
 /** Moldura do site público: cabeçalho fixo, menu lateral, conteúdo e rodapé. */
 export default function SiteLayout() {
@@ -41,8 +42,19 @@ export default function SiteLayout() {
 
   const fecharMenu = useCallback(() => setMenuAberto(false), []);
 
+  // Todo link de WhatsApp do site passa antes pela caixinha de nome; sem JavaScript o link abre direto.
+  const [contato, setContato] = useState<{ href: string; nome: string } | null>(null);
+  const fecharContato = useCallback(() => setContato(null), []);
+  const aoClicar = (e: MouseEvent<HTMLDivElement>) => {
+    const link = e.target instanceof Element ? e.target.closest("a") : null;
+    if (!link || link.dataset["whatsappFinal"] !== undefined) return;
+    if (!link.href.startsWith(SITE_CONTATOS.whatsappUrl)) return;
+    e.preventDefault();
+    setContato({ href: link.href, nome: nomeLembrado() });
+  };
+
   return (
-    <div className="site">
+    <div className="site" onClickCapture={aoClicar}>
       <ScrollToTop />
 
       <header
@@ -101,6 +113,8 @@ export default function SiteLayout() {
       )}
 
       <SiteFooter />
+
+      {contato && <PedirNomeWhatsapp href={contato.href} nomeInicial={contato.nome} aoFechar={fecharContato} />}
     </div>
   );
 }

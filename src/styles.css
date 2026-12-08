@@ -526,6 +526,33 @@
   }
   .site-contato-flutuante:hover { opacity: 0.7; }
 
+  /* ---------- Nome antes do WhatsApp ---------- */
+  .site-nome {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: hsl(var(--site-noite) / 0.6);
+  }
+  .site-nome-caixa {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    padding: 64px 40px 48px;
+    text-align: center;
+    color: hsl(var(--site-marrom));
+    background: hsl(var(--site-bege));
+  }
+  .site-nome-caixa h2 { font-size: 24px; font-weight: 200; letter-spacing: 3px; text-transform: lowercase; }
+  .site-nome-caixa .site-busca { margin: 36px 0 40px; }
+  .site-nome-caixa .site-busca input { text-align: center; font-size: 18px; }
+  .site-nome-caixa .site-fechar { top: 18px; right: 20px; }
+  .site-nome-espera { opacity: 0.35; cursor: default; }
+  .site-nome-espera:hover { opacity: 0.35; }
+
   /* ---------- Faixa diagonal e rodapé ---------- */
   .site-faixa-diagonal {
     position: relative;

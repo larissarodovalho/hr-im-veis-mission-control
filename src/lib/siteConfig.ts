@@ -80,3 +80,20 @@ export function montarLeadDoSite(dados: DadosContato, pagina: string) {
 export function linkWhatsApp(mensagem: string): string {
   return `${SITE_CONTATOS.whatsappUrl}?text=${encodeURIComponent(mensagem)}`;
 }
+
+/** Nome digitado no site: sem pontos nem quebras (o ponto fecha a frase lida pelo CRM); vazio quando curto demais. */
+export function limparNomeContato(nome: string): string {
+  const limpo = nome.replace(/[.\r\n]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 80).trim();
+  return limpo.length >= 2 ? limpo : "";
+}
+
+/**
+ * Acrescenta "Meu nome é …." ao início da mensagem de um link de WhatsApp do site.
+ * O recebimento das conversas (`nomeDoSite`, em chatwoot-payload) lê exatamente essa frase.
+ */
+export function linkWhatsAppComNome(href: string, nome: string): string {
+  const limpo = limparNomeContato(nome);
+  if (!limpo) return href;
+  const resto = (new URL(href).searchParams.get("text") ?? "").replace(/^Olá!\s*/, "");
+  return linkWhatsApp(`Olá! Meu nome é ${limpo}.${resto ? ` ${resto}` : ""}`);
+}

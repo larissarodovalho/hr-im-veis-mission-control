@@ -21,6 +21,13 @@ const inteiro = (v: unknown): number | null => {
 
 const texto = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v.trim() : null);
 
+/** Nome que o visitante digitou no site: a mensagem pronta começa com "Olá! Meu nome é Fulano." */
+export function nomeDoSite(conteudo: unknown): string | null {
+  if (typeof conteudo !== "string") return null;
+  const achado = /\bmeu nome (?:é|e) ([^.\n]{2,80})\./i.exec(conteudo);
+  return texto(achado?.[1]);
+}
+
 /**
  * Aceita `conversation_created` e, como reserva, `message_created` de mensagem recebida do cliente.
  * Qualquer outra caixa de entrada, conta ou evento é ignorado.
@@ -30,13 +37,16 @@ export function lerEventoChatwoot(payload: any): LeituraEvento {
   const evento = payload.event;
 
   let conversa: any;
+  let conteudo: unknown;
   if (evento === "conversation_created") {
     conversa = payload;
+    conteudo = Array.isArray(payload.messages) ? payload.messages[0]?.content : undefined;
   } else if (evento === "message_created") {
     const tipo = payload.message_type;
     if (tipo !== "incoming" && tipo !== 0) return { ok: false, motivo: "mensagem_nao_recebida" };
     if (payload.private === true) return { ok: false, motivo: "nota_interna" };
     conversa = { ...(payload.conversation ?? {}) };
+    conteudo = payload.content;
     if (conversa.inbox_id == null) conversa.inbox_id = payload.inbox?.id;
     if (!conversa.meta?.sender && payload.sender) conversa.meta = { ...(conversa.meta ?? {}), sender: payload.sender };
   } else {
@@ -57,7 +67,8 @@ export function lerEventoChatwoot(payload: any): LeituraEvento {
       conversationId,
       contactId: inteiro(sender.id) ?? inteiro(conversa.contact_inbox?.contact_id),
       telefone: texto(sender.phone_number) ?? texto(conversa.contact_inbox?.source_id),
-      nome: texto(sender.name),
+      // O nome digitado no site vale mais que o do perfil do WhatsApp (muitas vezes apelido ou vazio).
+      nome: nomeDoSite(conteudo) ?? texto(sender.name),
     },
   };
 }

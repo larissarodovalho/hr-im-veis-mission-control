@@ -12,3 +12,42 @@ describe("WhatsApp do site usa a central do chatbot", () => {
     expect(new URL(createWhatsAppUrl(mensagem)).searchParams.get("text")).toBe(mensagem);
   });
 });
+
+describe("nome pedido no site antes do WhatsApp", () => {
+  it("coloca o nome no início da mensagem e o CRM lê o mesmo nome", async () => {
+    const { linkWhatsAppComNome } = await import("@/lib/siteConfig");
+    const { nomeDoSite, lerEventoChatwoot } = await import("../../supabase/functions/_shared/chatwoot-payload");
+    const href = linkWhatsAppComNome(linkWhatsApp("Olá! Tenho interesse no imóvel HR-0191."), "  Maria   Silva ");
+    const mensagem = new URL(href).searchParams.get("text");
+    expect(href.startsWith("https://wa.me/5566992752065?text=")).toBe(true);
+    expect(mensagem).toBe("Olá! Meu nome é Maria Silva. Tenho interesse no imóvel HR-0191.");
+    expect(nomeDoSite(mensagem)).toBe("Maria Silva");
+
+    // Link do rodapé, sem mensagem pronta.
+    expect(new URL(linkWhatsAppComNome(SITE_CONTATOS.whatsappUrl, "Dr. João")).searchParams.get("text")).toBe("Olá! Meu nome é Dr João.");
+
+    const sender = { id: 77, name: "Mari 🌸", phone_number: "+5566999990000" };
+    const recebida = lerEventoChatwoot({
+      event: "message_created", message_type: "incoming", content: mensagem, account: { id: 200290 },
+      conversation: { id: 20, inbox_id: 162798, meta: { sender } },
+    });
+    expect(recebida).toMatchObject({ ok: true, conversa: { nome: "Maria Silva", telefone: "+5566999990000" } });
+    const nova = lerEventoChatwoot({
+      event: "conversation_created", id: 21, inbox_id: 162798, account: { id: 200290 }, meta: { sender }, messages: [{ content: mensagem }],
+    });
+    expect(nova).toMatchObject({ ok: true, conversa: { nome: "Maria Silva" } });
+  });
+
+  it("sem nome válido o link não muda e o cadastro usa o nome do perfil", async () => {
+    const { linkWhatsAppComNome, limparNomeContato } = await import("@/lib/siteConfig");
+    const { lerEventoChatwoot } = await import("../../supabase/functions/_shared/chatwoot-payload");
+    const original = linkWhatsApp("Olá! Vim pelo site da HR Imóveis e gostaria de atendimento.");
+    expect(limparNomeContato(" a ")).toBe("");
+    expect(linkWhatsAppComNome(original, " ")).toBe(original);
+    const r = lerEventoChatwoot({
+      event: "message_created", message_type: "incoming", content: "Olá! Vim pelo site.", account: { id: 200290 },
+      conversation: { id: 22, inbox_id: 162798, meta: { sender: { id: 1, name: "Carlos", phone_number: "+5566999990001" } } },
+    });
+    expect(r).toMatchObject({ ok: true, conversa: { nome: "Carlos" } });
+  });
+});
