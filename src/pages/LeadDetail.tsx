@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import {
+import { tentativasDoAtendimento,
   STAGES, SOURCES, INTERESTS, TEMPERATURES,
   ageInDays, ageLabel, ageColor, idleDays, idleLabel, idleColor, formatDateBR,
   initials, Stage, Temperature,
@@ -102,7 +102,15 @@ export default function LeadDetail() {
     if (!id) return;
     const { data: l } = await supabase.from("leads").select("*").eq("id", id).maybeSingle();
     setLead(l);
-    const { data: ints } = await supabase.from("interacoes").select("*").eq("lead_id", id).order("created_at", { ascending: false });
+    // Conta do cliente: a que nasceu deste lead ou a encontrada quando ele voltou a chamar
+    let { data: acc } = await supabase.from("contas").select("id, nome").eq("lead_id_origem", id).maybeSingle();
+    if (!acc && (l as any)?.conta_id) {
+      ({ data: acc } = await supabase.from("contas").select("id, nome").eq("id", (l as any).conta_id).maybeSingle());
+    }
+    setConta(acc ?? null);
+    // O histórico junta o que foi registrado no lead e na conta
+    const intsQuery = supabase.from("interacoes").select("*");
+    const { data: ints } = await (acc ? intsQuery.or(`lead_id.eq.${id},conta_id.eq.${acc.id}`) : intsQuery.eq("lead_id", id)).order("created_at", { ascending: false });
     setInteracoes(ints ?? []);
     const [{ data: ms }, { data: ligs }] = await Promise.all([
       supabase.from("reunioes").select("*").eq("lead_id", id).order("agendada_para", { ascending: false }),
@@ -122,8 +130,6 @@ export default function LeadDetail() {
       status: c.resultado || "agendada",
     }));
     setReunioes([...(ms ?? []), ...ligsAsMeetings].sort((a: any, b: any) => +new Date(b.agendada_para) - +new Date(a.agendada_para)));
-    const { data: acc } = await supabase.from("contas").select("id, nome").eq("lead_id_origem", id).maybeSingle();
-    setConta(acc ?? null);
   };
 
   useEffect(() => { load(); }, [id]);
@@ -180,8 +186,12 @@ export default function LeadDetail() {
     load();
   };
 
+  // Tentativas do atendimento atual (desde a última entrada do lead no funil), só as registradas no lead
+  const tentativasAtuais = () =>
+    tentativasDoAtendimento(lead ?? {}, interacoes.filter(i => i.lead_id === id && TENTATIVA_TIPOS.includes(i.tipo)));
+
   const openTentativa = () => {
-    const feitas = interacoes.filter(i => TENTATIVA_TIPOS.includes(i.tipo)).length;
+    const feitas = tentativasAtuais().length;
     const prox = TENTATIVA_SEQ[Math.min(feitas, TENTATIVA_SEQ.length - 1)];
     setTentForm({ tipo: prox!.tipo, resultado: "", canal: prox!.tipo === "ligacao" ? "Ligação" : "WhatsApp", descricao: "", proxima_acao: "" });
     setTentOpen(true);
@@ -397,8 +407,20 @@ export default function LeadDetail() {
   };
 
   const openConvert = async () => {
-    const { data: existing } = await supabase.from("contas").select("id, nome").eq("lead_id_origem", lead.id).maybeSingle();
-    if (existing) { toast.info(`Já convertido: ${existing.nome}`); navigate("/crm/contas"); return; }
+    const existing = conta
+      ?? (await supabase.from("contas").select("id, nome").eq("lead_id_origem", lead.id).maybeSingle()).data;
+    if (existing) {
+      // Cliente que já é conta e voltou a chamar: não cria outra conta, só devolve o atendimento a ela
+      if (lead.reaberto_em) {
+        const { error } = await supabase.from("leads").update({ reaberto_em: null }).eq("id", lead.id);
+        if (error) { toast.error(error.message); return; }
+        toast.success(`Atendimento concluído — ${existing.nome} continua na conta.`);
+      } else {
+        toast.info(`Já convertido: ${existing.nome}`);
+      }
+      navigate(`/crm/contas/${existing.id}`);
+      return;
+    }
     setConvertForm({
       nome: lead.nome, email: lead.email ?? "", telefone: lead.telefone ?? "",
       endereco: lead.regiao ?? "", tipo: "PF", documento: "", observacoes: lead.observacoes ?? "",
@@ -483,7 +505,7 @@ export default function LeadDetail() {
 
   if (!lead) return <div className="p-8 text-muted-foreground">Carregando…</div>;
 
-  const tentativasFeitas = interacoes.filter(i => TENTATIVA_TIPOS.includes(i.tipo)).length;
+  const tentativasFeitas = tentativasAtuais().length;
 
   // Só bloqueia a conversão com evidência forte (telefone/e-mail/documento);
   // correspondência apenas por nome é aviso — pode ser pessoa diferente.
@@ -600,10 +622,15 @@ export default function LeadDetail() {
           </div>
         </div>
         <div className="flex flex-col sm:flex-row sm:flex-wrap lg:items-center gap-2 w-full lg:w-auto">
+          {conta && lead.reaberto_em && (
+            <Button size="sm" onClick={openConvert} title="O cliente já tem conta: conclui este atendimento e tira o lead do funil, sem criar outra conta" className="bg-success hover:bg-success/90 text-success-foreground w-full sm:w-auto">
+              <Building2 className="h-4 w-4 mr-1" /> Voltar para a conta
+            </Button>
+          )}
           {conta ? (
             <Link to={`/crm/contas/${conta.id}`} className="w-full sm:w-auto">
               <Badge className="bg-success/15 text-success border-success/30 border gap-1 py-1.5 px-3 w-full sm:w-auto justify-center">
-                <Building2 className="h-3.5 w-3.5" /> Convertido em conta
+                <Building2 className="h-3.5 w-3.5" /> {lead.reaberto_em ? "Já é conta — ver conta" : "Convertido em conta"}
               </Badge>
             </Link>
           ) : (
@@ -872,7 +899,7 @@ export default function LeadDetail() {
         </DialogContent>
       </Dialog>
 
-      {ETAPAS_FLUXO_ATENDIMENTO.includes(lead.etapa_funil) && !conta && (
+      {ETAPAS_FLUXO_ATENDIMENTO.includes(lead.etapa_funil) && (!conta || lead.reaberto_em) && (
         <Card className="p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <h3 className="font-display text-lg font-semibold flex items-center gap-2">
@@ -889,7 +916,7 @@ export default function LeadDetail() {
               const isNext = status !== "feita" && idx === Math.min(tentativasFeitas, TENTATIVA_SEQ.length - 1);
               const cd = status === "feita" ? null : prazoCountdown(lead, idx);
               const inter = status === "feita"
-                ? interacoes
+                ? tentativasAtuais()
                     .filter(i => i.tipo === t.tipo)
                     .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())[0]
                 : null;

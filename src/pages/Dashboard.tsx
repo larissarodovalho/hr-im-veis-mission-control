@@ -5,7 +5,7 @@ import { useRole } from "@/hooks/useRole";
 import { useAlertasCorretor, useRankingCorretores, selosDoRanking } from "@/hooks/useCarteira";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { STAGES, ETAPAS_ATIVAS_FUNIL, daysSince, slaColor, slaLabel, SOURCES } from "@/lib/leads";
+import { STAGES, ETAPAS_ATIVAS_FUNIL, leadOcultoPorConta, daysSince, slaColor, slaLabel, SOURCES } from "@/lib/leads";
 import { dayKeyCRM, todayCRM } from "@/lib/datetime";
 import { Link, useNavigate } from "@/lib/router-compat";
 import { TrendingUp, Users, Clock, Calendar, AlertTriangle, Phone, MapPin, Globe, UserPlus, UserCheck, Activity, CheckCircle2, XCircle, Briefcase } from "lucide-react";
@@ -96,7 +96,7 @@ export default function Dashboard() {
   useEffect(() => {
     (async () => {
       const [l, r, v, c, iv, ic, contasRes, tarefasRes] = await Promise.all([
-        supabase.from("leads").select("id,nome,etapa_funil,origem,ultima_interacao,created_at").order("created_at", { ascending: false }),
+        supabase.from("leads").select("id,nome,etapa_funil,origem,ultima_interacao,created_at,reaberto_em,conta_id").order("created_at", { ascending: false }),
         supabase.from("reunioes").select("id,status,agendada_para,lead_id"),
         supabase.from("visitas").select("id,status,data_visita").gte("data_visita", monthStart.toISOString()).lt("data_visita", monthEnd.toISOString()),
         supabase.from("ligacoes").select("id,resultado,data").gte("data", monthStart.toISOString()).lt("data", monthEnd.toISOString()),
@@ -177,12 +177,12 @@ export default function Dashboard() {
   const rate = total ? Math.round((leadsComReuniao / total) * 100) : 0;
   // Mesma regra da aba Leads ("Precisam nutrição"): fora convertidos em conta e leads com tarefa futura agendada
   const overdue = leads.filter(l => {
-    if (convertedIds.has(l.id)) return false;
+    if (leadOcultoPorConta(l, convertedIds)) return false;
     if (futureTaskIds.has(l.id)) return false;
     const d = daysSince(l.ultima_interacao ?? l.created_at);
     return d !== null && d > 3 && !["Fechado", "Perdido"].includes(l.etapa_funil);
   });
-  const convertidosEmConta = leads.filter(l => convertedIds.has(l.id)).length;
+  const convertidosEmConta = leads.filter(l => leadOcultoPorConta(l, convertedIds)).length;
   const reunioesMes = reunioesMesList.length;
   const bySource = leads.reduce<Record<string, number>>((acc, l) => { const k = l.origem || "manual"; acc[k] = (acc[k] || 0) + 1; return acc; }, {});
 
@@ -243,7 +243,7 @@ export default function Dashboard() {
         // Mesmas etapas ativas do funil da aba Leads / relatório (Novo Lead, Pré-atendimento, Em Contato, Conversa Ativa)
         // Leads convertidos em conta não entram nos KPIs de etapa — o kanban da aba Leads os esconde
         // (aparecem apenas no KPI "Convertidos em conta"), então o Dashboard segue a mesma regra.
-        const ativos = leads.filter(l => !convertedIds.has(l.id));
+        const ativos = leads.filter(l => !leadOcultoPorConta(l, convertedIds));
         const ATENDIMENTO_STAGES = new Set(ETAPAS_ATIVAS_FUNIL);
         const emAtendimento = ativos.filter(l => ATENDIMENTO_STAGES.has(l.etapa_funil)).length;
         const novosSemContato = ativos.filter(l => l.etapa_funil === "Novo Lead").length;

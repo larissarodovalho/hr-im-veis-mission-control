@@ -2535,6 +2535,7 @@ export type Database = {
           chatwoot_atribuicao_pendente: boolean
           chatwoot_contact_id: number | null
           chatwoot_conversation_id: number | null
+          conta_id: string | null
           corretor_id: string | null
           created_at: string
           created_by: string | null
@@ -2549,6 +2550,7 @@ export type Database = {
           observacoes: string | null
           origem: string | null
           qualificacao: string | null
+          reaberto_em: string | null
           regiao: string | null
           site_submission_id: string | null
           status: string
@@ -2566,6 +2568,7 @@ export type Database = {
           chatwoot_atribuicao_pendente?: boolean
           chatwoot_contact_id?: number | null
           chatwoot_conversation_id?: number | null
+          conta_id?: string | null
           corretor_id?: string | null
           created_at?: string
           created_by?: string | null
@@ -2580,6 +2583,7 @@ export type Database = {
           observacoes?: string | null
           origem?: string | null
           qualificacao?: string | null
+          reaberto_em?: string | null
           regiao?: string | null
           site_submission_id?: string | null
           status?: string
@@ -2596,6 +2600,7 @@ export type Database = {
           chatwoot_atribuicao_pendente?: boolean
           chatwoot_contact_id?: number | null
           chatwoot_conversation_id?: number | null
+          conta_id?: string | null
           corretor_id?: string | null
           created_at?: string
           created_by?: string | null
@@ -2610,6 +2615,7 @@ export type Database = {
           observacoes?: string | null
           origem?: string | null
           qualificacao?: string | null
+          reaberto_em?: string | null
           regiao?: string | null
           site_submission_id?: string | null
           status?: string
@@ -2622,7 +2628,15 @@ export type Database = {
           updated_at?: string
           valor_estimado?: number | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "leads_conta_id_fkey"
+            columns: ["conta_id"]
+            isOneToOne: false
+            referencedRelation: "contas"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       ligacoes: {
         Row: {

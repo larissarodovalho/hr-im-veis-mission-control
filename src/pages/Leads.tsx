@@ -11,7 +11,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Link } from "@/lib/router-compat";
-import { STAGES, SOURCES, INTERESTS, TEMPERATURES, daysSince, slaColor, slaLabel, initials, ageInDays, ageLabel, ageColor, idleDays, idleLabel, idleColor, Stage, Temperature, TIPO_ACOMPANHAMENTO, TipoAcompanhamento, stageLabel, TENTATIVA_TIPOS, TENTATIVA_SEQ, TENTATIVA_EMOJI, prazoCountdown, tentativaPrazo, prazoDataLabel, tentativaPontualidade, TENTATIVA_TONE_CLASS, ETAPAS_FLUXO_ATENDIMENTO, classificaFluxoAtendimento, FLUXO_ATENDIMENTO_CLASSE_INFO, FluxoAtendimentoClasse } from "@/lib/leads";
+import { STAGES, SOURCES, INTERESTS, TEMPERATURES, daysSince, slaColor, slaLabel, initials, ageInDays, ageLabel, ageColor, idleDays, idleLabel, idleColor, Stage, Temperature, TIPO_ACOMPANHAMENTO, TipoAcompanhamento, stageLabel, leadOcultoPorConta, tentativasDoAtendimento, TENTATIVA_TIPOS, TENTATIVA_SEQ, TENTATIVA_EMOJI, prazoCountdown, tentativaPrazo, prazoDataLabel, tentativaPontualidade, TENTATIVA_TONE_CLASS, ETAPAS_FLUXO_ATENDIMENTO, classificaFluxoAtendimento, FLUXO_ATENDIMENTO_CLASSE_INFO, FluxoAtendimentoClasse } from "@/lib/leads";
 import { Plus, Search, KanbanSquare, List as ListIcon, Headphones, Trash2, Building2, Flame, AlertTriangle, Sparkles, ClipboardCheck, Loader2, User as UserIcon, PencilLine, CalendarClock, Check } from "lucide-react";
 import { DndContext, DragEndEvent, useDraggable, useDroppable, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { toast } from "sonner";
@@ -29,6 +29,7 @@ type Lead = {
   valor_estimado: number | null; ultima_interacao: string | null; created_at: string; data_entrada: string | null;
   temperatura: Temperature | null; tags: string[] | null; corretor_id: string | null; created_by: string | null;
   tipo_acompanhamento: TipoAcompanhamento | null;
+  reaberto_em?: string | null; conta_id?: string | null;
 };
 
 const isUrgent = (l: { tags?: string[] | null; etapa_funil: Stage }) =>
@@ -92,6 +93,8 @@ export default function Leads() {
       const { data: ints } = await supabase.from("interacoes").select("lead_id, tipo, created_at").in("lead_id", fluxoIds).in("tipo", TENTATIVA_TIPOS);
       const map: Record<string, TentativaReg[]> = {};
       ((ints ?? []) as any[]).forEach(r => { (map[r.lead_id] = map[r.lead_id] ?? []).push({ tipo: r.tipo, created_at: r.created_at }); });
+      // Atendimento reiniciado: contam só as tentativas feitas desde a volta do lead
+      rows.forEach(l => { if (map[l.id]) map[l.id] = tentativasDoAtendimento(l, map[l.id]!); });
       setTentativasMap(map);
     } else {
       setTentativasMap({});
@@ -114,7 +117,7 @@ export default function Leads() {
     return () => { supabase.removeChannel(ch); };
   }, []);
 
-  const convertedCount = leads.filter(l => convertedIds.has(l.id)).length;
+  const convertedCount = leads.filter(l => leadOcultoPorConta(l, convertedIds)).length;
 
   const temTarefaFutura = (leadId: string) => {
     const p = nextTaskMap[leadId]?.prazo;
@@ -122,14 +125,14 @@ export default function Leads() {
   };
 
   const needsNurtureCount = leads.filter(l => {
-    if (convertedIds.has(l.id)) return false;
+    if (leadOcultoPorConta(l, convertedIds)) return false;
     if (temTarefaFutura(l.id)) return false;
     const id = idleDays(l.ultima_interacao);
     return id === null || id >= 4;
   }).length;
 
   let filtered = leads.filter(l => {
-    if (convertedIds.has(l.id)) return false;
+    if (leadOcultoPorConta(l, convertedIds)) return false;
     if (search) {
       const s = search.toLowerCase();
       const match = l.nome.toLowerCase().includes(s) || l.telefone?.includes(search) || l.email?.toLowerCase().includes(s);
@@ -340,7 +343,7 @@ function Column({ stage, label, color, leads, canDelete, onDelete, convertedIds,
         <div className="flex items-center gap-2"><span className={"h-2 w-2 rounded-full " + color} /><span className="font-medium text-sm">{label}</span></div>
         <span className="text-xs text-muted-foreground">{leads.length}</span>
       </div>
-      <div className="space-y-2 flex-1 overflow-y-auto pr-1">{leads.map((l: Lead) => <LeadCard key={l.id} lead={l} canDelete={canDelete} onDelete={onDelete} converted={convertedIds.has(l.id)} userId={userId} onChanged={onChanged} brokers={brokers} tentativas={tentativasMap?.[l.id] ?? []} nextTask={nextTaskMap?.[l.id] ?? null} />)}</div>
+      <div className="space-y-2 flex-1 overflow-y-auto pr-1">{leads.map((l: Lead) => <LeadCard key={l.id} lead={l} canDelete={canDelete} onDelete={onDelete} converted={convertedIds.has(l.id) || !!l.conta_id} userId={userId} onChanged={onChanged} brokers={brokers} tentativas={tentativasMap?.[l.id] ?? []} nextTask={nextTaskMap?.[l.id] ?? null} />)}</div>
     </div>
   );
 }
@@ -434,7 +437,7 @@ const classificaAtendimento = (lead: Lead, tentativas: TentativaReg[]): AtClasse
 function AtendimentoPanel({ leads, convertedIds, tentativasMap, brokers, search, periodo }: { leads: Lead[]; convertedIds: Set<string>; tentativasMap: Record<string, TentativaReg[]>; brokers: Record<string, string>; search: string; periodo: "todos" | "7" | "15" | "30" }) {
   const [filtro, setFiltro] = useState<AtClasse | "todos">("todos");
   const ativos = leads.filter(l => {
-    if (convertedIds.has(l.id)) return false;
+    if (leadOcultoPorConta(l, convertedIds)) return false;
     if (!ETAPAS_FLUXO_ATENDIMENTO.includes(l.etapa_funil)) return false;
     if (search) {
       const s = search.toLowerCase();
@@ -524,7 +527,7 @@ function LeadCard({ lead, canDelete, onDelete, converted, userId, onChanged, bro
         {isUrgent(lead) && <Badge className="bg-destructive text-destructive-foreground border-destructive border text-[10px] animate-pulse">🔥 Imediato</Badge>}
         {lead.origem && <Badge variant="secondary" className="text-[10px]">{SOURCES[lead.origem]?.emoji} {SOURCES[lead.origem]?.label || lead.origem}</Badge>}
         {lead.temperatura && <Badge className={TEMPERATURES[lead.temperatura].className + " border text-[10px]"}>{TEMPERATURES[lead.temperatura].emoji} {TEMPERATURES[lead.temperatura].label}</Badge>}
-        {converted && <Badge className="bg-success/15 text-success border-success/30 border text-[10px] gap-0.5"><Building2 className="h-2.5 w-2.5" /> Conta</Badge>}
+        {converted && <Badge className="bg-success/15 text-success border-success/30 border text-[10px] gap-0.5"><Building2 className="h-2.5 w-2.5" /> Já é conta</Badge>}
         <TentativasTags lead={lead} tentativas={tentativas ?? []} />
         {lead.tipo_acompanhamento && (
           <Badge className={TIPO_ACOMPANHAMENTO[lead.tipo_acompanhamento].className + " border text-[10px]"}>

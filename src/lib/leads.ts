@@ -92,6 +92,22 @@ export const TENTATIVA_EMOJI: Record<string, string> = {
 
 type LeadPrazoRef = { data_entrada?: string | null; created_at?: string | null };
 
+/**
+ * Lead que já tem Conta fica fora do funil de Leads até o cliente chamar de novo
+ * (reaberto_em preenchido pelo WhatsApp). `comConta` = ids em contas.lead_id_origem.
+ */
+export const leadOcultoPorConta = (
+  lead: { id: string; reaberto_em?: string | null; conta_id?: string | null },
+  comConta: Set<string>,
+): boolean => (comConta.has(lead.id) || !!lead.conta_id) && !lead.reaberto_em;
+
+/** Tentativas do atendimento atual: só as registradas desde a (re)entrada do lead no funil. */
+export function tentativasDoAtendimento<T extends { created_at: string }>(lead: LeadPrazoRef, tentativas: T[]): T[] {
+  const base = tentativaBaseMs(lead);
+  if (base === null) return tentativas;
+  return tentativas.filter((t) => new Date(t.created_at).getTime() >= base);
+}
+
 function tentativaBaseMs(lead: LeadPrazoRef): number | null {
   const base = lead.data_entrada ?? lead.created_at;
   if (!base) return null;

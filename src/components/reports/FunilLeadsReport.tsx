@@ -16,7 +16,7 @@ import {
   Cell,
   CartesianGrid,
 } from "recharts";
-import { TENTATIVA_SEQ, TENTATIVA_TIPOS, ETAPAS_ATIVAS_FUNIL, ETAPAS_FLUXO_ATENDIMENTO, classificaFluxoAtendimento, FLUXO_ATENDIMENTO_CLASSE_INFO, FluxoAtendimentoClasse, stageLabel } from "@/lib/leads";
+import { leadOcultoPorConta, tentativasDoAtendimento, TENTATIVA_SEQ, TENTATIVA_TIPOS, ETAPAS_ATIVAS_FUNIL, ETAPAS_FLUXO_ATENDIMENTO, classificaFluxoAtendimento, FLUXO_ATENDIMENTO_CLASSE_INFO, FluxoAtendimentoClasse, stageLabel } from "@/lib/leads";
 import { useReportsPeriod } from "@/hooks/useReportsPeriod";
 
 type Lead = {
@@ -29,7 +29,7 @@ type Lead = {
 type ContaRef = { lead_id_origem: string | null; desclassificada: boolean | null };
 type Tentativa = { lead_id: string | null; tipo: string | null; pontualidade: string | null };
 type Profile = { user_id: string; nome: string | null };
-type FluxoLead = { id: string; corretor_id: string | null; data_entrada: string | null; created_at: string | null; etapa_funil: string | null };
+type FluxoLead = { id: string; corretor_id: string | null; data_entrada: string | null; created_at: string | null; etapa_funil: string | null; reaberto_em: string | null; conta_id: string | null };
 
 const STAGE_COLORS: Record<string, string> = {
   "Novo Lead": "hsl(217 91% 60%)",
@@ -108,7 +108,7 @@ export default function FunilLeadsReport() {
       for (let from = 0; ; from += PAGE) {
         const { data, error } = await supabase
           .from("leads")
-          .select("id, corretor_id, data_entrada, created_at, etapa_funil")
+          .select("id, corretor_id, data_entrada, created_at, etapa_funil, reaberto_em, conta_id")
           .in("etapa_funil", ETAPAS_FLUXO_ATENDIMENTO)
           .range(from, from + PAGE - 1);
         if (error) break;
@@ -116,18 +116,21 @@ export default function FunilLeadsReport() {
         allFluxo.push(...rows);
         if (rows.length < PAGE) break;
       }
+      const fluxoPorId = new Map(allFluxo.map((l) => [l.id, l]));
       const tentCounts: Record<string, number> = {};
       for (let from = 0; ; from += PAGE) {
         const { data, error } = await supabase
           .from("interacoes")
-          .select("lead_id")
+          .select("lead_id, created_at")
           .not("lead_id", "is", null)
           .in("tipo", TENTATIVA_TIPOS)
           .range(from, from + PAGE - 1);
         if (error) break;
-        const rows = (data ?? []) as { lead_id: string | null }[];
+        const rows = (data ?? []) as { lead_id: string | null; created_at: string }[];
         rows.forEach((r) => {
-          if (r.lead_id) tentCounts[r.lead_id] = (tentCounts[r.lead_id] ?? 0) + 1;
+          // Atendimento reiniciado: contam só as tentativas feitas desde a volta do lead
+          const lead = r.lead_id ? fluxoPorId.get(r.lead_id) : undefined;
+          if (lead && tentativasDoAtendimento(lead, [r]).length) tentCounts[lead.id] = (tentCounts[lead.id] ?? 0) + 1;
         });
         if (rows.length < PAGE) break;
       }
@@ -206,7 +209,7 @@ export default function FunilLeadsReport() {
     const countsByClasse: Record<FluxoAtendimentoClasse, number> = { sem_tentativa: 0, atrasado: 0, no_prazo: 0, concluido: 0 };
     let totalAtivos = 0;
     fluxoLeads.forEach((l) => {
-      if (vinculadasIds.has(l.id)) return;
+      if (leadOcultoPorConta(l, vinculadasIds)) return;
       if (corretor !== "todos" && l.corretor_id !== corretor) return;
       totalAtivos++;
       countsByClasse[classificaFluxoAtendimento(l, tentCount[l.id] ?? 0)]++;
