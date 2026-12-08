@@ -126,3 +126,4 @@
 
 - [x] Selecionar vistas completas de todos os prédios, preservando as demais fotos e localização só por cidade.
 - [x] Conferir nove capas sem corte no computador/celular, Van Gogh ampliado e seis testes das galerias.
+- [x] Ajustar as capas ao quadro horizontal 3:2, conforme novo pedido, mantendo as fotos originais na visualização ampliada.
