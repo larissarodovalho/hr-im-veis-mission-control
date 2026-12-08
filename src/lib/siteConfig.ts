@@ -87,13 +87,34 @@ export function limparNomeContato(nome: string): string {
   return limpo.length >= 2 ? limpo : "";
 }
 
+/** Rótulo de página para a mensagem: "gi - gestão inteligente" vira "GI - Gestão Inteligente". */
+function rotuloPagina(rotulo: string): string {
+  return rotulo.split(" ").map((p) => (p === "gi" ? "GI" : p.charAt(0).toUpperCase() + p.slice(1))).join(" ");
+}
+
 /**
- * Acrescenta "Meu nome é …." ao início da mensagem de um link de WhatsApp do site.
- * O recebimento das conversas (`nomeDoSite`, em chatwoot-payload) lê exatamente essa frase.
+ * De onde o contato veio, para a última linha da mensagem do WhatsApp (pedido da Larissa em 08/12/2026).
+ * `detalhe` é o imóvel (código · nome) na página do imóvel ou o empreendimento clicado nas galerias.
  */
-export function linkWhatsAppComNome(href: string, nome: string): string {
+export function origemContato(pathname: string, detalhe?: string | null): string {
+  const extra = detalhe?.replace(/\s+/g, " ").trim();
+  if (pathname.startsWith("/imovel/")) return extra ? `página do imóvel ${extra}` : "página de imóvel";
+  const item = SITE_MENU.find((m) => m.para === pathname);
+  const pagina = pathname === "/" ? "página inicial"
+    : pathname === "/busca" ? "página Busca"
+    : item ? `página ${rotuloPagina(item.rotulo)}`
+    : `página ${pathname}`;
+  return extra ? `${pagina}, empreendimento ${extra}` : pagina;
+}
+
+/**
+ * Acrescenta "Meu nome é …." ao início da mensagem de um link de WhatsApp do site e, no fim, a linha de origem.
+ * O recebimento das conversas (`nomeDoSite`, em chatwoot-payload) lê exatamente a frase do nome.
+ */
+export function linkWhatsAppComNome(href: string, nome: string, origem?: string): string {
   const limpo = limparNomeContato(nome);
   if (!limpo) return href;
   const resto = (new URL(href).searchParams.get("text") ?? "").replace(/^Olá!\s*/, "");
-  return linkWhatsApp(`Olá! Meu nome é ${limpo}.${resto ? ` ${resto}` : ""}`);
+  const rodape = origem ? `\nOrigem: site HR Imóveis, ${origem}` : "";
+  return linkWhatsApp(`Olá! Meu nome é ${limpo}.${resto ? ` ${resto}` : ""}${rodape}`);
 }

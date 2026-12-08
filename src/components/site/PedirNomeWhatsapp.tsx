@@ -16,8 +16,9 @@ export function nomeLembrado(): string {
  * Etapa de nome antes do WhatsApp (pedido da Larissa em 08/12/2026): o nome vai escrito na mensagem
  * e o CRM o usa no cadastro quando a conversa chega. O botão final é uma âncora nativa.
  */
-export default function PedirNomeWhatsapp({ href, nomeInicial, aoFechar }: {
+export default function PedirNomeWhatsapp({ href, origem, nomeInicial, aoFechar }: {
   href: string;
+  origem: string;
   nomeInicial: string;
   aoFechar: () => void;
 }) {
@@ -61,7 +62,7 @@ export default function PedirNomeWhatsapp({ href, nomeInicial, aoFechar }: {
             value={nome} onChange={(e) => setNome(e.target.value)} />
         </label>
         {limpo ? (
-          <a ref={linkRef} data-whatsapp-final="" className="site-link" href={linkWhatsAppComNome(href, limpo)}
+          <a ref={linkRef} data-whatsapp-final="" className="site-link" href={linkWhatsAppComNome(href, limpo, origem)}
             target="_blank" rel="noopener noreferrer" onClick={aoContinuar}>
             continuar no whatsapp
           </a>

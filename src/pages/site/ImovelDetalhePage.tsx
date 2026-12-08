@@ -94,7 +94,7 @@ export default function ImovelDetalhePage() {
 
   return (
     <>
-      <section className="site-capa site-capa-imovel" aria-label={`fotos de ${nome}`}>
+      <section className="site-capa site-capa-imovel" aria-label={`fotos de ${nome}`} data-origem-whatsapp-pagina={identificacao}>
         {fotosCapa.map((foto, i) => (
           <img
             key={foto}

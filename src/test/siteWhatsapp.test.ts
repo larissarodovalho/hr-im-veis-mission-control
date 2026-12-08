@@ -51,3 +51,29 @@ describe("nome pedido no site antes do WhatsApp", () => {
     expect(r).toMatchObject({ ok: true, conversa: { nome: "Carlos" } });
   });
 });
+
+
+describe("origem do contato na mensagem do WhatsApp", () => {
+  it("termina a mensagem com a página e, no imóvel, com código e nome", async () => {
+    const { linkWhatsAppComNome, origemContato } = await import("@/lib/siteConfig");
+    const { nomeDoSite } = await import("../../supabase/functions/_shared/chatwoot-payload");
+    const texto = (href: string) => new URL(href).searchParams.get("text");
+
+    expect(origemContato("/imovel/abc", "HR-0191 · Casa Carpe Diem")).toBe("página do imóvel HR-0191 · Casa Carpe Diem");
+    expect(origemContato("/casas")).toBe("página Casas");
+    expect(origemContato("/gestao-inteligente")).toBe("página GI - Gestão Inteligente");
+    expect(origemContato("/lotes", "Mondrian")).toBe("página Terrenos, empreendimento Mondrian");
+    expect(origemContato("/")).toBe("página inicial");
+    expect(origemContato("/busca")).toBe("página Busca");
+
+    const imovel = texto(linkWhatsAppComNome(
+      linkWhatsApp("Olá! Tenho interesse no imóvel HR-0191 · Casa Carpe Diem."), "Maria Silva",
+      origemContato("/imovel/abc", "HR-0191 · Casa Carpe Diem")));
+    expect(imovel).toBe("Olá! Meu nome é Maria Silva. Tenho interesse no imóvel HR-0191 · Casa Carpe Diem.\nOrigem: site HR Imóveis, página do imóvel HR-0191 · Casa Carpe Diem");
+    expect(nomeDoSite(imovel)).toBe("Maria Silva");
+
+    // Rodapé dentro da página do imóvel: sem mensagem própria, mas com o imóvel na origem.
+    expect(texto(linkWhatsAppComNome(SITE_CONTATOS.whatsappUrl, "Maria Silva", origemContato("/imovel/abc", "HR-0191 · Casa Carpe Diem"))))
+      .toBe("Olá! Meu nome é Maria Silva.\nOrigem: site HR Imóveis, página do imóvel HR-0191 · Casa Carpe Diem");
+  });
+});

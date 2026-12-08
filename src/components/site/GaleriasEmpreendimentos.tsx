@@ -14,7 +14,7 @@ export default function GaleriasEmpreendimentos({ itens, contato, origem }: {
     <>
       <div className="site-condominios">
         {itens.map((item, indice) => (
-          <article key={item.nome} className="site-condominio" aria-label={item.nome}>
+          <article key={item.nome} className="site-condominio" aria-label={item.nome} data-origem-whatsapp={item.nome}>
             <header className="site-condominio-titulo">
               <h2>{item.nome}</h2>
               <p>{item.local}{item.entregue ? " — entregue" : ""}</p>

@@ -7,7 +7,7 @@ import SiteLogo from "./SiteLogo";
 import SiteMenu from "./SiteMenu";
 import SiteFooter from "./SiteFooter";
 import { useTrackPageview } from "@/lib/siteAnalytics";
-import { ehPaginaLegada, linkWhatsApp, SITE_CONTATOS, temCapa, temFormulario } from "@/lib/siteConfig";
+import { ehPaginaLegada, linkWhatsApp, origemContato, SITE_CONTATOS, temCapa, temFormulario } from "@/lib/siteConfig";
 
 /** Moldura do site público: cabeçalho fixo, menu lateral, conteúdo e rodapé. */
 export default function SiteLayout() {
@@ -43,14 +43,17 @@ export default function SiteLayout() {
   const fecharMenu = useCallback(() => setMenuAberto(false), []);
 
   // Todo link de WhatsApp do site passa antes pela caixinha de nome; sem JavaScript o link abre direto.
-  const [contato, setContato] = useState<{ href: string; nome: string } | null>(null);
+  const [contato, setContato] = useState<{ href: string; nome: string; origem: string } | null>(null);
   const fecharContato = useCallback(() => setContato(null), []);
   const aoClicar = (e: MouseEvent<HTMLDivElement>) => {
     const link = e.target instanceof Element ? e.target.closest("a") : null;
     if (!link || link.dataset["whatsappFinal"] !== undefined) return;
     if (!link.href.startsWith(SITE_CONTATOS.whatsappUrl)) return;
     e.preventDefault();
-    setContato({ href: link.href, nome: nomeLembrado() });
+    // Bloco clicado (empreendimento) ou, na página do imóvel, o imóvel da página para qualquer botão.
+    const detalhe = link.closest<HTMLElement>("[data-origem-whatsapp]")?.dataset["origemWhatsapp"]
+      ?? document.querySelector<HTMLElement>("[data-origem-whatsapp-pagina]")?.dataset["origemWhatsappPagina"];
+    setContato({ href: link.href, nome: nomeLembrado(), origem: origemContato(pathname, detalhe) });
   };
 
   return (
@@ -114,7 +117,7 @@ export default function SiteLayout() {
 
       <SiteFooter />
 
-      {contato && <PedirNomeWhatsapp href={contato.href} nomeInicial={contato.nome} aoFechar={fecharContato} />}
+      {contato && <PedirNomeWhatsapp href={contato.href} origem={contato.origem} nomeInicial={contato.nome} aoFechar={fecharContato} />}
     </div>
   );
 }
