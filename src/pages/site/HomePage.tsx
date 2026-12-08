@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import video1080 from "@/assets/site/home-1080.mp4.asset.json";
 import video720 from "@/assets/site/home-720.mp4.asset.json";
 import capa from "@/assets/site/home-capa.jpg.asset.json";
-import fotoEscritorio from "@/assets/site/sobre-fachada-entrada.jpg.asset.json";
+import fotoEscritorio from "@/assets/site/sobre-fachada-grupo-rodovalho.jpg.asset.json";
 import CartaoImovel from "@/components/site/CartaoImovel";
 import ContatoWhatsapp from "@/components/site/ContatoWhatsapp";
 import Revelar from "@/components/site/Revelar";
