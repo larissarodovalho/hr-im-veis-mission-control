@@ -117,7 +117,7 @@ export function filtrarBusca<T extends ImovelBusca>(itens: T[], filtros: Filtros
     if (filtros.quartos !== null && numero(i.quartos) !== filtros.quartos && numero(i.suites) !== filtros.quartos) return false;
     if (filtros.banheiros !== null && numero(i.banheiros) !== filtros.banheiros) return false;
     if (filtros.vagas !== null && numero(i.vagas) !== filtros.vagas) return false;
-    if (filtros.areaMin !== null && Math.max(numero(i.area_construida), numero(i.area_total)) < filtros.areaMin) return false;
+    if (filtros.areaMin !== null && Math.max(numero(i.area_construida), numero(i.area_total), numero(i.area_util)) < filtros.areaMin) return false;
     if (filtros.valorMin !== null || filtros.valorMax !== null) {
       const valor = numero(i.valor);
       if (valor <= 0) return false;
@@ -163,7 +163,7 @@ export function resumoFiltros(filtros: FiltrosBusca): string {
 }
 
 const COLUNAS_BUSCA =
-  "id, codigo, titulo, descricao, tipo, bairro, cidade, valor, valor_original, area_total, area_construida, quartos, suites, banheiros, vagas, caracteristicas, fotos, oportunidade, lancamento";
+  "id, codigo, titulo, descricao, tipo, bairro, cidade, valor, valor_original, area_total, area_construida, area_util, quartos, suites, banheiros, vagas, caracteristicas, fotos, oportunidade, lancamento";
 
 /** Todos os imóveis publicados e disponíveis; a paginação evita truncar a lista. */
 export async function buscarImoveisBusca(): Promise<ImovelBusca[]> {

@@ -75,3 +75,13 @@ describe("busca do site", () => {
     expect(codigoDaBusca("3")).toBeNull();
   });
 });
+
+describe("busca por metragem", () => {
+  it("considera a área útil do apartamento que só tem essa metragem", () => {
+    const aps = [
+      imovel({ id: "ap144", tipo: "Apartamento", area_util: 144.1 }),
+      imovel({ id: "ap90", tipo: "Apartamento", area_util: 90 }),
+    ];
+    expect(filtrarBusca(aps, { ...FILTROS_VAZIOS, areaMin: 120 }).map(i => i.id)).toEqual(["ap144"]);
+  });
+});

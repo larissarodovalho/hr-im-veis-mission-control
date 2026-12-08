@@ -7,6 +7,16 @@ describe("cartão de imóvel do site", () => {
     expect(linhaAreas({ area_total: 1718, area_construida: 1138 })).toBe("1.718 m² de terreno · 1.138 m² construídos");
   });
 
+  it("mostra a área útil do apartamento que só tem essa metragem", () => {
+    expect(linhaAreas({ area_total: null, area_construida: null, area_util: 144.1 })).toBe("144 m² de área útil");
+    expect(fichaImovel({ area_total: null, area_construida: null, area_util: 144.1, quartos: 3, suites: 0, banheiros: 0, vagas: 2 })[0])
+      .toEqual({ valor: "144 m²", rotulo: "área útil" });
+  });
+
+  it("mostra terreno, construída e área útil juntas, nessa ordem", () => {
+    expect(linhaAreas({ area_total: 300, area_construida: 200, area_util: 180 })).toBe("300 m² de terreno · 200 m² construídos · 180 m² de área útil");
+  });
+
   it("omite a área que não foi cadastrada", () => {
     expect(linhaAreas({ area_total: 558, area_construida: null })).toBe("558 m² de terreno");
     expect(linhaAreas({ area_total: null, area_construida: null })).toBe("");

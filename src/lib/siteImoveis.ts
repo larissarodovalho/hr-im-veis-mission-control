@@ -12,6 +12,8 @@ export interface ImovelSite {
   valor_original?: number | null;
   area_total: number | null;
   area_construida: number | null;
+  /** Área útil: é a metragem preenchida nos apartamentos. */
+  area_util?: number | null;
   fotos: string[] | null;
   oportunidade?: boolean;
   lancamento?: boolean;
@@ -23,7 +25,7 @@ export interface ImovelSite {
 /** Regiões da classificação Invista Fora: as mesmas opções no cadastro do CRM e no filtro do site. */
 export const REGIOES_INVISTA_FORA = ["Estados Unidos", "São Paulo", "Santa Catarina", "Nordeste"] as const;
 
-const COLUNAS = "id, codigo, titulo, tipo, bairro, cidade, valor, valor_original, area_total, area_construida, fotos, oportunidade, lancamento, gestao_inteligente, invista_fora, invista_fora_regiao";
+const COLUNAS = "id, codigo, titulo, tipo, bairro, cidade, valor, valor_original, area_total, area_construida, area_util, fotos, oportunidade, lancamento, gestao_inteligente, invista_fora, invista_fora_regiao";
 
 export const FAIXAS_VALOR_SITE = [
   { id: "500mil-1mi", minimo: 500000, maximo: 1000000, rotulo: "R$ 500 mil a R$ 1 milhão" },
@@ -141,13 +143,15 @@ export function area(valor: number | null | undefined): string | null {
   return Math.round(n).toLocaleString("pt-BR");
 }
 
-/** "X m² de terreno · Y m² construídos"; partes sem dado ficam de fora. */
-export function linhaAreas(imovel: Pick<ImovelSite, "area_total" | "area_construida">): string {
+/** "X m² de terreno · Y m² construídos · Z m² de área útil"; partes sem dado ficam de fora. */
+export function linhaAreas(imovel: Pick<ImovelSite, "area_total" | "area_construida" | "area_util">): string {
   const partes: string[] = [];
   const terreno = area(imovel.area_total);
   const construida = area(imovel.area_construida);
   if (terreno) partes.push(`${terreno} m² de terreno`);
   if (construida) partes.push(`${construida} m² construídos`);
+  const util = area(imovel.area_util);
+  if (util) partes.push(`${util} m² de área útil`);
   return partes.join(" · ");
 }
 
@@ -187,13 +191,15 @@ export interface ItemFicha {
 
 /** Ficha em números grandes: só entram os itens com dado. */
 export function fichaImovel(
-  imovel: Pick<ImovelSiteDetalhe, "area_total" | "area_construida" | "quartos" | "suites" | "banheiros" | "vagas">,
+  imovel: Pick<ImovelSiteDetalhe, "area_total" | "area_construida" | "area_util" | "quartos" | "suites" | "banheiros" | "vagas">,
 ): ItemFicha[] {
   const itens: ItemFicha[] = [];
   const terreno = area(imovel.area_total);
   const construida = area(imovel.area_construida);
   if (terreno) itens.push({ valor: `${terreno} m²`, rotulo: "terreno" });
   if (construida) itens.push({ valor: `${construida} m²`, rotulo: "construída" });
+  const util = area(imovel.area_util);
+  if (util) itens.push({ valor: `${util} m²`, rotulo: "área útil" });
   const contagem = (n: number | null, um: string, varios: string) => {
     if (n && n > 0) itens.push({ valor: String(n), rotulo: n === 1 ? um : varios });
   };
