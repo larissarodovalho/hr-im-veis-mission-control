@@ -38,3 +38,4 @@
 - Style with Tailwind v4 in `src/styles.css` (tokens stay HSL triplets read as `hsl(var(--x))`; v3 shadow/blur/ring defaults are pinned in `@theme`), because the CRM was designed on v3 values.
 - Keep `react-day-picker` on v8, because `calendar.tsx` and its call sites use the v8 API.
 - Represent the houses subfilter for construction listings with the shared CRM property type option, included in the public houses query, so create/edit and public filtering use the same stored value without changing availability.
+- Handle stale-chunk load failures through `src/lib/versaoNova.ts` (root `vite:preloadError` listener, root error component and CRM `ErrorBoundary`), reloading at most once per minute, because tabs left open across an update otherwise show a blank screen.

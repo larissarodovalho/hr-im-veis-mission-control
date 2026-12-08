@@ -2,6 +2,7 @@ import { Component, ErrorInfo, ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle } from "lucide-react";
+import { ehErroDeVersaoAntiga, recarregarParaVersaoNova } from "@/lib/versaoNova";
 
 interface Props { children: ReactNode; }
 interface State { error: Error | null; }
@@ -14,6 +15,7 @@ export default class ErrorBoundary extends Component<Props, State> {
   }
 
   override componentDidCatch(error: Error, info: ErrorInfo) {
+    if (ehErroDeVersaoAntiga(error) && recarregarParaVersaoNova()) return;
     console.error("[ErrorBoundary]", error, info?.componentStack);
   }
 

@@ -14,6 +14,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
 import NotFound from "@/pages/NotFound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
+import { ehErroDeVersaoAntiga, recarregarParaVersaoNova } from "@/lib/versaoNova";
 import appCss from "../styles.css?url";
 
 const TITULO = "HR Imóveis · Alto padrão em Sinop, MT";
@@ -79,6 +80,14 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    // Aba aberta antes de uma atualização: busca a versão atual em vez de ficar em branco.
+    const aoFalharArquivo = (evento: Event) => {
+      if (recarregarParaVersaoNova()) evento.preventDefault();
+    };
+    window.addEventListener("vite:preloadError", aoFalharArquivo);
+    return () => window.removeEventListener("vite:preloadError", aoFalharArquivo);
+  }, []);
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
@@ -95,6 +104,7 @@ function RootComponent() {
 function RootError({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
   useEffect(() => {
+    if (ehErroDeVersaoAntiga(error) && recarregarParaVersaoNova()) return;
     console.error(error);
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
