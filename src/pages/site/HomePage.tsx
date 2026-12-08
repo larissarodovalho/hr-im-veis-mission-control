@@ -89,6 +89,10 @@ export default function HomePage() {
             <h2 className="site-titulo">sobre nós</h2>
             <blockquote>Você é único e merece um atendimento exclusivo.</blockquote>
             <p>
+              A HR Imóveis nasceu há 14 anos, o primeiro escritório especialista em vender imóveis de Alto Padrão em
+              Sinop-MT.
+            </p>
+            <p>
               A HR Imóveis, de Hans Rodovalho, é especializada em imóveis de alto padrão em Sinop, Mato Grosso. O
               atendimento é personalizado, da primeira conversa à negociação.
             </p>
