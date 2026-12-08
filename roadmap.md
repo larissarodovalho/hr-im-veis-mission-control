@@ -117,9 +117,7 @@
 - [x] Zurique Residencial → Edifício Zurique.
 - [x] Aquarela das Artes fica sem "Condomínio" (decisão da Larissa).
 
-## Endereços das vitrines de Lançamentos
+## Localização nas vitrines de Lançamentos
 
-- [x] Completar seis endereços confirmados nos materiais oficiais, preservando fotos e ordem.
-- [x] Conferir seis endereços no computador/celular, sem transbordamento; seis testes das galerias passaram.
-- [x] Exibir Bella Suíça · Sinop-MT no Oikos, conforme a localização oficial.
-- [ ] Completar a rua do Oikos Bella Suíça: depende de endereço confirmado do prédio; o link reenviado informa apenas Bella Suíça, e a rua publicada pertence ao showroom.
+- [x] Retirar ruas e bairros de todos os lançamentos, incluindo Kairós e Raízes; deixar apenas Sinop, conforme a nova escolha da Larissa.
+- [x] Conferir Sinop nos nove lançamentos; seis testes das galerias passaram.
