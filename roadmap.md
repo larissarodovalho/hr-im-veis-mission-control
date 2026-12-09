@@ -1,6 +1,8 @@
 # Roadmap
-\n## Google Tag Manager
-\n- [x] Instalar GTM-NKR6RHQT somente no site público e atualizar a referência de Integrações.
+
+## Google Tag Manager
+
+- [x] Instalar GTM-NKR6RHQT somente no site público e atualizar a referência de Integrações.
 - [x] Conferir carregamento, navegação pública sem duplicação e ausência no login/CRM; dois testes passaram e Google retornou HTTP 200.
 
 ## Kairós Residence em Lançamentos
