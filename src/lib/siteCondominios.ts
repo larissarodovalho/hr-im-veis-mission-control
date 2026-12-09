@@ -1,4 +1,16 @@
 import { linkWhatsApp } from "@/lib/siteConfig";
+import vivenda_1 from "@/assets/lancamentos/vivenda-araucarias-1.webp.asset.json";
+import vivenda_2 from "@/assets/lancamentos/vivenda-araucarias-2.webp.asset.json";
+import vivenda_3 from "@/assets/lancamentos/vivenda-araucarias-3.webp.asset.json";
+import vivenda_4 from "@/assets/lancamentos/vivenda-sala-festas.webp.asset.json";
+import vivenda_5 from "@/assets/lancamentos/vivenda-araucarias-5.webp.asset.json";
+import vivenda_6 from "@/assets/lancamentos/vivenda-araucarias-6.webp.asset.json";
+import vivenda_7 from "@/assets/lancamentos/vivenda-araucarias-7.webp.asset.json";
+import vivenda_8 from "@/assets/lancamentos/vivenda-araucarias-8.webp.asset.json";
+import vivenda_9 from "@/assets/lancamentos/vivenda-araucarias-9.webp.asset.json";
+import vivenda_10 from "@/assets/lancamentos/vivenda-araucarias-10.webp.asset.json";
+import vivenda_11 from "@/assets/lancamentos/vivenda-araucarias-11.webp.asset.json";
+import vivenda_12 from "@/assets/lancamentos/vivenda-araucarias-12.webp.asset.json";
 import van_gogh_torres from "@/assets/lancamentos/van-gogh-capa-enviada.png.asset.json";
 import kairos_1 from "@/assets/lancamentos/kairos-capa.png.asset.json";
 import kairos_2 from "@/assets/lancamentos/kairos-2.webp.asset.json";
@@ -270,6 +282,7 @@ export const LANCAMENTOS_SINOP = [
   { nome: "Duottori Residence", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: true, fotos: [l_duottori_x1.url, l_duottori_2.url, l_duottori_3.url], fotosExtras: [l_duottori_1.url, l_duottori_x2.url] },
   { nome: "Edifício Blend Home & Business", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: false, fotos: [blend_4.url, blend_2.url, blend_3.url], fotosExtras: [blend_1.url, blend_5.url, blend_6.url, blend_7.url, blend_8.url, blend_9.url, blend_10.url, blend_11.url, blend_12.url] },
   { nome: "Gran Hall Work + Live", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: false, fotos: [gran_hall_1.url, gran_hall_2.url, gran_hall_3.url], fotosExtras: [gran_hall_4.url, gran_hall_5.url, gran_hall_6.url, gran_hall_7.url, gran_hall_8.url, gran_hall_9.url, gran_hall_10.url, gran_hall_11.url, gran_hall_12.url] },
+  { nome: "Vivenda das Araucárias", cidade: "Sinop", estado: "MT", local: "Sinop", entregue: false, fotos: [vivenda_1.url, vivenda_2.url, vivenda_3.url], fotosExtras: [vivenda_4.url, vivenda_5.url, vivenda_6.url, vivenda_7.url, vivenda_8.url, vivenda_9.url, vivenda_10.url, vivenda_11.url, vivenda_12.url] },
 ] as const;
 
 export function contatoLancamento(nome: string): string {

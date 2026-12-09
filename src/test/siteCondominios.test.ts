@@ -34,7 +34,7 @@ describe("vitrine de empreendimentos entregues de Sinop", () => {
     }
   });
   it("lista os empreendimentos da vitrine de Lançamentos e leva cada um ao chatbot", () => {
-    expect(LANCAMENTOS_SINOP.map(l => l.nome)).toEqual(["Kairós Residence", "Oikos Bella Suíça", "Raízes", "Edifício Van Gogh", "Parque Sinop", "Maison Monet", "Duottori Residence", "Edifício Blend Home & Business", "Gran Hall Work + Live"]);
+    expect(LANCAMENTOS_SINOP.map(l => l.nome)).toEqual(["Kairós Residence", "Oikos Bella Suíça", "Raízes", "Edifício Van Gogh", "Parque Sinop", "Maison Monet", "Duottori Residence", "Edifício Blend Home & Business", "Gran Hall Work + Live", "Vivenda das Araucárias"]);
     for (const lancamento of LANCAMENTOS_SINOP) {
       expect(lancamento.fotos).toHaveLength(3);
       const url = new URL(contatoLancamento(lancamento.nome));

@@ -1,5 +1,10 @@
 # Roadmap
 
+## Vivenda das Araucárias em Lançamentos
+
+- [x] Acrescentar ao final da vitrine com doze fotos do material, cidade Sinop e contato da central, sem cadastrar unidades no CRM.
+- [x] Conferir fotos, ampliação e mensagem do WhatsApp em computador e celular; seis testes das galerias passaram.
+
 ## Google Tag Manager
 
 - [x] Instalar GTM-NKR6RHQT somente no site público e atualizar a referência de Integrações.
