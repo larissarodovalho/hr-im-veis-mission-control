@@ -44,3 +44,5 @@
 - Keep the Invista Fora regions in `REGIOES_INVISTA_FORA` (`src/lib/siteImoveis.ts`), read by the CRM property forms, the site region row and mirrored by the `imoveis.invista_fora_regiao` check constraint, because a region added in only one place would be unselectable or unfilterable.
 
 - Scope launch cover fitting through `fotoPrincipalInteira`; fill the horizontal 3:2 frame and keep originals in the enlarged viewer, without changing land galleries.
+
+- Load GTM only in SiteLayout; exit public paths with full navigation to keep loaded tags out of CRM. Use site_page_view without query strings.

@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { SITE_GTM_ID } from "@/lib/siteTagManager";
 
 interface Integracao {
   id: string;
@@ -46,7 +47,7 @@ const INTEGRACOES_INICIAIS: Integracao[] = [
   {
     id: "google-tag", nome: "Google Tag Manager", descricao: "Gerenciamento centralizado de tags e scripts",
     categoria: "Analytics", icon: Globe, status: "conectado", ativa: true,
-    ultimaSync: "31/03/2026 12:00", detalhes: "Container: GTM-XXXXXXX"
+    detalhes: `Contêiner: ${SITE_GTM_ID} • Site público`
   },
   {
     id: "instagram", nome: "Instagram Business", descricao: "Publicação automática e métricas do perfil",

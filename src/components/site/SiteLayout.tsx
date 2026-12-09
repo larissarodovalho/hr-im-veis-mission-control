@@ -7,6 +7,7 @@ import SiteLogo from "./SiteLogo";
 import SiteMenu from "./SiteMenu";
 import SiteFooter from "./SiteFooter";
 import { useTrackPageview } from "@/lib/siteAnalytics";
+import { registrarPaginaTagManager, SITE_GTM_ID } from "@/lib/siteTagManager";
 import { ehPaginaLegada, linkWhatsApp, origemContato, SITE_CONTATOS, temCapa, temFormulario } from "@/lib/siteConfig";
 
 /** Moldura do site público: cabeçalho fixo, menu lateral, conteúdo e rodapé. */
@@ -18,6 +19,7 @@ export default function SiteLayout() {
   const [menuAberto, setMenuAberto] = useState(false);
   const [focarBusca, setFocarBusca] = useState(false);
   useTrackPageview();
+  useEffect(() => { registrarPaginaTagManager(pathname); }, [pathname]);
 
   // Fundo aparece depois de 60px; some ao rolar para baixo e volta ao rolar para cima.
   useEffect(() => {
@@ -58,6 +60,10 @@ export default function SiteLayout() {
 
   return (
     <div className="site" onClickCapture={aoClicar}>
+      <noscript>
+        <iframe src={`https://www.googletagmanager.com/ns.html?id=${SITE_GTM_ID}`}
+          height="0" width="0" className="hidden" title="Google Tag Manager" />
+      </noscript>
       <ScrollToTop />
 
       <header
