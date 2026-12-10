@@ -24,7 +24,7 @@ const SECOES: Record<CategoriaSite, { titulo?: string; subtitulo: string; vazio:
   lotes: { titulo: "terrenos", subtitulo: "Terrenos e lotes para construir ou investir.", vazio: "Os terrenos disponíveis serão publicados aqui. Fale com a HR para saber o que temos hoje." },
   oportunidades: { subtitulo: "Imóveis com condições especiais de negociação.", vazio: "Novas oportunidades serão publicadas aqui. Fale com a HR para receber as opções em primeira mão." },
   lancamentos: { titulo: "lançamentos", subtitulo: "Lançamentos imobiliários em Sinop.", vazio: "Nenhum lançamento publicado no momento." },
-  invista: { titulo: "invista fora", subtitulo: "Imóveis para investir nos Estados Unidos, em São Paulo, em Santa Catarina e no Nordeste.", vazio: "Os imóveis para investir fora serão publicados aqui. Fale com a HR para saber o que temos hoje." },
+  invista: { titulo: "invista fora", subtitulo: "Imóveis para investir nos Estados Unidos, em São Paulo, no Rio de Janeiro, em Santa Catarina e no Nordeste.", vazio: "Os imóveis para investir fora serão publicados aqui. Fale com a HR para saber o que temos hoje." },
   gi: { titulo: "gestão inteligente", subtitulo: "A forma mais precisa de vender um imóvel de alto padrão", vazio: "Os imóveis em Gestão Inteligente serão publicados aqui. Fale com a HR para saber o que temos hoje." },
 };
 

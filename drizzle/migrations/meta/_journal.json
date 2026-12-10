@@ -330,6 +330,13 @@
       "when": 1796760401767,
       "tag": "0046_imoveis_invista_fora",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1796910121914,
+      "tag": "0047_invista_fora_regiao_rio_de_janeiro",
+      "breakpoints": true
     }
   ]
 }

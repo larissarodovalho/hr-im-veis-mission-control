@@ -1,5 +1,9 @@
 # Roadmap
 
+## Região Rio de Janeiro em Invista Fora
+
+- [x] Incluir "rio de janeiro" depois de "são paulo" na fileira e no filtro de região do site, no cadastro/edição de imóveis do CRM e na regra do banco.
+
 ## Cabral 170 em Invista Fora
 
 - [x] Criar a vitrine de Invista Fora por região e incluir o Cabral 170 (São Paulo) com doze fotos do material e contato da central, sem cadastrar unidades no CRM.

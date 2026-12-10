@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import CategoriaImoveisPage from "@/pages/site/CategoriaImoveisPage";
 
-const descricao = "Imóveis para investir nos Estados Unidos, em São Paulo, em Santa Catarina e no Nordeste, com a HR Imóveis.";
+const descricao = "Imóveis para investir nos Estados Unidos, em São Paulo, no Rio de Janeiro, em Santa Catarina e no Nordeste, com a HR Imóveis.";
 
 export const Route = createFileRoute("/_publico/invista-fora")({
   head: () => ({

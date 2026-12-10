@@ -23,7 +23,7 @@ export interface ImovelSite {
 }
 
 /** Regiões da classificação Invista Fora: as mesmas opções no cadastro do CRM e no filtro do site. */
-export const REGIOES_INVISTA_FORA = ["Estados Unidos", "São Paulo", "Santa Catarina", "Nordeste"] as const;
+export const REGIOES_INVISTA_FORA = ["Estados Unidos", "São Paulo", "Rio de Janeiro", "Santa Catarina", "Nordeste"] as const;
 
 const COLUNAS = "id, codigo, titulo, tipo, bairro, cidade, valor, valor_original, area_total, area_construida, area_util, fotos, oportunidade, lancamento, gestao_inteligente, invista_fora, invista_fora_regiao";
 

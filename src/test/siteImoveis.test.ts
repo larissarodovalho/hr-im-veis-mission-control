@@ -129,7 +129,7 @@ describe("categorias públicas do CRM", () => {
   it("Invista Fora depende só da marcação do CRM e filtra pela região escolhida", () => {
     expect(atendeFiltroCategoria({ tipo: "Apartamento", invista_fora: true }, filtroCategoria("invista"))).toBe(true);
     expect(atendeFiltroCategoria({ tipo: "Apartamento", gestao_inteligente: true }, filtroCategoria("invista"))).toBe(false);
-    expect([...REGIOES_INVISTA_FORA]).toEqual(["Estados Unidos", "São Paulo", "Santa Catarina", "Nordeste"]);
+    expect([...REGIOES_INVISTA_FORA]).toEqual(["Estados Unidos", "São Paulo", "Rio de Janeiro", "Santa Catarina", "Nordeste"]);
     const itens = [
       { bairro: null, valor: 1, tipo: "Casa", invista_fora_regiao: "Estados Unidos" },
       { bairro: null, valor: 1, tipo: "Apartamento", invista_fora_regiao: "Nordeste" },
