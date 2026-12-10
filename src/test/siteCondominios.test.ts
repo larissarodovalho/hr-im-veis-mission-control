@@ -58,8 +58,8 @@ describe("vitrine de empreendimentos entregues de Sinop", () => {
       expect(new Set(todas).size).toBe(todas.length);
     }
   });
-  it("mostra o Cabral 170 na vitrine de Invista Fora, na região São Paulo, com doze fotos e contato pelo chatbot", () => {
-    expect(EMPREENDIMENTOS_INVISTA_FORA.map(e => e.nome)).toEqual(["Cabral 170"]);
+  it("mostra o Cabral 170 (São Paulo) e o Villa da Praia (Rio de Janeiro) na vitrine de Invista Fora, com doze fotos e contato pelo chatbot", () => {
+    expect(EMPREENDIMENTOS_INVISTA_FORA.map(e => e.nome)).toEqual(["Cabral 170", "Villa da Praia"]);
     for (const item of EMPREENDIMENTOS_INVISTA_FORA) {
       expect(REGIOES_INVISTA_FORA).toContain(item.regiao);
       expect(item.fotos).toHaveLength(3);
@@ -72,5 +72,7 @@ describe("vitrine de empreendimentos entregues de Sinop", () => {
     }
     expect(EMPREENDIMENTOS_INVISTA_FORA[0].regiao).toBe("São Paulo");
     expect(EMPREENDIMENTOS_INVISTA_FORA[0].fotosExtras).toHaveLength(9);
+    expect(EMPREENDIMENTOS_INVISTA_FORA[1].regiao).toBe("Rio de Janeiro");
+    expect(EMPREENDIMENTOS_INVISTA_FORA[1].fotosExtras).toHaveLength(9);
   });
 });

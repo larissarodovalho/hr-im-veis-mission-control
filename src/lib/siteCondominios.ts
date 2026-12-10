@@ -1,5 +1,17 @@
 import { linkWhatsApp } from "@/lib/siteConfig";
 import type { REGIOES_INVISTA_FORA } from "@/lib/siteImoveis";
+import villa_praia_1 from "@/assets/invista-fora/villa-da-praia-1.webp.asset.json";
+import villa_praia_2 from "@/assets/invista-fora/villa-da-praia-2.webp.asset.json";
+import villa_praia_3 from "@/assets/invista-fora/villa-da-praia-3.webp.asset.json";
+import villa_praia_4 from "@/assets/invista-fora/villa-da-praia-4.webp.asset.json";
+import villa_praia_5 from "@/assets/invista-fora/villa-da-praia-5.webp.asset.json";
+import villa_praia_6 from "@/assets/invista-fora/villa-da-praia-6.webp.asset.json";
+import villa_praia_7 from "@/assets/invista-fora/villa-da-praia-7.webp.asset.json";
+import villa_praia_8 from "@/assets/invista-fora/villa-da-praia-8.webp.asset.json";
+import villa_praia_9 from "@/assets/invista-fora/villa-da-praia-9.webp.asset.json";
+import villa_praia_10 from "@/assets/invista-fora/villa-da-praia-10.webp.asset.json";
+import villa_praia_11 from "@/assets/invista-fora/villa-da-praia-11.webp.asset.json";
+import villa_praia_12 from "@/assets/invista-fora/villa-da-praia-12.webp.asset.json";
 import cabral_170_1 from "@/assets/invista-fora/cabral-170-1.webp.asset.json";
 import cabral_170_2 from "@/assets/invista-fora/cabral-170-2.webp.asset.json";
 import cabral_170_3 from "@/assets/invista-fora/cabral-170-3.webp.asset.json";
@@ -305,6 +317,7 @@ export function contatoLancamento(nome: string): string {
 /** Vitrine informativa da aba Invista Fora: cada item aparece em "todos" e na sua região; não substitui os imóveis marcados como Invista Fora no CRM. */
 export const EMPREENDIMENTOS_INVISTA_FORA = [
   { nome: "Cabral 170", cidade: "São Paulo", regiao: "São Paulo", local: "São Paulo", entregue: true, posicaoCapa: "center top", fotos: [cabral_170_1.url, cabral_170_2.url, cabral_170_3.url], fotosExtras: [cabral_170_4.url, cabral_170_5.url, cabral_170_6.url, cabral_170_7.url, cabral_170_8.url, cabral_170_9.url, cabral_170_10.url, cabral_170_11.url, cabral_170_12.url] },
+  { nome: "Villa da Praia", cidade: "Mangaratiba", regiao: "Rio de Janeiro", local: "Fazenda Portobello · Mangaratiba · RJ", entregue: false, fotos: [villa_praia_1.url, villa_praia_2.url, villa_praia_3.url], fotosExtras: [villa_praia_4.url, villa_praia_5.url, villa_praia_6.url, villa_praia_7.url, villa_praia_8.url, villa_praia_9.url, villa_praia_10.url, villa_praia_11.url, villa_praia_12.url] },
 ] as const satisfies readonly (EmpreendimentoVitrine & { regiao: (typeof REGIOES_INVISTA_FORA)[number] })[];
 
 export function contatoInvistaFora(nome: string): string {

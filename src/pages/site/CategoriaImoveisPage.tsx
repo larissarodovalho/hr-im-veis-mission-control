@@ -80,7 +80,7 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
         )}
         {vitrineInvista.length > 0 && (
           <GaleriasEmpreendimentos fotoPrincipalInteira itens={vitrineInvista} contato={contatoInvistaFora}
-            origem="Fotos e imagens ilustrativas do empreendimento: Brasilincorp. Disponibilidade e valores sob consulta." />
+            origem="Fotos e imagens ilustrativas dos empreendimentos: Brasilincorp e Fazenda Portobello. Disponibilidade e valores sob consulta." />
         )}
         {!soVitrine && (<>
         <div className="site-filtros" role="group" aria-label="Filtros de imóveis">

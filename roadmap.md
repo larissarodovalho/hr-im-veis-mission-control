@@ -1,5 +1,10 @@
 # Roadmap
 
+## Villa da Praia em Invista Fora (Rio de Janeiro)
+
+- [x] Incluir o Villa da Praia (Fazenda Portobello, Mangaratiba) na região Rio de Janeiro com doze imagens do folheto e contato da central, sem cadastrar unidades no CRM.
+- [ ] Larissa confirmar se as imagens podem ser divulgadas: o folheto traz o aviso "material provisório para treinamento, sem valor comercial".
+
 ## Região Rio de Janeiro em Invista Fora
 
 - [x] Incluir "rio de janeiro" depois de "são paulo" na fileira e no filtro de região do site, no cadastro/edição de imóveis do CRM e na regra do banco.
