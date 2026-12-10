@@ -144,6 +144,11 @@ async function buildEventPayload(supa: ReturnType<typeof adminClient>, entity_ty
       const { data: lead } = await supa.from("leads").select("nome").eq("id", r.lead_id).maybeSingle();
       relatedName = lead?.nome ?? null;
       link = `https://hrimoveis.com/leads/${r.lead_id}`;
+    } else if (r.imovel_id) {
+      // Lembrete de disponibilidade: identifica o imóvel, sem dados do proprietário.
+      const { data: im } = await supa.from("imoveis").select("codigo, titulo").eq("id", r.imovel_id).maybeSingle();
+      relatedName = [im?.codigo, im?.titulo].filter(Boolean).join(" · ") || null;
+      link = "https://hrimoveis.com/crm/imoveis";
     }
     const ids = [r.created_by, r.responsavel_id].filter(Boolean);
     const nomes = new Map<string, string>();

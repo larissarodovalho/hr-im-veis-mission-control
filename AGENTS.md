@@ -32,17 +32,19 @@
 - Reuse `CategoriaImoveisPage` and paginated `imoveis_public` queries for site categories; define each category once in `filtroCategoria` (`src/lib/siteImoveis.ts`), read by both the query and `pertenceCategoria`, matching recorded property types and the explicit `imoveis` classification flags independently, because editorial classifications must not override CRM type or publication choices and tests must exercise the rule the page queries.
 - Request resized property photos through `imagemOtimizada` (default `resize=contain`), because width-only `cover` transforms keep the original height and crop the sides; fill 3:2 frames (`object-cover`) in lists and thumbnails for a uniform grid, including the public property cover (`.site-capa-foto`), and use `object-contain` only in the enlarged-photo viewer and the shared link, because the site owner wants no side bands on the cover.
 - Enter property neighbourhoods through `BairroInput` and save them with `limparBairro` (`src/lib/bairros.ts`), because the site filter lists distinct stored names and free typing created duplicate spellings.
-- Store one `visitas` row per visited property and derive every visit/property count from `src/lib/visitasRelatorio.ts`, because the account summary and the Visitas report must agree and the opportunity mirror and Google Agenda are keyed per visit row.
-- Refresh `ContaAgendamentosList` through its `refreshKey` prop after creating a visit, because `visitas` is not in the realtime publication.
+- Store one `visitas` row per visited property and derive every visit/property count from `src/lib/visitasRelatorio.ts`, because account summary and Visitas report must agree and mirrors are keyed per visit row.
+- Refresh `ContaAgendamentosList` via `refreshKey` after creating a visit; `visitas` has no realtime.
 - The app runs on TanStack Start (file routes in `src/routes/`, SSR); pages stay in `src/pages/` and import routing from `@/lib/router-compat`, because the react-router call style is kept and a bare-string `navigate` on the TanStack import is a silent no-op.
 - Keep `/crm` client-only (`ssr: false` in `src/routes/crm/route.tsx`) and wrap every CRM route file in `ProtectedRoute` plus its role wrapper, because the session lives in the browser and access must not depend on the layout alone.
 - Build link previews in route `head()` from loader data (`src/lib/siteImovelPrevia.ts` for `/imovel/$id`, `previaLink.functions.ts` for `/l/$token`, bots only), with the cover photo at 1200x630; the root keeps the default image, because WhatsApp reads only server HTML and a temporary link must not count a preview as a visit.
 - Style with Tailwind v4 in `src/styles.css` (tokens stay HSL triplets read as `hsl(var(--x))`; v3 shadow/blur/ring defaults are pinned in `@theme`), because the CRM was designed on v3 values.
-- Keep `react-day-picker` on v8, because `calendar.tsx` and its call sites use the v8 API.
-- Represent the houses subfilter for construction listings with the shared CRM property type option, included in the public houses query, so create/edit and public filtering use the same stored value without changing availability.
-- Handle stale-chunk load failures through `src/lib/versaoNova.ts` (root `vite:preloadError` listener, root error component and CRM `ErrorBoundary`), reloading at most once per minute, because tabs left open across an update otherwise show a blank screen.
+- Keep `react-day-picker` on v8; `calendar.tsx` and callers use its API.
+- Represent the houses subfilter for construction listings with the shared CRM property type option, included in the public houses query, so forms and public filtering share one stored value.
+- Handle stale-chunk load failures through `src/lib/versaoNova.ts` (root `vite:preloadError` listener, root error component, CRM `ErrorBoundary`), reloading at most once per minute, because tabs open across an update otherwise go blank.
 - Keep the Invista Fora regions in `REGIOES_INVISTA_FORA` (`src/lib/siteImoveis.ts`), read by the CRM property forms, the site region row and mirrored by the `imoveis.invista_fora_regiao` check constraint, because a region added in only one place would be unselectable or unfilterable.
 
-- Scope launch cover fitting through `fotoPrincipalInteira`; fill the horizontal 3:2 frame and keep originals in the enlarged viewer, without changing land galleries.
+- Scope launch cover fitting through `fotoPrincipalInteira` (3:2 fill; originals in the viewer), leaving land galleries unchanged.
 
-- Load GTM only in SiteLayout; exit public paths with full navigation to keep loaded tags out of CRM. Use site_page_view without query strings.
+- Load GTM only in SiteLayout; leave public paths by full navigation so tags stay out of CRM; send site_page_view without query strings.
+
+- Store property availability reminders as `tarefas` with `imovel_id`, no `conta_id`, assigned to the saved captor (`src/lib/imovelLembretes.ts`), so owner accounts gain no funnel task badges.

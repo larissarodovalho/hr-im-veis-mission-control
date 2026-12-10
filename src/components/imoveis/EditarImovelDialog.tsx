@@ -19,11 +19,12 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Loader2, Upload, X, Trash2, Droplet, FileText, ShieldCheck, Download } from "lucide-react";
+import { Loader2, Upload, X, Trash2, Droplet, FileText, ShieldCheck, Download, BellRing } from "lucide-react";
 import { applyWatermark } from "@/lib/watermark";
 import { uploadFotoImovel, baixarOriginaisZip } from "@/lib/uploadFotoImovel";
 import ResponsavelProprietarioSection from "./ResponsavelProprietarioSection";
 import ImovelDocumentosTab from "./ImovelDocumentosTab";
+import ImovelLembretes from "./ImovelLembretes";
 import { calcExclusividade, formatDate } from "@/lib/exclusividade";
 import { TIPOS_IMOVEL, FINALIDADES, STATUS_OPTIONS, CARACTERISTICAS } from "./NovoImovelDialog";
 
@@ -299,10 +300,11 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
         </DialogHeader>
 
         <Tabs defaultValue="dados" className="py-2">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 h-auto">
             <TabsTrigger value="dados">Dados</TabsTrigger>
             <TabsTrigger value="documentos"><FileText className="h-4 w-4 mr-1" />Documentos</TabsTrigger>
             <TabsTrigger value="exclusividade"><ShieldCheck className="h-4 w-4 mr-1" />Exclusividade</TabsTrigger>
+            <TabsTrigger value="lembretes"><BellRing className="h-4 w-4 mr-1" />Lembretes</TabsTrigger>
           </TabsList>
 
           <TabsContent value="dados" className="space-y-6 pt-4">
@@ -579,6 +581,17 @@ export default function EditarImovelDialog({ open, onOpenChange, imovel, onSaved
               <ImovelDocumentosTab imovelId={imovel.id} />
             ) : (
               <p className="text-sm text-muted-foreground">Salve o imóvel para anexar documentos.</p>
+            )}
+          </TabsContent>
+
+          <TabsContent value="lembretes" className="pt-4">
+            {imovel?.id && (
+              <>
+                <ImovelLembretes imovelId={imovel.id} captadorId={imovel.corretor_captador_id || null} />
+                {captadorId !== (imovel.corretor_captador_id || "") && (
+                  <p className="text-xs text-muted-foreground mt-3">Você alterou o corretor captador: salve o imóvel para os novos lembretes irem para ele.</p>
+                )}
+              </>
             )}
           </TabsContent>
 

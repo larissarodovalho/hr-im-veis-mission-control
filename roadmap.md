@@ -151,3 +151,9 @@
 - [x] Selecionar vistas completas de todos os prédios, preservando as demais fotos e localização só por cidade.
 - [x] Conferir nove capas sem corte no computador/celular, Van Gogh ampliado e seis testes das galerias.
 - [x] Ajustar as capas ao quadro horizontal 3:2, conforme novo pedido, mantendo as fotos originais na visualização ampliada.
+
+## Lembrete de disponibilidade no imóvel
+
+- [x] Aba "Lembretes" em Editar imóvel: agenda a ligação ao proprietário, sempre para o corretor captador.
+- [x] Lembrete aparece na Agenda, em Tarefas e no Google Agenda do captador com o código e o título do imóvel.
+- [ ] Conferir a aba dentro do CRM com um usuário conectado (não foi possível abrir a tela daqui).

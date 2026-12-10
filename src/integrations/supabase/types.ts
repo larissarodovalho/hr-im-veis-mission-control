@@ -4170,6 +4170,7 @@ export type Database = {
           created_by: string | null
           descricao: string | null
           id: string
+          imovel_id: string | null
           lead_id: string | null
           oportunidade_id: string | null
           origem: string | null
@@ -4187,6 +4188,7 @@ export type Database = {
           created_by?: string | null
           descricao?: string | null
           id?: string
+          imovel_id?: string | null
           lead_id?: string | null
           oportunidade_id?: string | null
           origem?: string | null
@@ -4203,6 +4205,7 @@ export type Database = {
           created_by?: string | null
           descricao?: string | null
           id?: string
+          imovel_id?: string | null
           lead_id?: string | null
           oportunidade_id?: string | null
           origem?: string | null
@@ -4219,6 +4222,20 @@ export type Database = {
             columns: ["conta_id"]
             isOneToOne: false
             referencedRelation: "contas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefas_imovel_id_fkey"
+            columns: ["imovel_id"]
+            isOneToOne: false
+            referencedRelation: "imoveis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefas_imovel_id_fkey"
+            columns: ["imovel_id"]
+            isOneToOne: false
+            referencedRelation: "imoveis_public"
             referencedColumns: ["id"]
           },
           {

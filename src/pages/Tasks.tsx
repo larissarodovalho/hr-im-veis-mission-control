@@ -10,7 +10,8 @@ import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { ListTodo, Plus, Trash2, AlertCircle, Search, Building2, User, Pencil } from "lucide-react";
+import { ListTodo, Plus, Trash2, AlertCircle, Search, Building2, User, Pencil, Home } from "lucide-react";
+import { rotuloImovel } from "@/lib/imovelLembretes";
 import { format, isPast, isToday, isTomorrow, isThisWeek, startOfDay } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
@@ -27,6 +28,7 @@ type Tarefa = {
   created_by: string | null;
   conta_id: string | null;
   lead_id: string | null;
+  imovel_id?: string | null;
 };
 
 type Profile = { user_id: string; nome: string | null };
@@ -64,6 +66,7 @@ export default function Tasks() {
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [contas, setContas] = useState<Record<string, string>>({});
   const [leads, setLeads] = useState<Record<string, string>>({});
+  const [imoveis, setImoveis] = useState<Record<string, string>>({});
   const [userId, setUserId] = useState<string | null>(null);
 
   const [statusFilter, setStatusFilter] = useState<"pendentes" | "concluidas" | "todas">("pendentes");
@@ -89,6 +92,11 @@ export default function Tasks() {
     setContas(Object.fromEntries(((cs as any[]) ?? []).map((c) => [c.id, c.nome])));
     setLeads(Object.fromEntries(((ls as any[]) ?? []).map((l) => [l.id, l.nome])));
     setUserId(user?.id ?? null);
+    const imovelIds = [...new Set(((tarefas as Tarefa[]) ?? []).map((t) => t.imovel_id).filter((v): v is string => Boolean(v)))];
+    if (imovelIds.length) {
+      const { data: ims } = await supabase.from("imoveis").select("id, codigo, titulo").in("id", imovelIds);
+      setImoveis(Object.fromEntries(((ims as any[]) ?? []).map((i) => [i.id, rotuloImovel(i)])));
+    } else setImoveis({});
   };
 
   useEffect(() => {
@@ -263,6 +271,9 @@ export default function Tasks() {
                               <Link to={`/crm/contas/${t.conta_id}`} className="inline-flex items-center gap-1 text-primary hover:underline">
                                 <Building2 className="h-3 w-3" />{contas[t.conta_id]}
                               </Link>
+                            )}
+                            {t.imovel_id && imoveis[t.imovel_id] && (
+                              <span className="inline-flex items-center gap-1"><Home className="h-3 w-3" />{imoveis[t.imovel_id]}</span>
                             )}
                             {t.lead_id && leads[t.lead_id] && (
                               <Link to={`/crm/leads/${t.lead_id}`} className="inline-flex items-center gap-1 text-primary hover:underline">

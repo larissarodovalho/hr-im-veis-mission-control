@@ -1,3 +1,4 @@
+import { rotuloImovel } from "@/lib/imovelLembretes";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -182,7 +183,7 @@ export default function Schedule() {
         .not("data_agendada", "is", null)
         .order("data_agendada"),
       supabase.from("tarefas")
-        .select("id, titulo, descricao, prazo, status, lead_id, conta_id, created_by, responsavel_id")
+        .select("id, titulo, descricao, prazo, status, lead_id, conta_id, imovel_id, created_by, responsavel_id")
         .not("prazo", "is", null)
         .gte("created_at", "2026-11-09T04:00:00Z") // só tarefas lançadas a partir de 09/11/2026 (Cuiabá), mesmo corte do Google Agenda
         .order("prazo"),
@@ -214,6 +215,7 @@ export default function Schedule() {
       ...new Set([
         ...((vis ?? []) as any[]).map((v) => v.imovel_id).filter(Boolean),
         ...((capts ?? []) as any[]).map((c) => c.imovel_id).filter(Boolean),
+        ...((tars ?? []) as any[]).map((t) => t.imovel_id).filter(Boolean),
       ]),
     ];
 
@@ -229,7 +231,7 @@ export default function Schedule() {
     }
     let imoveisById = new Map<string, any>();
     if (imovelIds.length) {
-      const { data: ims } = await supabase.from("imoveis").select("id, titulo, endereco").in("id", imovelIds);
+      const { data: ims } = await supabase.from("imoveis").select("id, titulo, codigo, endereco").in("id", imovelIds);
       imoveisById = new Map((ims ?? []).map((x: any) => [x.id, x]));
     }
 
@@ -373,7 +375,7 @@ export default function Schedule() {
       const start = new Date(t.prazo);
       const lead = t.lead_id ? leadsById.get(t.lead_id) : null;
       const contaNome = t.conta_id ? contasById.get(t.conta_id)?.nome : null;
-      const alvo = contaNome || lead?.nome;
+      const alvo = contaNome || lead?.nome || rotuloImovel(t.imovel_id ? imoveisById.get(t.imovel_id) : null);
       const base = `📋 ${t.titulo}${alvo ? ` — ${alvo}` : ""}`;
       return {
         id: `tar:${t.id}`,
