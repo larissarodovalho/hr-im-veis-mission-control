@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import CartaoImovel from "@/components/site/CartaoImovel";
 import GaleriasEmpreendimentos from "@/components/site/GaleriasEmpreendimentos";
-import { LANCAMENTOS_SINOP, contatoLancamento } from "@/lib/siteCondominios";
+import { LANCAMENTOS_SINOP, contatoLancamento, EMPREENDIMENTOS_INVISTA_FORA, contatoInvistaFora } from "@/lib/siteCondominios";
 import ContatoWhatsapp from "@/components/site/ContatoWhatsapp";
 import { buscarImoveisCategoria, filtrarImoveisSite, FAIXAS_VALOR_SITE, REGIOES_INVISTA_FORA, type CategoriaSite } from "@/lib/siteImoveis";
 import { linkWhatsApp, SITE_MENU } from "@/lib/siteConfig";
@@ -45,8 +45,9 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
   const bairros = [...new Set((consulta.data ?? []).map(i => i.bairro?.trim()).filter((b): b is string => Boolean(b)))].sort((a, b) => a.localeCompare(b, "pt-BR"));
   const faixaSelecionada = FAIXAS_VALOR_SITE.find(f => f.id === faixa);
   const filtrosAtivos = Boolean(bairro || faixa !== "todas" || tipo !== "Todos");
-  // Lançamentos: a vitrine de galerias vem primeiro; filtros e lista do CRM só aparecem quando há imóvel marcado como lançamento.
-  const soVitrine = categoria === "lancamentos" && !consulta.isError && !(consulta.data?.length);
+  const vitrineInvista = categoria === "invista" ? EMPREENDIMENTOS_INVISTA_FORA.filter(e => tipo === "Todos" || e.regiao === tipo) : [];
+  // Lançamentos e Invista Fora: a vitrine de galerias vem primeiro; filtros e lista do CRM só aparecem quando há imóvel marcado na classificação.
+  const soVitrine = (categoria === "lancamentos" || vitrineInvista.length > 0) && !consulta.isError && !(consulta.data?.length);
   const imoveis = filtrarImoveisSite(consulta.data ?? [], bairro, faixaSelecionada?.minimo ?? null, faixaSelecionada?.maximo ?? null,
     categoria === "casas" ? tipo : "Todos", categoria === "invista" ? tipo : "Todos");
 
@@ -76,6 +77,10 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
         {categoria === "lancamentos" && (
           <GaleriasEmpreendimentos fotoPrincipalInteira itens={LANCAMENTOS_SINOP} contato={contatoLancamento}
             origem="Fotos e imagens ilustrativas dos empreendimentos: Athenas Empreendimentos, Raízes, Expand Construtora, PZ Empreendimentos, Maison Monet, Gran Incorporadora e Accion / Tigre Investimentos (Blend). Disponibilidade e valores sob consulta." />
+        )}
+        {vitrineInvista.length > 0 && (
+          <GaleriasEmpreendimentos fotoPrincipalInteira itens={vitrineInvista} contato={contatoInvistaFora}
+            origem="Fotos e imagens ilustrativas do empreendimento: Brasilincorp. Disponibilidade e valores sob consulta." />
         )}
         {!soVitrine && (<>
         <div className="site-filtros" role="group" aria-label="Filtros de imóveis">
@@ -128,7 +133,7 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
           <div className="site-grade">
             {imoveis.map(imovel => <CartaoImovel key={imovel.id} imovel={imovel} />)}
           </div>
-        ) : (
+        ) : vitrineInvista.length ? null : (
           <div className="site-mais">
             <p className="site-abertura">{filtrosAtivos ? "Nenhum imóvel encontrado com os filtros selecionados." : secao.vazio}</p>
             <div className="site-mais">

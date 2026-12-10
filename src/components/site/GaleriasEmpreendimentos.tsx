@@ -23,7 +23,7 @@ export default function GaleriasEmpreendimentos({ itens, contato, origem, fotoPr
             <div className={`site-condominio-fotos${fotoPrincipalInteira ? " site-condominio-capa-inteira" : ""}`} aria-label={`Galeria de ${item.nome}`}>
               {item.fotos.map((foto, n) => {
                 const imagem = (
-                  <img src={foto} alt={`${item.nome}, Sinop — foto ${n + 1}`} width={1400} height={933}
+                  <img src={foto} style={n === 0 && item.posicaoCapa ? { objectPosition: item.posicaoCapa } : undefined} alt={`${item.nome}, ${item.cidade} — foto ${n + 1}`} width={1400} height={933}
                     loading={indice === 0 && n === 0 ? "eager" : "lazy"} decoding="async" />
                 );
                 const mais = n === item.fotos.length - 1 ? item.fotosExtras.length : 0;

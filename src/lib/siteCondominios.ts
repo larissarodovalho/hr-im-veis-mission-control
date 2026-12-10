@@ -1,4 +1,17 @@
 import { linkWhatsApp } from "@/lib/siteConfig";
+import type { REGIOES_INVISTA_FORA } from "@/lib/siteImoveis";
+import cabral_170_1 from "@/assets/invista-fora/cabral-170-1.webp.asset.json";
+import cabral_170_2 from "@/assets/invista-fora/cabral-170-2.webp.asset.json";
+import cabral_170_3 from "@/assets/invista-fora/cabral-170-3.webp.asset.json";
+import cabral_170_4 from "@/assets/invista-fora/cabral-170-4.webp.asset.json";
+import cabral_170_5 from "@/assets/invista-fora/cabral-170-5.webp.asset.json";
+import cabral_170_6 from "@/assets/invista-fora/cabral-170-6.webp.asset.json";
+import cabral_170_7 from "@/assets/invista-fora/cabral-170-7.webp.asset.json";
+import cabral_170_8 from "@/assets/invista-fora/cabral-170-8.webp.asset.json";
+import cabral_170_9 from "@/assets/invista-fora/cabral-170-9.webp.asset.json";
+import cabral_170_10 from "@/assets/invista-fora/cabral-170-10.webp.asset.json";
+import cabral_170_11 from "@/assets/invista-fora/cabral-170-11.webp.asset.json";
+import cabral_170_12 from "@/assets/invista-fora/cabral-170-12.webp.asset.json";
 import vivenda_1 from "@/assets/lancamentos/vivenda-araucarias-1.webp.asset.json";
 import vivenda_2 from "@/assets/lancamentos/vivenda-araucarias-2.webp.asset.json";
 import vivenda_3 from "@/assets/lancamentos/vivenda-araucarias-3.webp.asset.json";
@@ -289,5 +302,15 @@ export function contatoLancamento(nome: string): string {
   return linkWhatsApp(`Olá! Vi a galeria do ${nome}, em Sinop, na página Lançamentos da HR Imóveis e gostaria de saber mais sobre esse empreendimento.`);
 }
 
+/** Vitrine informativa da aba Invista Fora: cada item aparece em "todos" e na sua região; não substitui os imóveis marcados como Invista Fora no CRM. */
+export const EMPREENDIMENTOS_INVISTA_FORA = [
+  { nome: "Cabral 170", cidade: "São Paulo", regiao: "São Paulo", local: "São Paulo", entregue: true, posicaoCapa: "center top", fotos: [cabral_170_1.url, cabral_170_2.url, cabral_170_3.url], fotosExtras: [cabral_170_4.url, cabral_170_5.url, cabral_170_6.url, cabral_170_7.url, cabral_170_8.url, cabral_170_9.url, cabral_170_10.url, cabral_170_11.url, cabral_170_12.url] },
+] as const satisfies readonly (EmpreendimentoVitrine & { regiao: (typeof REGIOES_INVISTA_FORA)[number] })[];
+
+export function contatoInvistaFora(nome: string): string {
+  const cidade = EMPREENDIMENTOS_INVISTA_FORA.find(e => e.nome === nome)?.cidade;
+  return linkWhatsApp(`Olá! Vi a galeria do ${nome}${cidade ? `, em ${cidade},` : ""} na página Invista Fora da HR Imóveis e gostaria de saber mais sobre esse empreendimento.`);
+}
+
 /** `fotos` são as 3 da página; `fotosExtras` só aparecem na foto ampliada, sinalizadas pelo "+" na terceira foto. */
-export type EmpreendimentoVitrine = { nome: string; local: string; entregue: boolean; fotos: readonly string[]; fotosExtras: readonly string[] };
+export type EmpreendimentoVitrine = { nome: string; cidade: string; local: string; entregue: boolean; /** Trecho da foto principal mostrado no quadro 3:2 (object-position); padrão: centro. */ posicaoCapa?: string; fotos: readonly string[]; fotosExtras: readonly string[] };

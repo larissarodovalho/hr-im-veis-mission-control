@@ -1,5 +1,10 @@
 # Roadmap
 
+## Cabral 170 em Invista Fora
+
+- [x] Criar a vitrine de Invista Fora por região e incluir o Cabral 170 (São Paulo) com doze fotos do material e contato da central, sem cadastrar unidades no CRM.
+- [x] Conferir fotos, filtro de região, ampliação e mensagem do WhatsApp em computador e celular; sete testes das galerias passaram.
+
 ## Vivenda das Araucárias em Lançamentos
 
 - [x] Acrescentar ao final da vitrine com doze fotos do material, cidade Sinop e contato da central, sem cadastrar unidades no CRM.
