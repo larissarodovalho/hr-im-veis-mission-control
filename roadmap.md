@@ -1,5 +1,10 @@
 # Roadmap
 
+## Méditerranée em Terrenos
+
+- [x] Acrescentar o Condomínio Méditerranée ao final da vitrine, com doze fotos do book e WhatsApp, sem cadastrar unidades no CRM.
+- [x] Conferir fotos, ampliação e contato no computador e celular; oito testes da vitrine passaram.
+
 ## Villa da Praia em Invista Fora (Rio de Janeiro)
 
 - [x] Incluir o Villa da Praia (Fazenda Portobello, Mangaratiba) na região Rio de Janeiro com doze imagens do folheto e contato da central, sem cadastrar unidades no CRM.

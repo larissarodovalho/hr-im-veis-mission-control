@@ -4,12 +4,12 @@ import { REGIOES_INVISTA_FORA } from "@/lib/siteImoveis";
 import { SITE_CONTATOS } from "@/lib/siteConfig";
 
 describe("vitrine de empreendimentos entregues de Sinop", () => {
-  it("lista os oito entregues da JMD, os quatro condomínios e o Uatumã pedidos em 07/12/2026", () => {
+  it("lista os oito entregues da JMD, os condomínios existentes e acrescenta o Méditerranée", () => {
     expect(CONDOMINIOS_SINOP.map(c => c.nome)).toEqual([
       "Carpe Diem", "Aquarela da Mata", "Aquarela dos Poemas", "Alameda das Cores",
       "Portal da Mata", "Mondrian", "Aquarela das Artes", "Aquarela Brasil",
       "Platini Urban Park", "Oásis da Amazônia", "Tuim Residencial", "Premier Aero Náutico Residencial",
-      "Condomínio Praia Uatumã",
+      "Condomínio Praia Uatumã", "Condomínio Méditerranée",
     ]);
     for (const condominio of CONDOMINIOS_SINOP) {
       expect(condominio.cidade).toBe("Sinop");
@@ -25,6 +25,15 @@ describe("vitrine de empreendimentos entregues de Sinop", () => {
     expect(uatuma?.local).toBe("Oásis da Amazônia · região de Sinop · MT");
     expect(uatuma?.fotos).toHaveLength(3);
     expect(uatuma?.fotosExtras).toHaveLength(9);
+  });
+  it("inclui o Méditerranée em Terrenos com doze fotos e contato da central", () => {
+    const item = CONDOMINIOS_SINOP.find(c => c.nome === "Condomínio Méditerranée");
+    expect(item?.cidade).toBe("Sinop");
+    expect(item?.fotos).toHaveLength(3);
+    expect(item?.fotosExtras).toHaveLength(9);
+    const url = new URL(contatoCondominio("Condomínio Méditerranée"));
+    expect(url.origin + url.pathname).toBe(SITE_CONTATOS.whatsappUrl);
+    expect(url.searchParams.get("text")).toContain("Condomínio Méditerranée");
   });
   it("encaminha o interesse ao chatbot com o condomínio identificado", () => {
     for (const condominio of CONDOMINIOS_SINOP) {

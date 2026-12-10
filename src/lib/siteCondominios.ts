@@ -1,3 +1,15 @@
+import mediterranee_1 from "@/assets/condominios/mediterranee-1.webp.asset.json";
+import mediterranee_2 from "@/assets/condominios/mediterranee-2.webp.asset.json";
+import mediterranee_3 from "@/assets/condominios/mediterranee-3.webp.asset.json";
+import mediterranee_4 from "@/assets/condominios/mediterranee-4.webp.asset.json";
+import mediterranee_5 from "@/assets/condominios/mediterranee-5.webp.asset.json";
+import mediterranee_6 from "@/assets/condominios/mediterranee-6.webp.asset.json";
+import mediterranee_7 from "@/assets/condominios/mediterranee-7.webp.asset.json";
+import mediterranee_8 from "@/assets/condominios/mediterranee-8.webp.asset.json";
+import mediterranee_9 from "@/assets/condominios/mediterranee-9.webp.asset.json";
+import mediterranee_10 from "@/assets/condominios/mediterranee-10.webp.asset.json";
+import mediterranee_11 from "@/assets/condominios/mediterranee-11.webp.asset.json";
+import mediterranee_12 from "@/assets/condominios/mediterranee-12.webp.asset.json";
 import { linkWhatsApp } from "@/lib/siteConfig";
 import type { REGIOES_INVISTA_FORA } from "@/lib/siteImoveis";
 import villa_praia_1 from "@/assets/invista-fora/villa-da-praia-1.webp.asset.json";
@@ -290,6 +302,7 @@ export const CONDOMINIOS_SINOP = [
   { nome: "Tuim Residencial", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [tuim_residencial_1.url, tuim_residencial_2.url, tuim_residencial_3.url], fotosExtras: [tuim_residencial_x1.url, tuim_residencial_x2.url, tuim_residencial_x3.url, tuim_residencial_x4.url, tuim_residencial_x5.url, tuim_residencial_x6.url, tuim_residencial_x7.url, tuim_residencial_x8.url, tuim_residencial_x9.url] },
   { nome: "Premier Aero Náutico Residencial", cidade: "Sinop", estado: "MT", local: "região de Sinop · MT", entregue: false, fotos: [premier_1.url, premier_2.url, premier_3.url], fotosExtras: [premier_x1.url, premier_x2.url, premier_x3.url, premier_x4.url, premier_x5.url] },
   { nome: "Condomínio Praia Uatumã", cidade: "Sinop", estado: "MT", local: "Oásis da Amazônia · região de Sinop · MT", entregue: true, fotos: [uatuma_1.url, uatuma_2.url, uatuma_3.url], fotosExtras: [uatuma_4.url, uatuma_5.url, uatuma_6.url, uatuma_7.url, uatuma_8.url, uatuma_9.url, uatuma_10.url, uatuma_11.url, uatuma_12.url] },
+  { nome: "Condomínio Méditerranée", cidade: "Sinop", estado: "MT", local: "Sinop · MT", entregue: false, fotos: [mediterranee_1.url, mediterranee_2.url, mediterranee_3.url], fotosExtras: [mediterranee_4.url, mediterranee_5.url, mediterranee_6.url, mediterranee_7.url, mediterranee_8.url, mediterranee_9.url, mediterranee_10.url, mediterranee_11.url, mediterranee_12.url] },
 ] as const;
 
 export function contatoCondominio(nome: string): string {
