@@ -55,15 +55,15 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
     <>
       <section className="site-secao site-topo-interno">
         <h1 className="site-titulo">{titulo}</h1>
-        <p className="site-abertura">{secao.subtitulo}</p>
+        {categoria !== "invista" && <p className="site-abertura">{secao.subtitulo}</p>}
         {/* Mesmas opções do menu lateral (pedido da Larissa): cada uma abre a sua página, com todos os imóveis da classificação. */}
-        <nav className="mt-10 flex justify-center gap-x-8 gap-y-3 flex-wrap" aria-label="Seções de imóveis">
+        {categoria !== "invista" && <nav className="mt-10 flex justify-center gap-x-8 gap-y-3 flex-wrap" aria-label="Seções de imóveis">
           {SITE_MENU.map(({ rotulo, para }) => (
             <NavLink key={para} to={para} className="site-link border-b-transparent aria-[current=page]:border-current">
               {rotulo}
             </NavLink>
           ))}
-        </nav>
+        </nav>}
         {abas.length > 0 && (
           <div className="mt-8 flex justify-center gap-6 flex-wrap" role="group" aria-label={categoria === "invista" ? "Região" : "Tipo de imóvel"}>
             {abas.map(({ valor, rotulo }) => (
