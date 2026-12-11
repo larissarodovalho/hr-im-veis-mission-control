@@ -15,7 +15,7 @@ export default function TerrenosPage() {
       <section className="site-secao site-topo-interno">
         <h1 className="site-titulo">terrenos</h1>
         <p className="site-abertura">Condomínios e bairros planejados em Sinop e região.</p>
-        <div className="site-filtros" role="group" aria-label="Filtro de terrenos">
+        <div className="site-filtros" style={{ gridTemplateColumns: "minmax(0, 1fr)", maxWidth: 480 }} role="group" aria-label="Filtro de terrenos">
           <div>
             <label htmlFor="terreno-filtro">empreendimento</label>
             <Select value={empreendimento} onValueChange={setEmpreendimento}>
