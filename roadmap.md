@@ -1,5 +1,10 @@
 # Roadmap
 
+## Filtro de empreendimentos em Terrenos
+
+- [x] Retirar a fileira de categorias apenas em Terrenos e substituir por seleção dos nomes dos empreendimentos, preservando galerias e WhatsApp.
+- [x] Conferir seleção, limpeza, fotos e contato no computador e celular; oito testes da vitrine passaram.
+
 ## Méditerranée em Terrenos
 
 - [x] Acrescentar o Condomínio Méditerranée ao final da vitrine, com doze fotos do book e WhatsApp, sem cadastrar unidades no CRM.

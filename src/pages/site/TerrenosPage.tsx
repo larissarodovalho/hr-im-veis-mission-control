@@ -1,23 +1,34 @@
-import { NavLink } from "@/lib/router-compat";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import GaleriasEmpreendimentos from "@/components/site/GaleriasEmpreendimentos";
 import ContatoWhatsapp from "@/components/site/ContatoWhatsapp";
-import { SITE_MENU } from "@/lib/siteConfig";
 import { CONDOMINIOS_SINOP, contatoCondominio } from "@/lib/siteCondominios";
 import { useTituloPagina } from "@/hooks/useTituloPagina";
 
 export default function TerrenosPage() {
   useTituloPagina("terrenos");
+  const [empreendimento, setEmpreendimento] = useState("todos");
+  const terrenos = CONDOMINIOS_SINOP.filter(item => empreendimento === "todos" || item.nome === empreendimento);
   return (
     <>
       <section className="site-secao site-topo-interno">
         <h1 className="site-titulo">terrenos</h1>
         <p className="site-abertura">Condomínios e bairros planejados em Sinop e região.</p>
-        <nav className="mt-10 flex justify-center gap-x-8 gap-y-3 flex-wrap" aria-label="Seções de imóveis">
-          {SITE_MENU.map(({ rotulo, para }) => (
-            <NavLink key={para} to={para} className="site-link border-b-transparent aria-[current=page]:border-current">{rotulo}</NavLink>
-          ))}
-        </nav>
-        <GaleriasEmpreendimentos itens={CONDOMINIOS_SINOP} contato={contatoCondominio}
+        <div className="site-filtros" role="group" aria-label="Filtro de terrenos">
+          <div>
+            <label htmlFor="terreno-filtro">empreendimento</label>
+            <Select value={empreendimento} onValueChange={setEmpreendimento}>
+              <SelectTrigger id="terreno-filtro" className="site-filtro-campo"><SelectValue /></SelectTrigger>
+              <SelectContent className="site site-filtro-opcoes">
+                <SelectItem value="todos">todos os terrenos</SelectItem>
+                {CONDOMINIOS_SINOP.map(item => <SelectItem key={item.nome} value={item.nome}>{item.nome}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+          {empreendimento !== "todos" && <Button variant="link" className="site-link h-auto rounded-none px-0 font-extralight text-inherit justify-self-start" onClick={() => setEmpreendimento("todos")}>limpar filtro</Button>}
+        </div>
+        <GaleriasEmpreendimentos key={empreendimento} itens={terrenos} contato={contatoCondominio}
           origem="Fotos e imagens ilustrativas dos empreendimentos: JMD Hamoa Urbanismo, Bravante Urbanismo, Oásis da Amazônia, Bussolaro e Dilceu Dal Bosco. Disponibilidade de terrenos sob consulta." />
       </section>
       <section className="site-secao site-secao-branca" id="contato">
