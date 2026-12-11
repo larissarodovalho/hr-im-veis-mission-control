@@ -23,21 +23,28 @@ export default class ErrorBoundary extends Component<Props, State> {
 
   override render() {
     if (this.state.error) {
+      const versaoAntiga = ehErroDeVersaoAntiga(this.state.error);
       return (
         <div className="p-4 sm:p-6 lg:p-8">
           <Card className="p-6 max-w-2xl mx-auto space-y-4">
             <div className="flex items-center gap-2 text-destructive">
               <AlertTriangle className="h-5 w-5" />
-              <h2 className="font-display text-lg font-semibold">Algo deu errado nesta página</h2>
+              <h2 className="font-display text-lg font-semibold">
+                {versaoAntiga ? "Nova versão disponível" : "Algo deu errado nesta página"}
+              </h2>
             </div>
             <p className="text-sm text-muted-foreground">
-              Ocorreu um erro inesperado ao carregar este conteúdo. Tente novamente; se persistir, recarregue a página.
+              {versaoAntiga
+                ? "O sistema foi atualizado enquanto esta aba estava aberta. Recarregue a página para continuar."
+                : "Ocorreu um erro inesperado ao carregar este conteúdo. Tente novamente; se persistir, recarregue a página."}
             </p>
-            <pre className="text-xs bg-muted p-3 rounded overflow-auto max-h-48 whitespace-pre-wrap">
-              {this.state.error.message}
-            </pre>
+            {!versaoAntiga && (
+              <pre className="text-xs bg-muted p-3 rounded overflow-auto max-h-48 whitespace-pre-wrap">
+                {this.state.error.message}
+              </pre>
+            )}
             <div className="flex gap-2">
-              <Button onClick={this.reset}>Tentar novamente</Button>
+              {!versaoAntiga && <Button onClick={this.reset}>Tentar novamente</Button>}
               <Button variant="outline" onClick={() => window.location.reload()}>Recarregar página</Button>
             </div>
           </Card>

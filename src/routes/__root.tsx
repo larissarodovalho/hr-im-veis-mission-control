@@ -103,28 +103,37 @@ function RootComponent() {
 
 function RootError({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
+  const versaoAntiga = ehErroDeVersaoAntiga(error);
   useEffect(() => {
-    if (ehErroDeVersaoAntiga(error) && recarregarParaVersaoNova()) return;
+    if (versaoAntiga && recarregarParaVersaoNova()) return;
     console.error(error);
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+  }, [error, versaoAntiga]);
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
       <div className="max-w-md text-center">
-        <h1 className="text-2xl font-medium">Esta página não carregou</h1>
+        <h1 className="text-2xl font-medium">
+          {versaoAntiga ? "Nova versão disponível" : "Esta página não carregou"}
+        </h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          Algo deu errado ao abrir esta página. Tente novamente ou volte ao início.
+          {versaoAntiga
+            ? "O site foi atualizado enquanto esta aba estava aberta. Recarregue para abrir a página normalmente."
+            : "Algo deu errado ao abrir esta página. Tente novamente ou volte ao início."}
         </p>
         <div className="mt-6 flex items-center justify-center gap-3">
           <button
             type="button"
             className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
             onClick={() => {
+              if (versaoAntiga) {
+                window.location.reload();
+                return;
+              }
               router.invalidate();
               reset();
             }}
           >
-            Tentar novamente
+            {versaoAntiga ? "Recarregar página" : "Tentar novamente"}
           </button>
           <a href="/" className="rounded-md border border-border px-4 py-2 text-sm font-medium">
             Ir ao início
