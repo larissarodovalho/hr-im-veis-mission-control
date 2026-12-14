@@ -102,7 +102,7 @@ export default function FilaRodizioDialog({ open, onOpenChange, onImported }: Pr
             <Repeat className="h-5 w-5 text-primary" /> Fila do rodízio
           </DialogTitle>
           <DialogDescription>
-            A lista importada entra inteira em Contas. Todo dia de liberação, às 8h30, os próximos clientes
+            A lista importada entra inteira em Contas. Todo dia de liberação, às 7h30, os próximos clientes
             aparecem em Leads › Novo Lead para os corretores do rodízio.
           </DialogDescription>
         </DialogHeader>
