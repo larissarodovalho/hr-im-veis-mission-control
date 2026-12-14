@@ -15,7 +15,34 @@ export type ConfigFila = {
   quantidade_dia: number;
   por_corretor: boolean;
   dias_semana: number[];
+  /** Pessoas que recebem as listas sem entrar no rodízio do WhatsApp. */
+  participantes_extras: string[];
 };
+
+export type PessoaFila = {
+  user_id: string;
+  nome: string | null;
+  ativo: boolean | null;
+  participa_rodizio: boolean | null;
+  chatwoot_agent_id: number | null;
+  ordem_rodizio: number | null;
+  corretor: boolean;
+};
+
+/**
+ * Quem recebe os clientes das listas, na ordem da distribuição (espelha fila_rodizio_liberar):
+ * a fila do WhatsApp e, depois dela, as pessoas ativas incluídas só para as listas.
+ */
+export function participantesDaFila(pessoas: PessoaFila[], extras: string[]): { user_id: string; extra: boolean }[] {
+  const doWhatsapp = (p: PessoaFila) => !!p.participa_rodizio && p.chatwoot_agent_id != null && p.corretor;
+  const porNome = (x: PessoaFila, y: PessoaFila) =>
+    (x.nome ?? "").localeCompare(y.nome ?? "", "pt-BR") || x.user_id.localeCompare(y.user_id);
+  const ativos = pessoas.filter((p) => p.ativo);
+  const fila = ativos.filter(doWhatsapp)
+    .sort((x, y) => (x.ordem_rodizio ?? Infinity) - (y.ordem_rodizio ?? Infinity) || porNome(x, y));
+  const incluidos = ativos.filter((p) => !doWhatsapp(p) && extras.includes(p.user_id)).sort(porNome);
+  return [...fila.map((p) => ({ user_id: p.user_id, extra: false })), ...incluidos.map((p) => ({ user_id: p.user_id, extra: true }))];
+}
 
 const CAMPOS = ["telefone", "email", "documento", "endereco", "observacoes"] as const;
 

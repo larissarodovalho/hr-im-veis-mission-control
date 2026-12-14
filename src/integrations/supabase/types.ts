@@ -1815,6 +1815,7 @@ export type Database = {
           ativa: boolean
           dias_semana: number[]
           id: boolean
+          participantes_extras: string[]
           por_corretor: boolean
           quantidade_dia: number
           ultimo_corretor_id: string | null
@@ -1826,6 +1827,7 @@ export type Database = {
           ativa?: boolean
           dias_semana?: number[]
           id?: boolean
+          participantes_extras?: string[]
           por_corretor?: boolean
           quantidade_dia?: number
           ultimo_corretor_id?: string | null
@@ -1836,6 +1838,7 @@ export type Database = {
           ativa?: boolean
           dias_semana?: number[]
           id?: boolean
+          participantes_extras?: string[]
           por_corretor?: boolean
           quantidade_dia?: number
           ultimo_corretor_id?: string | null

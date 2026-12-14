@@ -2,13 +2,14 @@
 import { beforeAll, beforeEach, afterAll, describe, it, expect } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { readdirSync, readFileSync } from "node:fs";
-import { cotaDoDia, diasParaConcluir, montarClientesFila } from "@/lib/filaRodizio";
+import { cotaDoDia, diasParaConcluir, montarClientesFila, participantesDaFila } from "@/lib/filaRodizio";
 
 const id = (n: number) => `00000000-0000-4000-8000-${n.toString().padStart(12, "0")}`;
 const a = id(1);
 const b = id(2);
 const gestora = id(6);
-const SQL = readdirSync("drizzle/migrations").filter((f) => f.endsWith("fila_rodizio_clientes.sql")).map((f) => `drizzle/migrations/${f}`)[0]!;
+const SQLS = readdirSync("drizzle/migrations").filter((f) => /fila_rodizio_(clientes|participantes)\.sql$/.test(f)).sort().map((f) => `drizzle/migrations/${f}`);
+const hans = id(3);
 // 14/12/2026 é segunda-feira; 12:30 UTC = 08:30 em Cuiabá
 const SEGUNDA = "2026-12-14T12:30:00Z";
 const TERCA = "2026-12-15T12:30:00Z";
@@ -45,12 +46,12 @@ beforeAll(async () => {
     CREATE TRIGGER leads_tel BEFORE INSERT OR UPDATE ON public.leads FOR EACH ROW EXECUTE FUNCTION public.leads_tel();
     CREATE TABLE public.lead_atribuicoes(lead_id uuid,corretor_anterior_id uuid,corretor_novo_id uuid,atribuido_por uuid,motivo text);
   `);
-  await db.exec(readFileSync(SQL, "utf8"));
+  for (const f of SQLS) await db.exec(readFileSync(f, "utf8"));
 }, 30000);
 
 beforeEach(async () => {
   await db.exec("TRUNCATE public.fila_rodizio_itens,public.leads,public.contas,public.profiles,public.user_roles,public.lead_atribuicoes CASCADE");
-  await db.exec("UPDATE public.fila_rodizio_config SET ativa = true, quantidade_dia = 5, por_corretor = false, dias_semana = '{1,2,3,4,5}', ultimo_corretor_id = NULL");
+  await db.exec("UPDATE public.fila_rodizio_config SET ativa = true, quantidade_dia = 5, por_corretor = false, dias_semana = '{1,2,3,4,5}', ultimo_corretor_id = NULL, participantes_extras = '{}'");
   for (const [n, role, active, participates, agent] of [
     [1, "corretor", true, true, 10], [2, "corretor", true, true, 11],
     [3, "admin", true, true, 12], [4, "corretor", false, true, 13],
@@ -113,6 +114,16 @@ describe("lista de clientes liberada aos poucos para o rodízio", () => {
     expect(l.filter((x) => x.corretor_id === b)).toHaveLength(5);
   });
 
+  it("pessoa incluída só para as listas recebe a mesma quantidade, depois dos corretores do rodízio", async () => {
+    await db.query("UPDATE public.fila_rodizio_config SET por_corretor = true, participantes_extras = $1::uuid[]", [[hans, gestora, id(4)]]);
+    await importar(clientes(25));
+    // Jorge, Douglas + 2 incluídos ativos (o desativado não conta): 4 x 5
+    expect((await liberar(SEGUNDA)).liberados).toBe(20);
+    const l = await leads();
+    expect(l.slice(0, 4).map((x) => x.corretor_id)).toEqual([a, b, hans, gestora]);
+    for (const quem of [a, b, hans, gestora]) expect(l.filter((x) => x.corretor_id === quem)).toHaveLength(5);
+  });
+
   it("sem corretor no rodízio ninguém é liberado", async () => {
     await db.exec("UPDATE public.profiles SET participa_rodizio = false");
     await importar(clientes(3));
@@ -149,6 +160,20 @@ describe("leitura da planilha e previsão da fila", () => {
       { nome: "Cliente", telefone: "Celular" },
     );
     expect(r.map((c) => [c.nome, c.telefone])).toEqual([["Ana", "66999990000"], ["Bia", null]]);
+  });
+  it("lista quem recebe: fila do WhatsApp e depois os incluídos ativos", () => {
+    const p = (user_id: string, extra: object = {}) => ({
+      user_id, nome: user_id, ativo: true, participa_rodizio: false, chatwoot_agent_id: null, ordem_rodizio: null, corretor: false, ...extra,
+    });
+    const r = participantesDaFila([
+      p("larissa"), p("hans"), p("inativo", { ativo: false }), p("outro"),
+      p("douglas", { participa_rodizio: true, chatwoot_agent_id: 2, ordem_rodizio: 2, corretor: true }),
+      p("jorge", { participa_rodizio: true, chatwoot_agent_id: 1, ordem_rodizio: 1, corretor: true }),
+    ], ["larissa", "hans", "inativo", "jorge"]);
+    expect(r).toEqual([
+      { user_id: "jorge", extra: false }, { user_id: "douglas", extra: false },
+      { user_id: "hans", extra: true }, { user_id: "larissa", extra: true },
+    ]);
   });
   it("calcula a quantidade do dia e os dias até esvaziar a fila", () => {
     expect(cotaDoDia({ quantidade_dia: 5, por_corretor: false }, 3)).toBe(5);

@@ -351,6 +351,13 @@
       "when": 1797257992663,
       "tag": "0049_fila_rodizio_clientes",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1797270193467,
+      "tag": "0050_fila_rodizio_participantes",
+      "breakpoints": true
     }
   ]
 }

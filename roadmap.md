@@ -172,6 +172,7 @@
 
 - [x] Importar a lista inteira em Contas e colocar cada cliente na fila (Contas › Fila do rodízio).
 - [x] Liberação automática diária em Leads › Novo Lead para os corretores do rodízio (5 por dia para cada corretor, segunda a sexta, 7h30 de Cuiabá).
+- [x] Hans e Larissa recebem clientes da lista (só das listas importadas, fora do rodízio do WhatsApp); inclusão/retirada na tela da fila.
 - [x] Tela da fila: pausar, quantidade por dia, no total ou por corretor, dias, próximos e últimos liberados.
 - [x] Lista (marcador "HR Imóveis", antes "Lista R. Nicolau") importada pela tela da fila em 14/12/2026: 1.018 contas novas na fila; 28 já eram contas; 102 nomes com telefone repetido anotados na conta do primeiro.
 - [x] Confirmado pela Larissa: 5 clientes por dia para cada corretor, de segunda a sexta.
