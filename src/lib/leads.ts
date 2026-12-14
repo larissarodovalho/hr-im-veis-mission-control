@@ -237,6 +237,7 @@ export const SOURCES: Record<string, { label: string; emoji: string }> = {
   whatsapp: { label: 'WhatsApp', emoji: '💬' },
   indicacao: { label: 'Indicação', emoji: '🤝' },
   site: { label: 'Site', emoji: '🌐' },
+  lista: { label: 'Lista de clientes', emoji: '📋' },
 };
 
 export const INTERESTS: Record<string, string> = {

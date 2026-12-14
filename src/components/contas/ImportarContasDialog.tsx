@@ -7,12 +7,16 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Upload, FileSpreadsheet, Loader2, Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { Input } from "@/components/ui/input";
+import { montarClientesFila } from "@/lib/filaRodizio";
 
 interface Props {
   open: boolean;
   onOpenChange: (v: boolean) => void;
   onImported: () => void;
   defaultTags?: string[];
+  /** Importa para Contas e coloca cada cliente na fila de liberação diária do rodízio. */
+  filaRodizio?: boolean;
 }
 
 const FIELDS: { key: string; label: string; required?: boolean }[] = [
@@ -47,19 +51,21 @@ function guessMapping(headers: string[]): Record<string, string> {
   return map;
 }
 
-export default function ImportarContasDialog({ open, onOpenChange, onImported, defaultTags }: Props) {
+export default function ImportarContasDialog({ open, onOpenChange, onImported, defaultTags, filaRodizio }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState("");
   const [headers, setHeaders] = useState<string[]>([]);
   const [rows, setRows] = useState<Record<string, any>[]>([]);
   const [mapping, setMapping] = useState<Record<string, string>>({});
   const [importing, setImporting] = useState(false);
+  const [lista, setLista] = useState("");
 
   const reset = () => {
     setFileName("");
     setHeaders([]);
     setRows([]);
     setMapping({});
+    setLista("");
     if (inputRef.current) inputRef.current.value = "";
   };
 
@@ -94,8 +100,38 @@ export default function ImportarContasDialog({ open, onOpenChange, onImported, d
     XLSX.writeFile(wb, "modelo-contas.xlsx");
   };
 
+  const importarParaFila = async () => {
+    const nomeLista = lista.trim();
+    if (!nomeLista) { toast.error("Dê um nome para a lista"); return; }
+    if (!mapping["telefone"] && !mapping["email"]) { toast.error("Mapeie a coluna de telefone ou de e-mail"); return; }
+    const clientes = montarClientesFila(rows, mapping);
+    if (!clientes.length) { toast.error("Nenhuma linha com nome encontrada"); return; }
+    setImporting(true);
+    const { data, error } = await supabase.rpc("fila_rodizio_importar", { p_lista: nomeLista, p_clientes: clientes });
+    setImporting(false);
+    if (error) { toast.error(error.message || "Falha ao importar a lista"); return; }
+    const r = (data ?? {}) as { importadas?: number; duplicadas?: number; nomes_duplicados?: string[]; invalidas?: number };
+    const importadas = r.importadas ?? 0;
+    const duplicadas = r.duplicadas ?? 0;
+    const invalidas = r.invalidas ?? 0;
+    if (importadas) toast.success(`${importadas} cliente(s) cadastrados em Contas e colocados na fila do rodízio`);
+    else toast.error("Nenhum cliente novo entrou na fila");
+    if (duplicadas) {
+      const nomes = (r.nomes_duplicados ?? []).slice(0, 8).join(", ");
+      toast.warning(`${duplicadas} já eram contas e ficaram fora da fila`, {
+        description: nomes + (duplicadas > 8 ? "…" : ""),
+        duration: 15000,
+      });
+    }
+    if (invalidas) toast.warning(`${invalidas} linha(s) sem nome ou sem telefone/e-mail foram ignoradas`, { duration: 15000 });
+    reset();
+    onOpenChange(false);
+    onImported();
+  };
+
   const importNow = async () => {
     if (!mapping["nome"]) { toast.error("Mapeie ao menos a coluna Nome"); return; }
+    if (filaRodizio) { await importarParaFila(); return; }
     setImporting(true);
     const { data: auth } = await supabase.auth.getUser();
     const userId = auth.user?.id;
@@ -215,10 +251,12 @@ export default function ImportarContasDialog({ open, onOpenChange, onImported, d
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <FileSpreadsheet className="h-5 w-5 text-primary" /> Importar contas
+            <FileSpreadsheet className="h-5 w-5 text-primary" /> {filaRodizio ? "Importar lista para o rodízio" : "Importar contas"}
           </DialogTitle>
           <DialogDescription>
-            Suporta Excel (.xlsx, .xls) e CSV. As colunas serão mapeadas para os campos do CRM.
+            {filaRodizio
+              ? "Todos os clientes entram em Contas agora e são liberados aos poucos em Leads, na ordem da planilha. Aceita Excel (.xlsx, .xls) e CSV."
+              : "Suporta Excel (.xlsx, .xls) e CSV. As colunas serão mapeadas para os campos do CRM."}
           </DialogDescription>
         </DialogHeader>
 
@@ -251,6 +289,20 @@ export default function ImportarContasDialog({ open, onOpenChange, onImported, d
               </span>
               <Button variant="ghost" size="sm" onClick={reset}>Trocar arquivo</Button>
             </div>
+
+            {filaRodizio && (
+              <div className="space-y-1">
+                <Label htmlFor="fila-nome-lista">Nome da lista <span className="text-destructive">*</span></Label>
+                <Input
+                  id="fila-nome-lista"
+                  value={lista}
+                  maxLength={80}
+                  placeholder="Ex.: Base clientes dezembro"
+                  onChange={(e) => setLista(e.target.value)}
+                />
+                <p className="text-xs text-muted-foreground">Vira um marcador nas contas, para encontrar essa lista depois.</p>
+              </div>
+            )}
 
             <div className="space-y-2">
               <p className="text-sm font-medium">Mapeamento de colunas</p>
@@ -320,7 +372,7 @@ export default function ImportarContasDialog({ open, onOpenChange, onImported, d
               {importing ? (
                 <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Importando…</>
               ) : (
-                `Importar ${rows.length} conta(s)`
+                filaRodizio ? `Importar ${rows.length} cliente(s) para a fila` : `Importar ${rows.length} conta(s)`
               )}
             </Button>
           )}

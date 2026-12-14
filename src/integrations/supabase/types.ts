@@ -1810,6 +1810,92 @@ export type Database = {
         }
         Relationships: []
       }
+      fila_rodizio_config: {
+        Row: {
+          ativa: boolean
+          dias_semana: number[]
+          id: boolean
+          por_corretor: boolean
+          quantidade_dia: number
+          ultimo_corretor_id: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ativa?: boolean
+          dias_semana?: number[]
+          id?: boolean
+          por_corretor?: boolean
+          quantidade_dia?: number
+          ultimo_corretor_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          ativa?: boolean
+          dias_semana?: number[]
+          id?: boolean
+          por_corretor?: boolean
+          quantidade_dia?: number
+          ultimo_corretor_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      fila_rodizio_itens: {
+        Row: {
+          conta_id: string
+          corretor_id: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          lead_id: string | null
+          liberado_em: string | null
+          lista: string
+          posicao: number
+        }
+        ComputedFields: never
+        Insert: {
+          conta_id: string
+          corretor_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          lead_id?: string | null
+          liberado_em?: string | null
+          lista: string
+          posicao?: never
+        }
+        Update: {
+          conta_id?: string
+          corretor_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          lead_id?: string | null
+          liberado_em?: string | null
+          lista?: string
+          posicao?: never
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fila_rodizio_itens_conta_id_fkey"
+            columns: ["conta_id"]
+            isOneToOne: true
+            referencedRelation: "contas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fila_rodizio_itens_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       google_calendar_sync: {
         Row: {
           calendar_id: string
@@ -5398,6 +5484,11 @@ export type Database = {
         Returns: undefined
       }
       crm_user_is_active: { Args: Record<PropertyKey, never>; Returns: boolean }
+      fila_rodizio_importar: {
+        Args: { p_clientes: Json; p_lista: string }
+        Returns: Json
+      }
+      fila_rodizio_liberar: { Args: { p_agora?: string }; Returns: Json }
       get_site_visits_daily: {
         Args: { days?: number }
         Returns: {

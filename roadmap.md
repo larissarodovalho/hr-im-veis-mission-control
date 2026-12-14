@@ -167,3 +167,12 @@
 - [x] Aba "Lembretes" em Editar imóvel: agenda a ligação ao proprietário, sempre para o corretor captador.
 - [x] Lembrete aparece na Agenda, em Tarefas e no Google Agenda do captador com o código e o título do imóvel.
 - [ ] Conferir a aba dentro do CRM com um usuário conectado (não foi possível abrir a tela daqui).
+
+## Fila do rodízio para lista de clientes
+
+- [x] Importar a lista inteira em Contas e colocar cada cliente na fila (Contas › Fila do rodízio).
+- [x] Liberação automática diária em Leads › Novo Lead para os corretores do rodízio (5 por dia, segunda a sexta, ~8h30 de Cuiabá).
+- [x] Tela da fila: pausar, quantidade por dia, no total ou por corretor, dias, próximos e últimos liberados.
+- [ ] Importar a planilha da Larissa (aguardando o arquivo).
+- [ ] Confirmar com a Larissa: 5 no total ou por corretor, e os dias de liberação.
+- [ ] Conferir a tela dentro do CRM com um usuário conectado (não foi possível abrir daqui).

@@ -23,13 +23,14 @@ import { useAuth } from "@/contexts/AuthContext";
 import * as XLSX from "xlsx";
 import NovaContaDialog from "@/components/contas/NovaContaDialog";
 import ImportarContasDialog from "@/components/contas/ImportarContasDialog";
+import FilaRodizioDialog from "@/components/contas/FilaRodizioDialog";
 import ContasKanban, { OpAtivaResumo } from "@/components/contas/ContasKanban";
 import ContaCancelarDialog, { CancelamentoData } from "@/components/contas/ContaCancelarDialog";
 import AlterarCategoriaDialog, { CategoriaData } from "@/components/contas/AlterarCategoriaDialog";
 import QualificacaoOportunidadeDialog from "@/components/oportunidades/QualificacaoOportunidadeDialog";
 import { EtapaFunil, ETAPAS, categoriaDe, isEtapaLegado, etapaLabel, CATEGORIA_LABEL, qualificacaoInfo } from "@/lib/contasFunil";
 import { estagioLabel } from "@/lib/oportunidadesFunil";
-import { LayoutGrid, List as ListIcon, HandCoins } from "lucide-react";
+import { LayoutGrid, List as ListIcon, HandCoins, Repeat } from "lucide-react";
 import { TEMPERATURAS, tempInfo } from "@/lib/contasTemperatura";
 
 type Operation = "compra" | "venda" | "arrendamento" | "outro";
@@ -210,6 +211,7 @@ export default function Accounts() {
   const [loading, setLoading] = useState(true);
   const [novaOpen, setNovaOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  const [filaOpen, setFilaOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [cancelTarget, setCancelTarget] = useState<Account | null>(null);
   const [qualifTarget, setQualifTarget] = useState<Account | null>(null);
@@ -737,6 +739,11 @@ export default function Accounts() {
                 <FileSpreadsheet className="h-4 w-4 mr-1" /> Importar
               </Button>
             )}
+            {(isAdmin || isGestor) && (
+              <Button variant="outline" onClick={() => setFilaOpen(true)}>
+                <Repeat className="h-4 w-4 mr-1" /> Fila do rodízio
+              </Button>
+            )}
             <Button variant="outline" onClick={() => setNovaOpen(true)}>
               <Plus className="h-4 w-4 mr-1" /> Nova conta
             </Button>
@@ -909,6 +916,7 @@ export default function Accounts() {
 
       <NovaContaDialog open={novaOpen} onOpenChange={setNovaOpen} onCreated={load} defaultCategoria={lista === "todos" ? null : lista} />
       <ImportarContasDialog open={importOpen} onOpenChange={setImportOpen} onImported={load} defaultTags={lista === "todos" ? [] : [lista]} />
+      <FilaRodizioDialog open={filaOpen} onOpenChange={setFilaOpen} onImported={load} />
       <ContaCancelarDialog
         open={!!cancelTarget}
         onOpenChange={(o) => { if (!o) setCancelTarget(null); }}
