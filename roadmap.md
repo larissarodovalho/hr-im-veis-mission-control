@@ -177,3 +177,5 @@
 - [x] Lista (marcador "HR Imóveis", antes "Lista R. Nicolau") importada pela tela da fila em 14/12/2026: 1.018 contas novas na fila; 28 já eram contas; 102 nomes com telefone repetido anotados na conta do primeiro.
 - [x] Confirmado pela Larissa: 5 clientes por dia para cada corretor, de segunda a sexta.
 - [x] Tela da fila conferida no CRM conectado (resumo, configuração e importação).
+
+- [x] Aba Leads: filtro "Responsável" só para gestor/admin (15/12/2026); tela ainda não conferida no CRM conectado.

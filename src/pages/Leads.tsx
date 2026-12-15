@@ -11,8 +11,8 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Link } from "@/lib/router-compat";
-import { STAGES, SOURCES, INTERESTS, TEMPERATURES, daysSince, slaColor, slaLabel, initials, ageInDays, ageLabel, ageColor, idleDays, idleLabel, idleColor, Stage, Temperature, TIPO_ACOMPANHAMENTO, TipoAcompanhamento, stageLabel, leadOcultoPorConta, tentativasDoAtendimento, TENTATIVA_TIPOS, TENTATIVA_SEQ, TENTATIVA_EMOJI, prazoCountdown, tentativaPrazo, prazoDataLabel, tentativaPontualidade, TENTATIVA_TONE_CLASS, ETAPAS_FLUXO_ATENDIMENTO, classificaFluxoAtendimento, FLUXO_ATENDIMENTO_CLASSE_INFO, FluxoAtendimentoClasse } from "@/lib/leads";
-import { Plus, Search, KanbanSquare, List as ListIcon, Headphones, Trash2, Building2, Flame, AlertTriangle, Sparkles, ClipboardCheck, Loader2, User as UserIcon, PencilLine, CalendarClock, Check } from "lucide-react";
+import { STAGES, SOURCES, INTERESTS, TEMPERATURES, daysSince, slaColor, slaLabel, initials, ageInDays, ageLabel, ageColor, idleDays, idleLabel, idleColor, Stage, Temperature, TIPO_ACOMPANHAMENTO, TipoAcompanhamento, stageLabel, leadOcultoPorConta, tentativasDoAtendimento, TENTATIVA_TIPOS, TENTATIVA_SEQ, TENTATIVA_EMOJI, prazoCountdown, tentativaPrazo, prazoDataLabel, tentativaPontualidade, TENTATIVA_TONE_CLASS, ETAPAS_FLUXO_ATENDIMENTO, classificaFluxoAtendimento, FLUXO_ATENDIMENTO_CLASSE_INFO, FluxoAtendimentoClasse, leadDoResponsavel, opcoesResponsaveis, type FiltroResponsavel } from "@/lib/leads";
+import { Plus, Search, KanbanSquare, List as ListIcon, Headphones, Trash2, Building2, Flame, AlertTriangle, Sparkles, ClipboardCheck, Loader2, User as UserIcon, PencilLine, CalendarClock, Check, UserRound } from "lucide-react";
 import { DndContext, DragEndEvent, useDraggable, useDroppable, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { toast } from "sonner";
 import { useRole } from "@/hooks/useRole";
@@ -52,7 +52,11 @@ export default function Leads() {
   const [needsNurture, setNeedsNurture] = useState(false);
   const [periodo, setPeriodo] = useState<"todos" | "7" | "15" | "30">("todos");
   const [open, setOpen] = useState(false);
+  const [responsavelEscolhido, setResponsavelEscolhido] = useState<FiltroResponsavel>("todos");
   const { isAdmin, isGestor, roles } = useRole();
+  // Filtro por responsável: só gestores e administradores; corretor vê sempre os próprios leads.
+  const podeFiltrarResponsavel = isAdmin || isGestor;
+  const responsavel: FiltroResponsavel = podeFiltrarResponsavel ? responsavelEscolhido : "todos";
   const canDelete = isAdmin;
   // Corretor vê só os próprios leads e não cria leads manualmente.
   const podeCriarLead = isAdmin || isGestor || (roles as string[]).includes("marketing");
@@ -124,8 +128,13 @@ export default function Leads() {
     return !!p && new Date(p).getTime() >= Date.now();
   };
 
+  const leadsDoFunil = leads.filter(l => !leadOcultoPorConta(l, convertedIds));
+  const responsaveis = opcoesResponsaveis(leadsDoFunil, brokers);
+  const haSemResponsavel = leadsDoFunil.some(l => !l.corretor_id);
+
   const needsNurtureCount = leads.filter(l => {
     if (leadOcultoPorConta(l, convertedIds)) return false;
+    if (!leadDoResponsavel(l, responsavel)) return false;
     if (temTarefaFutura(l.id)) return false;
     const id = idleDays(l.ultima_interacao);
     return id === null || id >= 4;
@@ -133,6 +142,7 @@ export default function Leads() {
 
   let filtered = leads.filter(l => {
     if (leadOcultoPorConta(l, convertedIds)) return false;
+    if (!leadDoResponsavel(l, responsavel)) return false;
     if (search) {
       const s = search.toLowerCase();
       const match = l.nome.toLowerCase().includes(s) || l.telefone?.includes(search) || l.email?.toLowerCase().includes(s);
@@ -214,6 +224,19 @@ export default function Leads() {
               <SelectItem value="30">Últimos 30 dias</SelectItem>
             </SelectContent>
           </Select>
+          {podeFiltrarResponsavel && (
+            <Select value={responsavel} onValueChange={v => setResponsavelEscolhido(v)}>
+              <SelectTrigger className="order-2 w-52 h-9 text-sm gap-1.5" aria-label="Responsável">
+                <UserRound className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="todos">Todos os responsáveis</SelectItem>
+                {responsaveis.map(r => <SelectItem key={r.id} value={r.id}>{r.nome}</SelectItem>)}
+                {(haSemResponsavel || responsavel === "sem") && <SelectItem value="sem">Sem responsável</SelectItem>}
+              </SelectContent>
+            </Select>
+          )}
           <Tabs value={view} onValueChange={v => setView(v as any)} className="order-2">
             <TabsList>
               <TabsTrigger value="kanban" title="Kanban"><KanbanSquare className="h-4 w-4" /></TabsTrigger>
@@ -257,7 +280,7 @@ export default function Leads() {
           </div>
         </DndContext>
       ) : view === "atendimento" ? (
-        <AtendimentoPanel leads={leads} convertedIds={convertedIds} tentativasMap={tentativasMap} brokers={brokers} search={search} periodo={periodo} />
+        <AtendimentoPanel leads={leads} convertedIds={convertedIds} tentativasMap={tentativasMap} brokers={brokers} search={search} periodo={periodo} responsavel={responsavel} />
       ) : (
         <>
           {/* Mobile: cards */}
@@ -434,11 +457,12 @@ const classificaAtendimento = (lead: Lead, tentativas: TentativaReg[]): AtClasse
   classificaFluxoAtendimento(lead, tentativas.length);
 
 /** Painel de acompanhamento do fluxo de atendimento (msg imediata, áudio +24h, ligação +48h). */
-function AtendimentoPanel({ leads, convertedIds, tentativasMap, brokers, search, periodo }: { leads: Lead[]; convertedIds: Set<string>; tentativasMap: Record<string, TentativaReg[]>; brokers: Record<string, string>; search: string; periodo: "todos" | "7" | "15" | "30" }) {
+function AtendimentoPanel({ leads, convertedIds, tentativasMap, brokers, search, periodo, responsavel }: { responsavel: FiltroResponsavel; leads: Lead[]; convertedIds: Set<string>; tentativasMap: Record<string, TentativaReg[]>; brokers: Record<string, string>; search: string; periodo: "todos" | "7" | "15" | "30" }) {
   const [filtro, setFiltro] = useState<AtClasse | "todos">("todos");
   const ativos = leads.filter(l => {
     if (leadOcultoPorConta(l, convertedIds)) return false;
     if (!ETAPAS_FLUXO_ATENDIMENTO.includes(l.etapa_funil)) return false;
+    if (!leadDoResponsavel(l, responsavel)) return false;
     if (search) {
       const s = search.toLowerCase();
       if (!(l.nome.toLowerCase().includes(s) || l.telefone?.includes(search) || l.email?.toLowerCase().includes(s))) return false;

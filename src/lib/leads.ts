@@ -331,3 +331,27 @@ export const ETAPA_COLORS: Record<string, string> = ALL_STAGES.reduce((acc, s) =
 export const TEMP_META = TEMPERATURES;
 export const INTERACAO_TIPOS = ['ligacao', 'mensagem', 'audio', 'email', 'visita', 'reuniao', 'nota'];
 export const INTERACAO_RESULTADOS = ['atendeu', 'nao_atendeu', 'retornar', 'interessado', 'sem_interesse', 'agendou'];
+
+/** Filtro "Responsável" da aba Leads: todos, sem responsável ou o id de um usuário. */
+export type FiltroResponsavel = 'todos' | 'sem' | (string & {});
+
+export function leadDoResponsavel(
+  lead: { corretor_id: string | null },
+  filtro: FiltroResponsavel,
+): boolean {
+  if (filtro === 'todos') return true;
+  if (filtro === 'sem') return !lead.corretor_id;
+  return lead.corretor_id === filtro;
+}
+
+/** Responsáveis com lead na lista, em ordem alfabética, para o filtro da aba Leads. */
+export function opcoesResponsaveis(
+  leads: { corretor_id: string | null }[],
+  nomes: Record<string, string>,
+): { id: string; nome: string }[] {
+  const ids = new Set<string>();
+  leads.forEach((l) => { if (l.corretor_id) ids.add(l.corretor_id); });
+  return [...ids]
+    .map((id) => ({ id, nome: nomes[id] ?? 'Sem nome' }))
+    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+}
