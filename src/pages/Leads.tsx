@@ -10,8 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { Link } from "@/lib/router-compat";
-import { STAGES, SOURCES, INTERESTS, TEMPERATURES, daysSince, slaColor, slaLabel, initials, ageInDays, ageLabel, ageColor, idleDays, idleLabel, idleColor, Stage, Temperature, TIPO_ACOMPANHAMENTO, TipoAcompanhamento, stageLabel, leadOcultoPorConta, tentativasDoAtendimento, TENTATIVA_TIPOS, TENTATIVA_SEQ, TENTATIVA_EMOJI, prazoCountdown, tentativaPrazo, prazoDataLabel, tentativaPontualidade, TENTATIVA_TONE_CLASS, ETAPAS_FLUXO_ATENDIMENTO, classificaFluxoAtendimento, FLUXO_ATENDIMENTO_CLASSE_INFO, FluxoAtendimentoClasse, leadDoResponsavel, opcoesResponsaveis, type FiltroResponsavel } from "@/lib/leads";
+import { Link, useSearchParams } from "@/lib/router-compat";
+import { STAGES, SOURCES, INTERESTS, TEMPERATURES, daysSince, slaColor, slaLabel, initials, ageInDays, ageLabel, ageColor, idleDays, idleLabel, idleColor, Stage, Temperature, TIPO_ACOMPANHAMENTO, TipoAcompanhamento, stageLabel, leadOcultoPorConta, tentativasDoAtendimento, TENTATIVA_TIPOS, TENTATIVA_SEQ, TENTATIVA_EMOJI, prazoCountdown, tentativaPrazo, prazoDataLabel, tentativaPontualidade, TENTATIVA_TONE_CLASS, ETAPAS_FLUXO_ATENDIMENTO, classificaFluxoAtendimento, FLUXO_ATENDIMENTO_CLASSE_INFO, FluxoAtendimentoClasse, leadDoResponsavel, opcoesResponsaveis, responsavelNosParametros, parametrosComResponsavel, type FiltroResponsavel } from "@/lib/leads";
 import { Plus, Search, KanbanSquare, List as ListIcon, Headphones, Trash2, Building2, Flame, AlertTriangle, Sparkles, ClipboardCheck, Loader2, User as UserIcon, PencilLine, CalendarClock, Check, UserRound } from "lucide-react";
 import { DndContext, DragEndEvent, useDraggable, useDroppable, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { toast } from "sonner";
@@ -52,8 +52,10 @@ export default function Leads() {
   const [needsNurture, setNeedsNurture] = useState(false);
   const [periodo, setPeriodo] = useState<"todos" | "7" | "15" | "30">("todos");
   const [open, setOpen] = useState(false);
-  const [responsavelEscolhido, setResponsavelEscolhido] = useState<FiltroResponsavel>("todos");
+  const [searchParams, setSearchParams] = useSearchParams();
   const { isAdmin, isGestor, roles } = useRole();
+  // O endereço guarda a seleção para mantê-la ao abrir um lead e voltar.
+  const responsavelEscolhido = responsavelNosParametros(searchParams);
   // Filtro por responsável: só gestores e administradores; corretor vê sempre os próprios leads.
   const podeFiltrarResponsavel = isAdmin || isGestor;
   const responsavel: FiltroResponsavel = podeFiltrarResponsavel ? responsavelEscolhido : "todos";
@@ -225,7 +227,7 @@ export default function Leads() {
             </SelectContent>
           </Select>
           {podeFiltrarResponsavel && (
-            <Select value={responsavel} onValueChange={v => setResponsavelEscolhido(v)}>
+            <Select value={responsavel} onValueChange={v => setSearchParams(prev => parametrosComResponsavel(prev, v), { replace: true })}>
               <SelectTrigger className="order-2 w-52 h-9 text-sm gap-1.5" aria-label="Responsável">
                 <UserRound className="h-4 w-4 shrink-0 text-muted-foreground" />
                 <SelectValue />

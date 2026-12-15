@@ -355,3 +355,18 @@ export function opcoesResponsaveis(
     .map((id) => ({ id, nome: nomes[id] ?? 'Sem nome' }))
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 }
+
+/** Mantém o responsável escolhido no endereço para recuperá-lo ao voltar do lead. */
+export function responsavelNosParametros(params: URLSearchParams): FiltroResponsavel {
+  return params.get('responsavel') || 'todos';
+}
+
+export function parametrosComResponsavel(
+  params: URLSearchParams,
+  responsavel: FiltroResponsavel,
+): URLSearchParams {
+  const next = new URLSearchParams(params);
+  if (responsavel === 'todos') next.delete('responsavel');
+  else next.set('responsavel', responsavel);
+  return next;
+}

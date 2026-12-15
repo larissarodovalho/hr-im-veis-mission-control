@@ -1,5 +1,10 @@
 # Roadmap
 
+## Filtro de responsável ao voltar do lead
+
+- [x] Guardar o responsável selecionado no endereço da aba Leads e recuperá-lo ao voltar dos detalhes.
+- [x] Sete testes do filtro passaram; fluxo conferido no CRM com Jorge: abrir lead e voltar manteve o responsável e os seis resultados.
+
 ## Filtro de empreendimentos em Terrenos
 
 - [x] Retirar a fileira de categorias apenas em Terrenos e substituir por seleção dos nomes dos empreendimentos, preservando galerias e WhatsApp.

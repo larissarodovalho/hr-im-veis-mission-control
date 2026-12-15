@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { leadDoResponsavel, opcoesResponsaveis } from "@/lib/leads";
+import { leadDoResponsavel, opcoesResponsaveis, parametrosComResponsavel, responsavelNosParametros } from "@/lib/leads";
 
 const leads = [
   { id: "1", corretor_id: "jorge" },
@@ -29,5 +29,23 @@ describe("filtro por responsável na aba Leads", () => {
       { id: "douglas", nome: "Douglas" },
       { id: "jorge", nome: "Jorge" },
     ]);
+  });
+
+  it("recupera o corretor selecionado no endereço ao voltar do lead", () => {
+    const params = parametrosComResponsavel(new URLSearchParams(), "jorge");
+    expect(params.get("responsavel")).toBe("jorge");
+    expect(responsavelNosParametros(params)).toBe("jorge");
+  });
+
+  it("também preserva a seleção de leads sem responsável", () => {
+    const params = parametrosComResponsavel(new URLSearchParams(), "sem");
+    expect(responsavelNosParametros(params)).toBe("sem");
+  });
+
+  it("volta a todos sem apagar os demais filtros do endereço", () => {
+    const params = parametrosComResponsavel(new URLSearchParams("periodo=7&responsavel=jorge"), "todos");
+    expect(params.has("responsavel")).toBe(false);
+    expect(params.get("periodo")).toBe("7");
+    expect(responsavelNosParametros(params)).toBe("todos");
   });
 });
