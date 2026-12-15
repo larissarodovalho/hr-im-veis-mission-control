@@ -29,6 +29,7 @@ import { tempInfo, TEMPERATURAS } from "@/lib/contasTemperatura";
 import { ETAPAS, categoriaDe, isEtapaLegado, etapaLabel, CATEGORIA_LABEL } from "@/lib/contasFunil";
 import CarteiraTimelineConta from "@/components/carteira/CarteiraTimelineConta";
 import CarteiraLoteBadge from "@/components/carteira/CarteiraLoteBadge";
+import BaseListaBadge from "@/components/contas/BaseListaBadge";
 import StandbyControl, { StandbyBadge } from "@/components/standby/StandbyControl";
 
 type Propriedade = {
@@ -255,6 +256,7 @@ export default function AccountDetail() {
                 {listaAtual === "carteira" ? "Carteira" : "Marketing"}
               </Badge>
             )}
+            <BaseListaBadge tags={acc.tags} className="text-sm px-2.5 py-1" />
             <CarteiraLoteBadge contaId={acc.id} />
             <StandbyBadge ate={acc.standby_ate} className="text-sm px-2.5 py-1" />
             {acc.lead_id_origem && <Link to={`/crm/leads/${acc.lead_id_origem}`} className="text-primary hover:underline">Ver lead original</Link>}

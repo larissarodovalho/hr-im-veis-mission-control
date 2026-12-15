@@ -49,4 +49,4 @@
 
 - Store property availability reminders as `tarefas` with `imovel_id`, no `conta_id`, assigned to the saved captor (`src/lib/imovelLembretes.ts`), so owner accounts gain no funnel task badges.
 
-- Release imported client lists only via `fila_rodizio_importar`/`fila_rodizio_liberar` (daily cron, own pointer, WhatsApp queue plus `participantes_extras`, idempotent per Cuiabá day), so lists become Contas at once and reach brokers gradually.
+- Release imported client lists only via `fila_rodizio_importar`/`fila_rodizio_liberar` (daily cron, own pointer, WhatsApp queue plus `participantes_extras`), so lists become Contas at once and reach brokers gradually; trigger `leads_fila_rodizio_conta_segue_corretor` makes the lead's broker own the released account, and its list tag (`BaseListaBadge`) is never removed.

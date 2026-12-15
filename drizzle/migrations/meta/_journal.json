@@ -358,6 +358,20 @@
       "when": 1797270193467,
       "tag": "0050_fila_rodizio_participantes",
       "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1797367439393,
+      "tag": "0051_fila_rodizio_responsavel_conta",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1797367493180,
+      "tag": "0052_fila_rodizio_listas",
+      "breakpoints": true
     }
   ]
 }

@@ -93,3 +93,11 @@ export function diasParaConcluir(aguardando: number, cota: number): number | nul
   if (cota <= 0) return null;
   return Math.ceil(aguardando / cota);
 }
+
+/** Lista importada de onde a conta veio: o marcador da conta que é nome de uma lista da fila. */
+export function listaDaConta(tags: readonly string[] | null | undefined, listas: readonly string[]): string | null {
+  return (tags ?? []).find((t) => listas.includes(t)) ?? null;
+}
+
+/** Texto do selo da conta que veio de uma lista importada. */
+export const rotuloBase = (lista: string) => `Base ${lista}`;

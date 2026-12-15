@@ -184,3 +184,4 @@
 - [x] Tela da fila conferida no CRM conectado (resumo, configuração e importação).
 
 - [x] Aba Leads: filtro "Responsável" só para gestor/admin (15/12/2026); tela ainda não conferida no CRM conectado.
+- [x] Conta de cliente da lista: responsável passa a ser o corretor do lead ao voltar para a conta ou ser transferido; selo "Base HR Imóveis" na conta e no cartão (15/12/2026).

@@ -2,13 +2,13 @@
 import { beforeAll, beforeEach, afterAll, describe, it, expect } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { readdirSync, readFileSync } from "node:fs";
-import { cotaDoDia, diasParaConcluir, montarClientesFila, participantesDaFila } from "@/lib/filaRodizio";
+import { cotaDoDia, diasParaConcluir, listaDaConta, montarClientesFila, participantesDaFila, rotuloBase } from "@/lib/filaRodizio";
 
 const id = (n: number) => `00000000-0000-4000-8000-${n.toString().padStart(12, "0")}`;
 const a = id(1);
 const b = id(2);
 const gestora = id(6);
-const SQLS = readdirSync("drizzle/migrations").filter((f) => /fila_rodizio_(clientes|participantes)\.sql$/.test(f)).sort().map((f) => `drizzle/migrations/${f}`);
+const SQLS = readdirSync("drizzle/migrations").filter((f) => /fila_rodizio_(clientes|participantes|responsavel_conta|listas)\.sql$/.test(f)).sort().map((f) => `drizzle/migrations/${f}`);
 const hans = id(3);
 // 14/12/2026 é segunda-feira; 12:30 UTC = 08:30 em Cuiabá
 const SEGUNDA = "2026-12-14T12:30:00Z";
@@ -128,6 +128,40 @@ describe("lista de clientes liberada aos poucos para o rodízio", () => {
     await db.exec("UPDATE public.profiles SET participa_rodizio = false");
     await importar(clientes(3));
     expect(await liberar(SEGUNDA)).toMatchObject({ liberados: 0, motivo: "sem_corretor_no_rodizio" });
+  });
+
+  it("ao voltar para a conta ou ser transferido, o corretor do lead vira responsável e a conta mantém criador e marcador", async () => {
+    await importar(clientes(2));
+    await liberar(SEGUNDA);
+    const conta = async (nome: string) => (await db.query<{ responsavel_id: string; created_by: string; tags: string[] }>(
+      "SELECT responsavel_id, created_by, tags FROM public.contas WHERE nome = $1", [nome])).rows[0]!;
+    expect((await conta("Cliente 1")).responsavel_id).toBe(a);
+
+    // Transferência do lead para outro corretor leva a conta junto
+    await db.query("UPDATE public.leads SET corretor_id = $1 WHERE nome = 'Cliente 1'", [b]);
+    expect(await conta("Cliente 1")).toEqual({ responsavel_id: b, created_by: gestora, tags: ["carteira", "Base 2026"] });
+
+    // Conta que ficou com outra pessoa volta para o corretor do lead quando ele devolve o cliente para a conta
+    await db.query("UPDATE public.contas SET responsavel_id = $1 WHERE nome = 'Cliente 2'", [gestora]);
+    await db.exec("UPDATE public.leads SET reaberto_em = NULL WHERE nome = 'Cliente 2'");
+    expect(await conta("Cliente 2")).toEqual({ responsavel_id: b, created_by: gestora, tags: ["carteira", "Base 2026"] });
+  });
+
+  it("conta que não veio de lista liberada não muda de responsável com o lead", async () => {
+    const { rows } = await db.query<{ id: string }>("INSERT INTO public.contas(nome, responsavel_id, created_by) VALUES('Fora da lista', $1, $1) RETURNING id", [gestora]);
+    await db.query("INSERT INTO public.leads(nome, corretor_id, conta_id, reaberto_em) VALUES('Fora da lista', $1, $2, now())", [a, rows[0]!.id]);
+    await db.query("UPDATE public.leads SET corretor_id = $1, reaberto_em = NULL WHERE nome = 'Fora da lista'", [b]);
+    expect((await db.query<{ responsavel_id: string }>("SELECT responsavel_id FROM public.contas WHERE nome = 'Fora da lista'")).rows[0]?.responsavel_id).toBe(gestora);
+  });
+
+  it("informa só os nomes das listas, para o selo da conta", async () => {
+    await importar(clientes(2));
+    await importar(clientes(1, 50), "HR Imóveis");
+    const listas = (await db.query<{ l: string[] }>("SELECT public.fila_rodizio_listas() AS l")).rows[0]!.l;
+    expect(listas).toEqual(["Base 2026", "HR Imóveis"]);
+    expect(listaDaConta(["carteira", "HR Imóveis"], listas)).toBe("HR Imóveis");
+    expect(rotuloBase("HR Imóveis")).toBe("Base HR Imóveis");
+    expect(listaDaConta(["carteira", "hr-imoveis", "dono:hans-rodovalho"], listas)).toBeNull();
   });
 
   it("quem já é conta não é duplicado, e linha sem contato fica de fora", async () => {

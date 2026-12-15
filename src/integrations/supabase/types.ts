@@ -5492,6 +5492,10 @@ export type Database = {
         Returns: Json
       }
       fila_rodizio_liberar: { Args: { p_agora?: string }; Returns: Json }
+      fila_rodizio_listas: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       get_site_visits_daily: {
         Args: { days?: number }
         Returns: {
