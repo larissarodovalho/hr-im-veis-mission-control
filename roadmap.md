@@ -190,3 +190,9 @@
 
 - [x] Preservar bairro, valor, tipo/região e empreendimento na URL das categorias.
 - [x] Conferido no navegador: abrir imóvel, voltar e recarregar mantém bairro e mesmos resultados em Casas, Apartamentos, Oportunidades e GI; limpar/trocar categoria retira filtros. Onze testes passaram.
+
+## Retorno pela seta no site oficial — conferência adicional
+
+- [x] Testado nos motores Chromium e WebKit, na prévia e em hrimoveis.com, em computador e tela de celular: Carpe Diem e Aquarela dos Poemas mantidos após abertura imediata, voltar/avançar, recarga e limpeza.
+- [x] Larissa confirmou: falha ao voltar pela seta do Chrome no computador.
+- [ ] Reproduzir a falha relatada e corrigir o ponto confirmado: os testes em sessão nova não reproduziram; aguarda captura do filtro e endereço logo após voltar. Nenhum código do site alterado sem causa confirmada.
