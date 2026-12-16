@@ -185,3 +185,8 @@
 
 - [x] Aba Leads: filtro "Responsável" só para gestor/admin (15/12/2026); tela ainda não conferida no CRM conectado.
 - [x] Conta de cliente da lista: responsável passa a ser o corretor do lead ao voltar para a conta ou ser transferido; selo "Base HR Imóveis" na conta e no cartão (15/12/2026).
+
+## Retorno aos filtros do site
+
+- [x] Preservar bairro, valor, tipo/região e empreendimento na URL das categorias.
+- [x] Conferido no navegador: abrir imóvel, voltar e recarregar mantém bairro e mesmos resultados em Casas, Apartamentos, Oportunidades e GI; limpar/trocar categoria retira filtros. Onze testes passaram.

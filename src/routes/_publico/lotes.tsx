@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { validarFiltrosSite } from "@/lib/siteFiltrosUrl";
 import TerrenosPage from "@/pages/site/TerrenosPage";
 
 export const Route = createFileRoute("/_publico/lotes")({
+  validateSearch: validarFiltrosSite,
   head: () => ({
     meta: [
       { title: "Terrenos · HR Imóveis" },

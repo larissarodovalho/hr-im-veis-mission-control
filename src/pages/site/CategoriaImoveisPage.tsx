@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { NavLink } from "@/lib/router-compat";
+import { NavLink, useSearchParams } from "@/lib/router-compat";
+import { parametrosFiltrosSite } from "@/lib/siteFiltrosUrl";
 import { useTituloPagina } from "@/hooks/useTituloPagina";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -31,9 +31,18 @@ const SECOES: Record<CategoriaSite, { titulo?: string; subtitulo: string; vazio:
 export default function CategoriaImoveisPage({ categoria }: { categoria: CategoriaSite }) {
   const titulo = SECOES[categoria].titulo ?? categoria;
   useTituloPagina(titulo);
-  const [tipo, setTipo] = useState("Todos");
-  const [bairro, setBairro] = useState("");
-  const [faixa, setFaixa] = useState("todas");
+  const [params, setParams] = useSearchParams();
+  const tipoUrl = params.get("tipo") ?? "Todos";
+  const tipos = abasDaCategoria(categoria).map(aba => aba.valor);
+  const tipo = tipos.includes(tipoUrl) ? tipoUrl : "Todos";
+  const bairro = categoria === "invista" ? "" : params.get("bairro") ?? "";
+  const faixaUrl = params.get("faixa") ?? "todas";
+  const faixa = FAIXAS_VALOR_SITE.some(f => f.id === faixaUrl) ? faixaUrl : "todas";
+  const atualizarFiltros = (changes: Parameters<typeof parametrosFiltrosSite>[1]) =>
+    setParams(prev => parametrosFiltrosSite(prev, changes), { replace: true });
+  const setTipo = (tipo: string) => atualizarFiltros({ tipo });
+  const setBairro = (bairro: string) => atualizarFiltros({ bairro });
+  const setFaixa = (faixa: string) => atualizarFiltros({ faixa });
   const consulta = useQuery({
     queryKey: ["site-imoveis-categoria", categoria],
     queryFn: () => buscarImoveisCategoria(categoria),
@@ -118,7 +127,7 @@ export default function CategoriaImoveisPage({ categoria }: { categoria: Categor
               </SelectContent>
             </Select>
           </div>
-          {filtrosAtivos && <Button variant="link" className="site-link h-auto rounded-none px-0 font-extralight text-inherit justify-self-start" onClick={() => { setBairro(""); setFaixa("todas"); setTipo("Todos"); }}>limpar filtros</Button>}
+          {filtrosAtivos && <Button variant="link" className="site-link h-auto rounded-none px-0 font-extralight text-inherit justify-self-start" onClick={() => atualizarFiltros({ bairro: "", faixa: "todas", tipo: "Todos" })}>limpar filtros</Button>}
         </div>
         {consulta.isError ? (
           <div className="site-mais" role="alert">

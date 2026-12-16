@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useSearchParams } from "@/lib/router-compat";
+import { parametrosFiltrosSite } from "@/lib/siteFiltrosUrl";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import GaleriasEmpreendimentos from "@/components/site/GaleriasEmpreendimentos";
@@ -8,7 +9,11 @@ import { useTituloPagina } from "@/hooks/useTituloPagina";
 
 export default function TerrenosPage() {
   useTituloPagina("terrenos");
-  const [empreendimento, setEmpreendimento] = useState("todos");
+  const [params, setParams] = useSearchParams();
+  const nome = params.get("empreendimento");
+  const empreendimento = CONDOMINIOS_SINOP.some(item => item.nome === nome) ? nome! : "todos";
+  const setEmpreendimento = (empreendimento: string) =>
+    setParams(prev => parametrosFiltrosSite(prev, { empreendimento }), { replace: true });
   const terrenos = CONDOMINIOS_SINOP.filter(item => empreendimento === "todos" || item.nome === empreendimento);
   return (
     <>
